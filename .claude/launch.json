@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "wireframe-preview",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8791", "--directory", "design/wireframes/preview"],
+      "port": 8791,
+      "autoPort": false
+    },
+    {
+      "name": "astro-dev",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["astro", "dev", "--port", "4391"],
+      "port": 4391,
+      "autoPort": false
+    }
+  ]
+}

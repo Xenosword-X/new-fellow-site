@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手機版篩選面板線框圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f2329;text-decoration:none}
+</style>
+<style>.pv-back{position:fixed;left:12px;bottom:12px;z-index:99;padding:8px 14px;background:#1f2329;color:#fff!important;border-radius:20px;font:13px/1.4 system-ui,sans-serif;text-decoration:none;opacity:.85}body{background:#d5d8dd}body>div:first-child{margin:0 auto;background:#fff}</style>
+</head>
+<body>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; font-family: 'Noto Sans TC', system-ui, sans-serif; color: #1f2329; background: #6b717b; font-size: 15px; line-height: 1.5">
+
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 120px; background: #8a8f98; display: flex; align-items: center; justify-content: center; color: #e4e6ea; font-size: 13px">（後方是分類頁，畫面變暗）</div>
+
+<section role="dialog" aria-label="篩選條件" style="position: absolute; left: 0; top: 104px; width: 390px; height: 740px; box-sizing: border-box; background: #ffffff; border-radius: 20px 20px 0 0; display: flex; flex-direction: column">
+<div style="flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 8px 6px 8px 20px; border-bottom: 1px solid #e4e6ea">
+<h2 style="margin: 0; font-size: 20px">篩選</h2>
+<a href="MobileCategory.html" aria-label="關閉篩選" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></a>
+</div>
+
+<div style="flex: 1 1 auto; overflow-y: auto; padding: 4px 20px 16px">
+
+<fieldset data-row style="margin: 0; padding: 14px 0; border: 0; border-bottom: 1px solid #e4e6ea">
+<legend style="float: left; width: 100%; padding: 0; margin-bottom: 10px; font-weight: 700">類型</legend>
+<div style="clear: both; display: flex; flex-wrap: wrap; gap: 8px">
+
+<button data-row type="button" aria-pressed="false"  style="min-height: 44px; padding: 0 16px; border-radius: 22px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid #c9cdd3; background: #ffffff; color: #1f2329">手推式</button>
+
+<button data-row type="button" aria-pressed="true"  style="min-height: 44px; padding: 0 16px; border-radius: 22px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid #1f2329; background: #1f2329; color: #ffffff; font-weight: 700">駕駛式</button>
+
+<button data-row type="button" aria-pressed="false"  style="min-height: 44px; padding: 0 16px; border-radius: 22px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid #c9cdd3; background: #ffffff; color: #1f2329">清潔機器人</button>
+
+</div>
+</fieldset>
+
+<fieldset data-row style="margin: 0; padding: 14px 0; border: 0; border-bottom: 1px solid #e4e6ea">
+<legend style="float: left; width: 100%; padding: 0; margin-bottom: 10px; font-weight: 700">清洗寬度</legend>
+<div style="clear: both; display: flex; flex-wrap: wrap; gap: 8px">
+
+<button data-row type="button" aria-pressed="false"  style="min-height: 44px; padding: 0 16px; border-radius: 22px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid #c9cdd3; background: #ffffff; color: #1f2329">50 公分以下</button>
+
+<button data-row type="button" aria-pressed="false"  style="min-height: 44px; padding: 0 16px; border-radius: 22px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid #c9cdd3; background: #ffffff; color: #1f2329">50～70 公分</button>
+
+<button data-row type="button" aria-pressed="false"  style="min-height: 44px; padding: 0 16px; border-radius: 22px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid #c9cdd3; background: #ffffff; color: #1f2329">70 公分以上</button>
+
+</div>
+</fieldset>
+
+<fieldset data-row style="margin: 0; padding: 14px 0; border: 0; border-bottom: 1px solid #e4e6ea">
+<legend style="float: left; width: 100%; padding: 0; margin-bottom: 10px; font-weight: 700">電源</legend>
+<div style="clear: both; display: flex; flex-wrap: wrap; gap: 8px">
+
+<button data-row type="button" aria-pressed="false"  style="min-height: 44px; padding: 0 16px; border-radius: 22px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid #c9cdd3; background: #ffffff; color: #1f2329">電池式</button>
+
+<button data-row type="button" aria-pressed="false"  style="min-height: 44px; padding: 0 16px; border-radius: 22px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid #c9cdd3; background: #ffffff; color: #1f2329">插電式</button>
+
+</div>
+</fieldset>
+
+<fieldset data-row style="margin: 0; padding: 14px 0; border: 0; border-bottom: 1px solid #e4e6ea">
+<legend style="float: left; width: 100%; padding: 0; margin-bottom: 10px; font-weight: 700">適用場域</legend>
+<div style="clear: both; display: flex; flex-wrap: wrap; gap: 8px">
+
+<button data-row type="button" aria-pressed="false"  style="min-height: 44px; padding: 0 16px; border-radius: 22px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid #c9cdd3; background: #ffffff; color: #1f2329">工廠、倉儲</button>
+
+<button data-row type="button" aria-pressed="false"  style="min-height: 44px; padding: 0 16px; border-radius: 22px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid #c9cdd3; background: #ffffff; color: #1f2329">停車場</button>
+
+<button data-row type="button" aria-pressed="false"  style="min-height: 44px; padding: 0 16px; border-radius: 22px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid #c9cdd3; background: #ffffff; color: #1f2329">商場、賣場</button>
+
+<button data-row type="button" aria-pressed="false"  style="min-height: 44px; padding: 0 16px; border-radius: 22px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid #c9cdd3; background: #ffffff; color: #1f2329">醫院、學校</button>
+
+</div>
+</fieldset>
+
+<p style="margin: 12px 0 0; font-size: 12px; color: #5b616b">篩選級距以廠商實際機型規格為準</p>
+</div>
+
+<div style="flex: 0 0 auto; padding: 12px 16px 24px; display: flex; gap: 10px; border-top: 1px solid #e4e6ea">
+<button type="button" data-action="clear" style="flex: 0 0 110px; height: 48px; border: 1px solid #1f2329; border-radius: 24px; background: #ffffff; font: inherit; font-weight: 500; cursor: pointer">清除</button>
+<a href="MobileCategory.html" style="flex: 1; height: 48px; display: flex; align-items: center; justify-content: center; background: #c8102e; color: #ffffff; border-radius: 24px; font-weight: 700">顯示 [N] 款結果</a>
+</div>
+</section>
+
+</div>
+<a class="pv-back" href="index.html">← 預覽目錄</a>
+<script src="preview.js"></script>
+</body>
+</html>

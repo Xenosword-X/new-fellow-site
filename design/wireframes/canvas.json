@@ -1,0 +1,63 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-11T09:00:00Z" },
+  "title": "飛樂商搜站改版：網站架構與線框圖",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 1640, "h": 1200, "title": "網站架構" },
+    "Home.dc.html": { "x": 0, "y": 1900, "w": 1440, "h": 2860, "title": "首頁", "expand": "fill", "is_interactive": true },
+    "Category.dc.html": { "x": 1520, "y": 1900, "w": 1440, "h": 1820, "title": "分類頁：洗地機", "expand": "fill", "is_interactive": true },
+    "Product.dc.html": { "x": 3040, "y": 1900, "w": 1440, "h": 3040, "title": "產品頁：DB660", "expand": "fill", "is_interactive": true },
+    "Cart.dc.html": { "x": 4560, "y": 1900, "w": 1440, "h": 1180, "title": "詢價車", "expand": "fill", "is_interactive": true },
+    "MobileHome.dc.html": { "x": 0, "y": 5520, "w": 390, "h": 3160, "title": "手機：首頁", "is_interactive": true },
+    "MobileMenu.dc.html": { "x": 470, "y": 5520, "w": 390, "h": 844, "title": "手機：選單展開", "is_interactive": true },
+    "MobileCategory.dc.html": { "x": 940, "y": 5520, "w": 390, "h": 1720, "title": "手機：分類頁", "is_interactive": true },
+    "MobileFilter.dc.html": { "x": 1410, "y": 5520, "w": 390, "h": 844, "title": "手機：篩選面板", "is_interactive": true },
+    "MobileProduct.dc.html": { "x": 1880, "y": 5520, "w": 390, "h": 2960, "title": "手機：產品頁", "is_interactive": true },
+    "MobileCart.dc.html": { "x": 2350, "y": 5520, "w": 390, "h": 1520, "title": "手機：詢價車", "is_interactive": true },
+    "StyleAHome.dc.html": { "x": 0, "y": 9300, "w": 1440, "h": 3900, "title": "風格 A｜工業專業感：桌機首頁", "expand": "fill" },
+    "StyleAMobile.dc.html": { "x": 1520, "y": 9300, "w": 390, "h": 3880, "title": "風格 A｜工業專業感：手機首頁" },
+    "StyleBHome.dc.html": { "x": 1990, "y": 9300, "w": 1440, "h": 3320, "title": "風格 B｜明亮商用感：桌機首頁", "expand": "fill" },
+    "StyleBMobile.dc.html": { "x": 3510, "y": 9300, "w": 390, "h": 3450, "title": "風格 B｜明亮商用感：手機首頁" }
+  },
+  "order": ["Main.dc.html", "Home.dc.html", "Category.dc.html", "Product.dc.html", "Cart.dc.html", "MobileHome.dc.html", "MobileMenu.dc.html", "MobileCategory.dc.html", "MobileFilter.dc.html", "MobileProduct.dc.html", "MobileCart.dc.html", "StyleAHome.dc.html", "StyleAMobile.dc.html", "StyleBHome.dc.html", "StyleBMobile.dc.html"],
+  "notes": {
+    "sitemapNote": {
+      "x": 1720, "y": 0, "w": 560, "size": "m", "fill": "orange",
+      "text": "每一頁共用\n・頂部導覽：產品型錄（下拉五大分類）、選購指南、服務、關於飛樂、搜尋、詢價車（顯示件數）\n・麵包屑（首頁 > 產品型錄 > 洗地機 > DB660）\n・右下角固定 LINE、電話按鈕\n・頁尾：公司資訊、服務據點、官網連結（待 1111 確認可否外連）\n\n網址\n・沿用舊路徑 /category/、/product/，新增 /guide/、/service/、/quote/\n・舊站停產機型頁：導向新機型或標示「已停產」"
+    },
+    "pagesTitle": { "x": 0, "y": 1400, "text": "主要頁面線框圖", "kind": "title1", "maxW": 6000 },
+    "homeNote": {
+      "x": 0, "y": 1540, "w": 1440, "size": "s", "fill": "blue",
+      "text": "首頁｜做成電商首頁的樣子：一進來就能依分類、依場域找機器。H1 放「洗地機、掃地機」。信任資訊用官網已公開的數字（40 年、300+ 企業、365 天保固）。"
+    },
+    "categoryNote": {
+      "x": 1520, "y": 1540, "w": 1440, "size": "s", "fill": "blue",
+      "text": "分類頁｜主攻「洗地機」的頁面。Google 第一頁有 5 個是商品列表頁，所以做成篩選＋商品格狀列表。下方放一段選購說明和 FAQ，連到完整的選購指南。"
+    },
+    "productNote": {
+      "x": 3040, "y": 1540, "w": 1440, "size": "s", "fill": "blue",
+      "text": "產品頁｜價格只放廠商同意公開的真實區間，沒有就寫「來電詢價」，不放假價格。「搭配配件」區塊像電商加購推薦；配件若能直接販售，這裡就是真的購物入口。"
+    },
+    "cartNote": {
+      "x": 4560, "y": 1540, "w": 1440, "size": "s", "fill": "blue",
+      "text": "詢價車｜清單存在瀏覽器（純前端），送出要接 1111 表單、Google 表單或 LINE，待 1111 確認。送出後導到完成頁，用 GA4 記錄詢價轉換。"
+    },
+    "mobileTitle": { "x": 0, "y": 5180, "text": "手機版線框圖（390 寬）", "kind": "title1", "maxW": 2740 },
+    "mobileNote": {
+      "x": 0, "y": 5300, "w": 2740, "size": "s", "fill": "blue",
+      "text": "手機版｜導覽收進左上角選單，右上角固定搜尋與詢價車（顯示件數）。篩選改成底部面板。產品頁與詢價車底部固定主要按鈕，其他頁底部固定電話、LINE。頁面畫的是完整捲動長度，底部固定列畫在最下方。"
+    },
+    "styleTitle": { "x": 0, "y": 8900, "text": "視覺風格提案（首頁）", "kind": "title1", "maxW": 3900 },
+    "styleANote": {
+      "x": 0, "y": 9020, "w": 1910, "size": "s", "fill": "red",
+      "text": "風格 A｜工業專業感：深色底＋飛樂紅，數字用窄體英文字（Barlow Condensed），直角、細線分隔，像設備型錄。強調製造實力與規格，適合對工廠、採購主管。機台照片建議用去背圖。"
+    },
+    "styleBNote": {
+      "x": 1990, "y": 9020, "w": 1910, "size": "s", "fill": "green",
+      "text": "風格 B｜明亮商用感：白底＋淡綠底色，圓角卡片，首屏放「依場地快速找機型」選單，像電商。親切好上手，適合對總務、物業、店家。機台照片用實拍或去背都可以。"
+    }
+  },
+  "designSystems": []
+}

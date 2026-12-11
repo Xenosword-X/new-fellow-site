@@ -1,0 +1,20 @@
+{
+  "name": "fellow-trade-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:preview": "cross-env SITE_MODE=preview astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0"
+  }
+}

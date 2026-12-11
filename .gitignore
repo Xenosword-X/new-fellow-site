@@ -1,0 +1,17 @@
+# 建置輸出與快取
+dist/
+.astro/
+node_modules/
+
+# 環境變數與本機設定
+.env
+.env.*
+.claude/settings.local.json
+
+# 系統檔
+.DS_Store
+Thumbs.db
+
+# 內部文件：含廠商內部狀況，只留在本機，不放上公開儲存庫
+網站規劃.md
+關鍵字與SERP分析_*.md

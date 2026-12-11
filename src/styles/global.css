@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope/wght.css";
+
+/* 風格 B 明亮商用感的設計變數。視覺基準見 design/wireframes/StyleBHome.dc.html。 */
+@theme {
+  --font-sans: "Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-num: "Manrope Variable", "Noto Sans TC", system-ui, sans-serif;
+
+  --color-brand: #0f7a4f;        /* 主色：按鈕、連結、強調 */
+  --color-brand-dark: #0b5c3b;   /* 淺綠底上的文字 */
+  --color-brand-soft: #e3f1ea;   /* 提示條、標籤底 */
+  --color-highlight: #bfe3cf;    /* 標題螢光筆底線 */
+  --color-surface: #f3f7f5;      /* 區塊底色 */
+  --color-surface-2: #e3ebe7;    /* 圖片底、次要底色 */
+  --color-line: #e2e8e5;         /* 分隔線、卡片框 */
+  --color-field: #d3ddd8;        /* 輸入框框線 */
+  --color-ink: #1a2420;          /* 主要文字 */
+  --color-ink-2: #3d4a44;        /* 內文次要 */
+  --color-muted: #5a6660;        /* 說明文字 */
+  --color-cta: #d7262f;          /* 預約試機、詢價車件數 */
+  --color-hot-bg: #fbe7e8;       /* 「熱銷」標籤底 */
+  --color-hot: #b51f27;          /* 「熱銷」標籤字 */
+  --color-night: #1a2420;        /* 深色 CTA 區塊 */
+  --color-night-muted: #c9d3ce;  /* 深色區塊上的說明字 */
+
+  --radius-field: 12px;
+  --radius-card: 24px;
+  --radius-panel: 32px;
+
+  --shadow-soft: 0 10px 30px rgb(15 60 40 / 0.08);
+  --shadow-float: 0 10px 30px rgb(15 60 40 / 0.12);
+
+  --container-site: 1240px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-up: fade-up 0.6s var(--ease-out-soft) both;
+  --animate-pop: pop 0.35s var(--ease-out-soft);
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+  }
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.7;
+  }
+}
+
+/*
+ * 捲動淡入：只有 JavaScript 載入後（html.js）才先隱藏，
+ * 沒有 JavaScript 或 Google 抓取時內容照常顯示。
+ * 首屏主標題與主圖不要加 .reveal。
+ */
+@layer components {
+  .js .reveal { opacity: 0; }
+  .js .reveal.is-visible { animation: var(--animate-fade-up); }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1; }
+    .js .reveal.is-visible { animation: none; }
+  }
+}

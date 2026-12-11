@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>詢價車線框圖</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f2329;text-decoration:none}a:hover{color:#c8102e}
+</style>
+</helmet>
+<div style="font-family: 'Noto Sans TC', system-ui, sans-serif; color: #1f2329; background: #ffffff; font-size: 15px; line-height: 1.6">
+
+<header style="border-bottom: 1px solid #e4e6ea; background: #ffffff">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<a href="Home.dc.html" data-picture-slot="contain" style="width: 150px; height: 44px; background: #e4e6ea; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5b616b">飛樂 LOGO</a>
+<nav aria-label="主導覽" style="display: flex; flex-wrap: wrap; gap: 24px; font-weight: 500">
+<a href="Category.dc.html">產品型錄 ▾</a>
+<a href="#">選購指南</a>
+<a href="#">服務</a>
+<a href="#">關於飛樂</a>
+</nav>
+<div style="flex: 1 1 200px; display: flex; justify-content: flex-end; gap: 12px; align-items: center">
+<a href="Cart.dc.html" style="height: 44px; box-sizing: border-box; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; background: #1f2329; color: #ffffff; border-radius: 22px; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11l-1.5 9h-10z"></path><path d="M9 5 8 2H3"></path><circle cx="10" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle></svg>詢價車 ({{ count }})</a>
+</div>
+</div>
+</header>
+
+<sc-if value="{{ editing }}" hint-placeholder-val="{{ true }}">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px">
+<h1 style="margin: 0 0 8px; font-size: 34px">詢價車</h1>
+<ol aria-label="詢價步驟" style="margin: 0 0 28px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; color: #5b616b">
+<li><b style="color: #c8102e">1 選好機型</b></li><li><b style="color: #1f2329">2 填寫聯絡資料</b></li><li>3 業務聯絡報價</li>
+</ol>
+
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<section aria-label="詢價清單" style="flex: 1 1 440px; min-width: 0">
+<sc-for list="{{ items }}" as="item" hint-placeholder-count="2">
+<div style="display: flex; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid #e4e6ea">
+<div style="flex: 0 0 88px; height: 88px; background: #e4e6ea; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5b616b">產品圖</div>
+<div style="flex: 1 1 auto; min-width: 0">
+<div style="font-size: 12px; color: #5b616b">{{ item.kind }}</div>
+<div style="font-weight: 700; font-size: 16px">{{ item.name }}</div>
+<div style="font-size: 14px; color: #5b616b">{{ item.price }}</div>
+</div>
+<div style="display: inline-flex; align-items: center; border: 1px solid #c9cdd3; border-radius: 22px; height: 44px">
+<button type="button" aria-label="減少數量" onClick="{{ item.dec }}" style="width: 40px; height: 44px; border: 0; background: none; font-size: 18px; cursor: pointer">−</button>
+<span style="min-width: 24px; text-align: center; font-weight: 700">{{ item.qty }}</span>
+<button type="button" aria-label="增加數量" onClick="{{ item.inc }}" style="width: 40px; height: 44px; border: 0; background: none; font-size: 18px; cursor: pointer">+</button>
+</div>
+<button type="button" onClick="{{ item.remove }}" style="height: 44px; padding: 0 8px; border: 0; background: none; color: #5b616b; text-decoration: underline; cursor: pointer; font: inherit; font-size: 14px">移除</button>
+</div>
+</sc-for>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+<p style="padding: 24px 0; color: #5b616b">詢價車是空的，<a href="Category.dc.html" style="color: #c8102e; font-weight: 700">去挑機型</a></p>
+</sc-if>
+<a href="Category.dc.html" style="display: inline-block; margin-top: 16px; font-weight: 500">＋ 繼續加入其他機型</a>
+<p style="margin: 20px 0 0; padding: 14px 16px; background: #f6f7f9; border-radius: 10px; font-size: 14px; color: #3a3f47">詢價車不是訂單，送出後不會付款。業務會依您的場地與數量，在 [回覆時間] 內聯絡報價。</p>
+</section>
+
+<form aria-label="聯絡資料" onSubmit="{{ submit }}" style="flex: 1 1 400px; min-width: 0; background: #f6f7f9; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0 0 4px; font-size: 22px">聯絡資料</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500">公司名稱<input style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #c9cdd3; border-radius: 8px; font: inherit; background: #ffffff"></label>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500">聯絡人 *<input style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #c9cdd3; border-radius: 8px; font: inherit; background: #ffffff"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500">電話 *<input type="tel" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #c9cdd3; border-radius: 8px; font: inherit; background: #ffffff"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500">Email<input type="email" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #c9cdd3; border-radius: 8px; font: inherit; background: #ffffff"></label>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500">使用場域<select style="height: 44px; padding: 0 10px; border: 1px solid #c9cdd3; border-radius: 8px; font: inherit; background: #ffffff"><option>工廠、倉儲</option><option>停車場</option><option>商場、賣場</option><option>醫院、學校</option><option>其他</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500">清潔面積（坪）<input inputmode="numeric" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #c9cdd3; border-radius: 8px; font: inherit; background: #ffffff"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500">需求說明<textarea rows="3" style="box-sizing: border-box; padding: 10px 12px; border: 1px solid #c9cdd3; border-radius: 8px; font: inherit; background: #ffffff; resize: vertical"></textarea></label>
+<label style="display: flex; gap: 8px; align-items: center"><input type="checkbox" style="width: 18px; height: 18px">我想預約到府試機</label>
+<button type="submit" style="height: 52px; border: 0; border-radius: 26px; background: #c8102e; color: #ffffff; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer">送出詢價</button>
+<a href="#" style="height: 48px; display: flex; align-items: center; justify-content: center; border: 1px solid #1f2329; border-radius: 24px; font-weight: 500">改用 LINE 傳送這份清單</a>
+<p style="margin: 0; font-size: 12px; color: #5b616b">送出方式待 1111 確認：1111 表單、Google 表單或 LINE</p>
+</form>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 640px; margin: 0 auto; padding: 96px 24px; text-align: center">
+<svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#c8102e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m8 12 3 3 5-6"></path></svg>
+<h1 style="margin: 16px 0 8px; font-size: 32px">已收到您的詢價</h1>
+<p style="margin: 0 0 28px; color: #3a3f47">業務會在 [回覆時間] 內以電話聯絡您。這一頁的網址就是 GA4 的詢價轉換目標。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+<a href="Home.dc.html" style="height: 48px; box-sizing: border-box; padding: 0 28px; display: inline-flex; align-items: center; border: 1px solid #1f2329; border-radius: 24px; font-weight: 500">回首頁</a>
+<button type="button" onClick="{{ restart }}" style="height: 48px; padding: 0 28px; border: 0; border-radius: 24px; background: #c8102e; color: #ffffff; font: inherit; font-weight: 700; cursor: pointer">再看一次詢價車</button>
+</div>
+</div>
+</sc-if>
+
+<footer style="background: #1f2329; color: #d5d8dd">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; font-size: 14px">頁尾（同首頁）：公司資訊、產品型錄、服務、聯絡我們</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = {
+done: false,
+items: [
+{ id: 'db660', kind: '駕駛式洗地機', name: '駕駛式洗地機 DB660', price: '[價格區間]', qty: 1 },
+{ id: 'fc110', kind: '配件及耗材', name: '萬用清潔劑 FC-110', price: '[價格]', qty: 2 }
+]
+};
+}
+update(id, fn) {
+this.setState({ items: this.state.items.map((x) => (x.id === id ? fn(x) : x)) });
+}
+renderVals() {
+const items = this.state.items.map((x) => ({
+...x,
+inc: () => this.update(x.id, (y) => ({ ...y, qty: y.qty + 1 })),
+dec: () => this.update(x.id, (y) => ({ ...y, qty: Math.max(1, y.qty - 1) })),
+remove: () => this.setState({ items: this.state.items.filter((y) => y.id !== x.id) })
+}));
+return {
+items,
+empty: items.length === 0,
+count: items.length,
+editing: !this.state.done,
+done: this.state.done,
+submit: (e) => { e.preventDefault(); this.setState({ done: true }); },
+restart: () => this.setState({ done: false })
+};
+}
+}
+</script>
+</body>
+</html>

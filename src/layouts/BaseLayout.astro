@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+import { gtmId, isPreview, productionUrl, site } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** 這一頁在網站根目錄底下的路徑，例如 'product/db660.html'；首頁留空 */
+  path?: string;
+  /** 正式版也不想被收錄的頁面（例如詢價完成頁） */
+  noindex?: boolean;
+}
+
+const { title, description, path = '', noindex = false } = Astro.props;
+const canonical = productionUrl(path);
+const robots = isPreview || noindex ? 'noindex, nofollow' : 'index, follow';
+---
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={robots} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="zh_TW" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap"
+    />
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+
+    {
+      gtmId && (
+        <script is:inline define:vars={{ gtmId }}>
+          (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0],
+              j = d.createElement(s),
+              dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+          })(window, document, 'script', 'dataLayer', gtmId);
+        </script>
+      )
+    }
+    <slot name="head" />
+  </head>
+  <body class="bg-white text-ink antialiased">
+    {
+      gtmId && (
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+            height="0"
+            width="0"
+            style="display:none;visibility:hidden"
+          />
+        </noscript>
+      )
+    }
+    {
+      isPreview && (
+        <div class="bg-night px-4 py-1.5 text-center text-xs text-night-muted">
+          預覽版：內容與價格尚未定案，正式網站為 trade.1111.com.tw/web/fellow/
+        </div>
+      )
+    }
+    <slot />
+
+    <script>
+      // 捲動淡入：加了 .reveal 的元素進入畫面時播放一次
+      const targets = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && targets.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -10% 0px' },
+        );
+        targets.forEach((el) => io.observe(el));
+      } else {
+        targets.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>

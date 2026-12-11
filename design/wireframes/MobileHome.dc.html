@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>手機版首頁線框圖</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f2329;text-decoration:none}a:hover{color:#c8102e}
+</style>
+</helmet>
+<div style="width: 390px; font-family: 'Noto Sans TC', system-ui, sans-serif; color: #1f2329; background: #ffffff; font-size: 15px; line-height: 1.6">
+
+<header style="height: 56px; box-sizing: border-box; padding: 0 6px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e4e6ea">
+<a href="MobileMenu.dc.html" aria-label="開啟選單" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></a>
+<div data-picture-slot="contain" style="width: 120px; height: 36px; background: #e4e6ea; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5b616b">飛樂 LOGO</div>
+<div style="display: flex">
+<a href="#" aria-label="搜尋" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></a>
+<a href="MobileCart.dc.html" aria-label="詢價車，2 項" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11l-1.5 9h-10z"></path><path d="M9 5 8 2H3"></path><circle cx="10" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle></svg><span style="position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; border-radius: 9px; background: #c8102e; color: #ffffff; font-size: 11px; line-height: 18px; text-align: center; font-weight: 700">2</span></a>
+</div>
+</header>
+
+<section style="background: #f6f7f9; padding: 24px 20px 28px">
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 500; color: #c8102e">台灣自有工廠・原廠直營</p>
+<h1 style="margin: 0 0 10px; font-size: 28px; line-height: 1.3">洗地機、掃地機<br>工商業清潔設備選購</h1>
+<p style="margin: 0 0 16px; color: #3a3f47">依清潔面積與場域挑機型，線上加入詢價車，業務協助報價與到府試機。</p>
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #e4e6ea; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #5b616b; font-size: 13px; margin-bottom: 16px">主視覺：機台實拍</div>
+<a href="MobileCategory.dc.html" style="height: 48px; display: flex; align-items: center; justify-content: center; background: #c8102e; color: #ffffff; border-radius: 24px; font-weight: 700; margin-bottom: 10px">瀏覽全部機型</a>
+<a href="#" style="height: 48px; display: flex; align-items: center; justify-content: center; border: 1px solid #1f2329; border-radius: 24px; font-weight: 500">看選購指南</a>
+</section>
+
+<section aria-label="信任資訊" style="padding: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; text-align: center; border-bottom: 1px solid #e4e6ea">
+<div><div style="font-size: 20px; font-weight: 700">近 40 年</div><div style="font-size: 13px; color: #5b616b">在地經營</div></div>
+<div><div style="font-size: 20px; font-weight: 700">300+</div><div style="font-size: 13px; color: #5b616b">知名企業使用</div></div>
+<div><div style="font-size: 20px; font-weight: 700">365 天</div><div style="font-size: 13px; color: #5b616b">機台保固</div></div>
+<div><div style="font-size: 20px; font-weight: 700">台灣製造</div><div style="font-size: 13px; color: #5b616b">零件在地供應</div></div>
+</section>
+
+<section style="padding: 28px 20px 8px">
+<h2 style="margin: 0 0 14px; font-size: 22px">依產品分類</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<a href="MobileCategory.dc.html" style="border: 2px solid #c8102e; border-radius: 12px; padding: 10px"><div data-picture-slot style="aspect-ratio: 4 / 3; background: #e4e6ea; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5b616b">洗地機</div><div style="margin-top: 6px; font-weight: 700">洗地機</div><div style="font-size: 12px; color: #5b616b">[N] 款</div></a>
+<a href="#" style="border: 2px solid #c8102e; border-radius: 12px; padding: 10px"><div data-picture-slot style="aspect-ratio: 4 / 3; background: #e4e6ea; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5b616b">掃地機</div><div style="margin-top: 6px; font-weight: 700">掃地機</div><div style="font-size: 12px; color: #5b616b">[N] 款</div></a>
+<a href="#" style="border: 1px solid #e4e6ea; border-radius: 12px; padding: 11px"><div data-picture-slot style="aspect-ratio: 4 / 3; background: #e4e6ea; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5b616b">清潔機器人</div><div style="margin-top: 6px; font-weight: 700">商用清潔機器人</div><div style="font-size: 12px; color: #5b616b">[N] 款</div></a>
+<a href="#" style="border: 1px dashed #8a8f98; border-radius: 12px; padding: 11px"><div data-picture-slot style="aspect-ratio: 4 / 3; background: #e4e6ea; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5b616b">集塵機</div><div style="margin-top: 6px; font-weight: 700">強力真空集塵機</div><div style="font-size: 12px; color: #5b616b">待確認</div></a>
+</div>
+<a href="#" style="margin-top: 12px; height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border: 1px dashed #8a8f98; border-radius: 12px; font-weight: 700">配件及耗材<span style="font-weight: 400; font-size: 13px; color: #5b616b">可線上購買（待確認）›</span></a>
+</section>
+
+<section style="padding: 24px 0 8px">
+<h2 style="margin: 0 20px 4px; font-size: 22px">依場域選機</h2>
+<p style="margin: 0 20px 12px; font-size: 13px; color: #5b616b">左右滑動看更多 →</p>
+<div style="display: flex; gap: 8px; overflow-x: auto; padding: 0 20px 4px">
+<a href="#" style="flex: 0 0 auto; height: 44px; padding: 0 18px; display: inline-flex; align-items: center; background: #f6f7f9; border: 1px solid #e4e6ea; border-radius: 22px; font-weight: 500">工廠、倉儲</a>
+<a href="#" style="flex: 0 0 auto; height: 44px; padding: 0 18px; display: inline-flex; align-items: center; background: #f6f7f9; border: 1px solid #e4e6ea; border-radius: 22px; font-weight: 500">停車場</a>
+<a href="#" style="flex: 0 0 auto; height: 44px; padding: 0 18px; display: inline-flex; align-items: center; background: #f6f7f9; border: 1px solid #e4e6ea; border-radius: 22px; font-weight: 500">商場、賣場</a>
+<a href="#" style="flex: 0 0 auto; height: 44px; padding: 0 18px; display: inline-flex; align-items: center; background: #f6f7f9; border: 1px solid #e4e6ea; border-radius: 22px; font-weight: 500">醫院、學校</a>
+<a href="#" style="flex: 0 0 auto; height: 44px; padding: 0 18px; display: inline-flex; align-items: center; background: #f6f7f9; border: 1px solid #e4e6ea; border-radius: 22px; font-weight: 500">辦公大樓</a>
+</div>
+</section>
+
+<section style="background: #f6f7f9; padding: 28px 20px; margin-top: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px"><h2 style="margin: 0; font-size: 22px">熱門機型</h2><a href="MobileCategory.dc.html" style="font-size: 14px; font-weight: 500">全部 ›</a></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="background: #ffffff; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px"><a href="MobileProduct.dc.html" data-picture-slot style="display: flex; aspect-ratio: 1 / 1; background: #e4e6ea; border-radius: 8px; align-items: center; justify-content: center; font-size: 12px; color: #5b616b">CB-21D</a><span style="font-size: 11px; color: #5b616b">手推式洗地機</span><a href="MobileProduct.dc.html" style="font-weight: 700; font-size: 14px; line-height: 1.4">自動洗地機 CB-21D</a><span style="font-weight: 700; font-size: 14px">[價格區間]</span><a href="MobileCart.dc.html" style="height: 40px; display: flex; align-items: center; justify-content: center; background: #c8102e; color: #ffffff; border-radius: 20px; font-weight: 700; font-size: 14px; margin-top: 4px">加入詢價</a></div>
+<div style="background: #ffffff; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px"><a href="MobileProduct.dc.html" data-picture-slot style="display: flex; aspect-ratio: 1 / 1; background: #e4e6ea; border-radius: 8px; align-items: center; justify-content: center; font-size: 12px; color: #5b616b">DB660</a><span style="font-size: 11px; color: #5b616b">駕駛式洗地機</span><a href="MobileProduct.dc.html" style="font-weight: 700; font-size: 14px; line-height: 1.4">駕駛式洗地機 DB660</a><span style="font-weight: 700; font-size: 14px">[價格區間]</span><a href="MobileCart.dc.html" style="height: 40px; display: flex; align-items: center; justify-content: center; background: #c8102e; color: #ffffff; border-radius: 20px; font-weight: 700; font-size: 14px; margin-top: 4px">加入詢價</a></div>
+<div style="background: #ffffff; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px"><a href="MobileProduct.dc.html" data-picture-slot style="display: flex; aspect-ratio: 1 / 1; background: #e4e6ea; border-radius: 8px; align-items: center; justify-content: center; font-size: 12px; color: #5b616b">D2</a><span style="font-size: 11px; color: #5b616b">駕駛式掃地機</span><a href="MobileProduct.dc.html" style="font-weight: 700; font-size: 14px; line-height: 1.4">駕駛式掃地機 D2</a><span style="font-weight: 700; font-size: 14px">[價格區間]</span><a href="MobileCart.dc.html" style="height: 40px; display: flex; align-items: center; justify-content: center; background: #c8102e; color: #ffffff; border-radius: 20px; font-weight: 700; font-size: 14px; margin-top: 4px">加入詢價</a></div>
+<div style="background: #ffffff; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px"><a href="MobileProduct.dc.html" data-picture-slot style="display: flex; aspect-ratio: 1 / 1; background: #e4e6ea; border-radius: 8px; align-items: center; justify-content: center; font-size: 12px; color: #5b616b">S100-N</a><span style="font-size: 11px; color: #5b616b">商用清潔機器人</span><a href="MobileProduct.dc.html" style="font-weight: 700; font-size: 14px; line-height: 1.4">S100-N 清潔機器人</a><span style="font-weight: 700; font-size: 14px">來電詢價</span><a href="MobileCart.dc.html" style="height: 40px; display: flex; align-items: center; justify-content: center; background: #c8102e; color: #ffffff; border-radius: 20px; font-weight: 700; font-size: 14px; margin-top: 4px">加入詢價</a></div>
+</div>
+</section>
+
+<section style="padding: 28px 20px">
+<h2 style="margin: 0 0 14px; font-size: 22px">選購指南</h2>
+<a href="#" style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #e4e6ea"><div data-picture-slot style="flex: 0 0 96px; height: 72px; background: #e4e6ea; border-radius: 8px"></div><div style="font-weight: 700; line-height: 1.45">洗地機怎麼選？家用、商用、工業用一次看懂</div></a>
+<a href="#" style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #e4e6ea"><div data-picture-slot style="flex: 0 0 96px; height: 72px; background: #e4e6ea; border-radius: 8px"></div><div style="font-weight: 700; line-height: 1.45">掃地機怎麼選？掃地機器人、手推式、駕駛式比較</div></a>
+</section>
+
+<section style="background: #f6f7f9; padding: 28px 20px">
+<h2 style="margin: 0 0 14px; font-size: 22px">買了之後，我們都在</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="background: #ffffff; border-radius: 12px; padding: 14px 16px"><div style="font-weight: 700">到府試機</div><div style="font-size: 14px; color: #5b616b">在您的場地實際操作，確認合適再決定</div></div>
+<div style="background: #ffffff; border-radius: 12px; padding: 14px 16px"><div style="font-weight: 700">零件在地供應</div><div style="font-size: 14px; color: #5b616b">台灣工廠生產，耗材零件不必等進口</div></div>
+<div style="background: #ffffff; border-radius: 12px; padding: 14px 16px"><div style="font-weight: 700">孤兒機檢修</div><div style="font-size: 14px; color: #5b616b">代理商停業的它牌進口機，也能協助維修</div></div>
+</div>
+</section>
+
+<footer style="background: #1f2329; color: #d5d8dd; padding: 24px 20px 96px; font-size: 14px">
+<div style="color: #ffffff; font-weight: 700; font-size: 16px; margin-bottom: 6px">飛樂科技</div>
+<div>[地址]</div><div>[電話]・[營業時間]</div>
+<div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 16px"><span>產品型錄</span><span>選購指南</span><span>服務</span><span>服務據點</span></div>
+</footer>
+
+<div style="position: sticky; bottom: 0; margin-top: -72px; padding: 12px 16px; display: flex; gap: 10px; background: #ffffff; border-top: 1px solid #e4e6ea">
+<a href="#" style="flex: 1; height: 48px; display: flex; align-items: center; justify-content: center; border: 1px solid #1f2329; border-radius: 24px; font-weight: 700">撥打電話</a>
+<a href="#" style="flex: 1; height: 48px; display: flex; align-items: center; justify-content: center; background: #1f2329; color: #ffffff; border-radius: 24px; font-weight: 700">LINE 諮詢</a>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

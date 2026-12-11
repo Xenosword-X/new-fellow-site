@@ -1,0 +1,59 @@
+# 預覽版自動部署
+# 推送到 main 後，建置預覽版（noindex、不載入 GTM、詢價送測試信箱），
+# 直接由這個儲存庫的 GitHub Pages 發布：https://<帳號>.github.io/<儲存庫名稱>/
+#
+# 只需要設定一次：Settings > Pages > Build and deployment > Source 選「GitHub Actions」。
+
+name: Deploy preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Set preview URL
+        env:
+          OWNER: ${{ github.repository_owner }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          echo "PREVIEW_SITE=https://${OWNER,,}.github.io" >> "$GITHUB_ENV"
+          echo "PREVIEW_BASE=/${REPO_NAME}" >> "$GITHUB_ENV"
+
+      - name: Build preview
+        run: npm run build:preview
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
