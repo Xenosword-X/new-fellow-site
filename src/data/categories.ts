@@ -21,3 +21,9 @@ export const categories: Category[] = [
 
 export const categoryById = (id: CategoryId) => categories.find((c) => c.id === id)!;
 export const categoryPath = (c: Category) => `category/${c.slug}.html`;
+
+/** 「分類・類型」標籤；類型和分類同名時（例如清潔機器人）只寫一次 */
+export const typeLabel = (id: CategoryId, type: string) => {
+  const name = categoryById(id).name;
+  return type === name ? name : `${name}・${type}`;
+};

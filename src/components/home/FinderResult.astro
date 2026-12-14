@@ -1,0 +1,27 @@
+---
+// 「依場地快速找機型」的結果區，內容由 QuickFinder 的程式填入。
+import Icon from '../Icon.astro';
+import { url } from '../../config/site';
+import { pages } from '../../data/pages';
+---
+
+<section
+  id="finder-result"
+  class="mx-auto mt-6 max-w-site px-4 sm:px-8"
+  aria-live="polite"
+  tabindex="-1"
+  hidden
+>
+  <div class="rounded-panel border border-line bg-white p-5 sm:p-8">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <p class="text-xl font-bold sm:text-2xl" data-title></p>
+      <a href={url(pages.demo)} class="inline-flex items-center gap-1 text-sm font-bold text-cta hover:underline">
+        預約到府試機，讓業務到現場評估 <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+    <ul class="mt-5 grid gap-4 md:grid-cols-3" data-list></ul>
+    <p class="mt-4 text-[13px] text-muted">
+      依清潔效率與機型類型建議先看這幾台。實際適用機型會依地坪材質、通道寬度與髒污狀況而定，業務可到現場評估。
+    </p>
+  </div>
+</section>

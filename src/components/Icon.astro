@@ -1,7 +1,21 @@
 ---
 // 全站共用的線條圖示。裝飾用，一律 aria-hidden，按鈕要另外寫文字或 aria-label。
 interface Props {
-  name: 'cart' | 'phone' | 'line' | 'menu' | 'close' | 'chevron-down' | 'chevron-right' | 'arrow-right' | 'mail' | 'pin';
+  name:
+    | 'cart'
+    | 'phone'
+    | 'line'
+    | 'menu'
+    | 'close'
+    | 'chevron-down'
+    | 'chevron-right'
+    | 'arrow-right'
+    | 'mail'
+    | 'pin'
+    | 'truck'
+    | 'wrench'
+    | 'shield'
+    | 'search';
   class?: string;
   size?: number;
 }
@@ -18,6 +32,12 @@ const paths: Record<Props['name'], string> = {
   'arrow-right': '<path d="M5 12h14M13 6l6 6-6 6"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
+  truck:
+    '<path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+  wrench:
+    '<path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.1 2.1 0 0 1-3-3l9.4-9.4a4 4 0 0 0-2-2Z"/><path d="M14.7 6.3 17 4l3 3-2.3 2.3"/>',
+  shield: '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
 };
 ---
 

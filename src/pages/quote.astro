@@ -6,7 +6,7 @@ import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { emailjsTemplateId, isPreview, site, url } from '../config/site';
-import { categories, categoryById, categoryPath } from '../data/categories';
+import { categories, categoryPath, typeLabel } from '../data/categories';
 import { pages } from '../data/pages';
 
 // 給前端畫清單用的產品目錄：代號 → 名稱、網址、縮圖、分類
@@ -18,7 +18,7 @@ for (const p of products) {
     name: p.data.name,
     url: url(`product/${p.data.id}.html`),
     img: thumb.src,
-    type: `${categoryById(p.data.category).name}・${p.data.type}`,
+    type: typeLabel(p.data.category, p.data.type),
   };
 }
 
