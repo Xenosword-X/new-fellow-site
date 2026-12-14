@@ -1,0 +1,61 @@
+---
+// 全站的「加入詢價」行為：任何有 data-add-quote 的按鈕按下去，就加入詢價車並跳出提示。
+// 按鈕寫法：<button data-add-quote="db660" data-name="駕駛式洗地機 DB660">…<span data-label>加入詢價</span></button>
+// 要指定數量時加 data-qty-input="#某個輸入框的選擇器"。
+import Icon from '../Icon.astro';
+import { url } from '../../config/site';
+import { pages } from '../../data/pages';
+---
+
+<div
+  id="quote-toast"
+  role="status"
+  aria-live="polite"
+  class="pointer-events-none fixed inset-x-3 bottom-[88px] z-50 flex justify-center opacity-0 transition-[opacity,translate] duration-300 data-[show]:pointer-events-auto data-[show]:opacity-100 lg:inset-x-auto lg:top-24 lg:right-6 lg:bottom-auto motion-safe:translate-y-2 motion-safe:data-[show]:translate-y-0"
+>
+  <div class="flex items-center gap-3 rounded-field bg-ink py-3 pr-3 pl-4 text-sm text-white shadow-float">
+    <Icon name="cart" size={18} class="text-highlight" />
+    <span data-toast-text>已加入詢價車</span>
+    <a href={url(pages.quote)} class="rounded-full bg-white px-3 py-1.5 font-bold text-ink hover:bg-highlight">
+      去看看 <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</div>
+
+<script>
+  import { addItem } from '../../scripts/quote-store';
+
+  const toast = document.getElementById('quote-toast');
+  const toastText = toast?.querySelector('[data-toast-text]');
+  let toastTimer: number | undefined;
+
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>('[data-add-quote]');
+    if (!btn) return;
+    const id = btn.dataset.addQuote!;
+    const name = btn.dataset.name || id;
+    const qtyInput = btn.dataset.qtyInput ? document.querySelector<HTMLInputElement>(btn.dataset.qtyInput) : null;
+    const qty = qtyInput ? Number(qtyInput.value) || 1 : 1;
+    addItem(id, name, qty);
+
+    // 按鈕短暫變成「已加入」
+    const label = btn.querySelector('[data-label]');
+    if (label) {
+      const original = label.getAttribute('data-original') ?? label.textContent ?? '';
+      label.setAttribute('data-original', original);
+      label.textContent = '✓ 已加入';
+      btn.toggleAttribute('data-added', true);
+      window.setTimeout(() => {
+        label.textContent = original;
+        btn.toggleAttribute('data-added', false);
+      }, 1600);
+    }
+
+    if (toast && toastText) {
+      toastText.textContent = `已加入詢價車：${name}`;
+      toast.toggleAttribute('data-show', true);
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.toggleAttribute('data-show', false), 3500);
+    }
+  });
+</script>

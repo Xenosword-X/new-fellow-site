@@ -1,14 +1,21 @@
 ---
-// 暫時的首頁：確認版型、設計變數、字型、正式版與預覽版切換都正常。之後換成正式首頁。
+// 暫時的首頁：用來檢查共用版型、產品資料與商品卡片。下一步換成正式首頁。
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE_MODE, url } from '../config/site';
+import ProductCard from '../components/product/ProductCard.astro';
+import { url } from '../config/site';
+import { categories, categoryPath } from '../data/categories';
+
+const popular = (await getCollection('products', (p) => p.data.popular)).sort(
+  (a, b) => categories.findIndex((c) => c.id === a.data.category) - categories.findIndex((c) => c.id === b.data.category),
+);
 ---
 
 <BaseLayout
   title="洗地機、掃地機｜飛樂科技 工商業清潔設備選購"
   description="飛樂科技商搜站改版建置中。"
 >
-  <main class="mx-auto max-w-site px-4 py-16 sm:px-8">
+  <div class="mx-auto max-w-site px-4 py-10 sm:px-8">
     <section class="rounded-panel bg-surface p-8 sm:p-14">
       <span class="inline-block rounded-full bg-white px-3.5 py-1.5 text-[13px] font-bold text-brand">
         台灣製造・365 天機台保固
@@ -17,34 +24,26 @@ import { SITE_MODE, url } from '../config/site';
         找到適合您場地的<br />
         <span class="bg-[linear-gradient(transparent_62%,var(--color-highlight)_62%)]">洗地機、掃地機</span>
       </h1>
-      <p class="mt-4 max-w-xl text-lg text-ink-2">網站建置中。這一頁用來確認版型、色彩與字型設定。</p>
+      <p class="mt-4 max-w-xl text-lg text-ink-2">網站建置中。這一頁暫時用來檢查共用版型和產品資料。</p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a
-          href={url('')}
-          class="inline-flex h-12 items-center rounded-full bg-brand px-7 font-bold text-white transition hover:bg-brand-dark"
-        >找機型</a>
-        <a
-          href={url('')}
-          class="inline-flex h-12 items-center rounded-full bg-cta px-7 font-bold text-white transition hover:brightness-95"
-        >預約到府試機</a>
+        {
+          categories.map((c) => (
+            <a
+              href={url(categoryPath(c))}
+              class="inline-flex h-12 items-center rounded-full bg-white px-6 font-bold text-ink shadow-sm transition-colors hover:bg-brand hover:text-white"
+            >
+              {c.name}
+            </a>
+          ))
+        }
       </div>
     </section>
 
-    <section class="reveal mt-16 grid gap-5 sm:grid-cols-3">
-      <div class="rounded-card bg-brand p-8 text-white">
-        <div class="font-num text-4xl font-extrabold">40</div>
-        <div class="text-sm opacity-90">年在地經營</div>
-      </div>
-      <div class="rounded-card bg-brand p-8 text-white">
-        <div class="font-num text-4xl font-extrabold">300+</div>
-        <div class="text-sm opacity-90">企業採用</div>
-      </div>
-      <div class="rounded-card bg-brand p-8 text-white">
-        <div class="font-num text-4xl font-extrabold">365</div>
-        <div class="text-sm opacity-90">天機台保固</div>
+    <section class="mt-14">
+      <h2 class="text-2xl font-bold">熱門機型</h2>
+      <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {popular.map((p) => <ProductCard product={p} />)}
       </div>
     </section>
-
-    <p class="mt-10 text-sm text-muted">建置模式：{SITE_MODE}</p>
-  </main>
+  </div>
 </BaseLayout>

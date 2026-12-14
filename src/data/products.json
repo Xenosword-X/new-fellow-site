@@ -1,0 +1,2049 @@
+[
+  {
+    "id": "cb-21",
+    "name": "自動洗地機 CB-21",
+    "model": "CB-21",
+    "category": "scrubbers",
+    "type": "自走式",
+    "power": "電池",
+    "image": "../assets/products/cb-21.webp",
+    "gallery": [
+      "../assets/products/cb-21d-effect-01.webp",
+      "../assets/products/cb-21d-effect-02.webp",
+      "../assets/products/cb-21d-effect-03.webp"
+    ],
+    "keySpecs": [
+      {
+        "label": "清洗寬度",
+        "value": "530 mm"
+      },
+      {
+        "label": "清洗效率",
+        "value": "2,650 平方公尺/時"
+      },
+      {
+        "label": "工作時間",
+        "value": "3 小時"
+      },
+      {
+        "label": "清水桶",
+        "value": "46 L"
+      }
+    ],
+    "specs": [
+      {
+        "title": null,
+        "items": [
+          {
+            "label": "動力方式",
+            "value": "電池充電式"
+          },
+          {
+            "label": "清洗效率",
+            "value": "2,650 平方公尺/時"
+          },
+          {
+            "label": "使用時間",
+            "value": "3 小時"
+          },
+          {
+            "label": "清洗寬度",
+            "value": "530 mm"
+          },
+          {
+            "label": "刮水弓寬度",
+            "value": "780 mm"
+          },
+          {
+            "label": "電源",
+            "value": "DC 24V"
+          },
+          {
+            "label": "盤刷",
+            "value": "20 英吋 × 1PC"
+          },
+          {
+            "label": "噪音值",
+            "value": "65 dBA"
+          },
+          {
+            "label": "盤刷速度",
+            "value": "200 RPM"
+          },
+          {
+            "label": "盤刷馬達",
+            "value": "550 W"
+          },
+          {
+            "label": "真空馬達",
+            "value": "500 W"
+          },
+          {
+            "label": "行走馬達",
+            "value": "—–"
+          },
+          {
+            "label": "行進方式",
+            "value": "盤刷自走式"
+          },
+          {
+            "label": "行進速度",
+            "value": "—–"
+          },
+          {
+            "label": "刷壓",
+            "value": "30 kg"
+          },
+          {
+            "label": "清水桶容量",
+            "value": "46 L"
+          },
+          {
+            "label": "污水桶容量",
+            "value": "56 L"
+          },
+          {
+            "label": "電池",
+            "value": "12V/130Ah × 2PCs"
+          },
+          {
+            "label": "充電機",
+            "value": "24V/15A 全自動充電機"
+          },
+          {
+            "label": "尺寸",
+            "value": "長 1,290 × 寬 590 × 高 1,070 (mm)"
+          }
+        ]
+      }
+    ],
+    "summary": "",
+    "features": [],
+    "youtube": "vszcsQtg_1M",
+    "catalogPdf": "https://irp.cdn-website.com/bef5147f/files/uploaded/auto-scrubber-CB-21-CB-21D-catalog.pdf",
+    "officialUrl": "https://www.fellow.com.tw/product/auto-scrubber-cb-21",
+    "popular": false,
+    "sort": 10
+  },
+  {
+    "id": "cb-21d",
+    "name": "自動洗地機 CB-21D",
+    "model": "CB-21D",
+    "category": "scrubbers",
+    "type": "自走式",
+    "power": "電池",
+    "image": "../assets/products/cb-21d.webp",
+    "gallery": [
+      "../assets/products/cb-21d-effect-01.webp",
+      "../assets/products/cb-21d-effect-02.webp",
+      "../assets/products/cb-21d-effect-03.webp"
+    ],
+    "keySpecs": [
+      {
+        "label": "清洗寬度",
+        "value": "530 mm"
+      },
+      {
+        "label": "清洗效率",
+        "value": "2,650 平方公尺/時"
+      },
+      {
+        "label": "工作時間",
+        "value": "3 小時"
+      },
+      {
+        "label": "清水桶",
+        "value": "46 L"
+      }
+    ],
+    "specs": [
+      {
+        "title": null,
+        "items": [
+          {
+            "label": "動力方式",
+            "value": "電池充電式"
+          },
+          {
+            "label": "清洗效率",
+            "value": "2,650 平方公尺/時"
+          },
+          {
+            "label": "使用時間",
+            "value": "3 小時"
+          },
+          {
+            "label": "清洗寬度",
+            "value": "530 mm"
+          },
+          {
+            "label": "刮水弓寬度",
+            "value": "780 mm"
+          },
+          {
+            "label": "電源",
+            "value": "DC 24V"
+          },
+          {
+            "label": "盤刷",
+            "value": "20 英吋 × 1PC"
+          },
+          {
+            "label": "噪音值",
+            "value": "65 dBA"
+          },
+          {
+            "label": "盤刷速度",
+            "value": "200 RPM"
+          },
+          {
+            "label": "盤刷馬達",
+            "value": "550 W"
+          },
+          {
+            "label": "真空馬達",
+            "value": "500 W"
+          },
+          {
+            "label": "行走馬達",
+            "value": "400 W"
+          },
+          {
+            "label": "行進方式",
+            "value": "前輪含驅動馬達自走式"
+          },
+          {
+            "label": "行進速度",
+            "value": "0 – 5公里/時"
+          },
+          {
+            "label": "刷壓",
+            "value": "30 kg"
+          },
+          {
+            "label": "清水桶容量",
+            "value": "46 L"
+          },
+          {
+            "label": "污水桶容量",
+            "value": "56 L"
+          },
+          {
+            "label": "電池",
+            "value": "12V/130Ah × 2PCs"
+          },
+          {
+            "label": "充電機",
+            "value": "24V/15A 全自動充電機"
+          },
+          {
+            "label": "尺寸",
+            "value": "長 1,290 × 寬 590 × 高 1,070 (mm)"
+          }
+        ]
+      }
+    ],
+    "summary": "",
+    "features": [],
+    "youtube": "vszcsQtg_1M",
+    "catalogPdf": "https://irp.cdn-website.com/bef5147f/files/uploaded/auto-scrubber-CB-21-CB-21D-catalog.pdf",
+    "officialUrl": "https://www.fellow.com.tw/product/auto-scrubber-cb-21d",
+    "popular": true,
+    "sort": 11
+  },
+  {
+    "id": "db-33",
+    "name": "駕駛式洗地機 DB-33",
+    "model": "DB-33",
+    "category": "scrubbers",
+    "type": "駕駛式",
+    "power": "電池",
+    "image": "../assets/products/db-33.webp",
+    "gallery": [
+      "../assets/products/db-33-effect-01.webp",
+      "../assets/products/db-33-effect-02.webp",
+      "../assets/products/db-33-effect-03.webp"
+    ],
+    "keySpecs": [
+      {
+        "label": "清洗寬度",
+        "value": "850 mm"
+      },
+      {
+        "label": "清洗效率",
+        "value": "4,800 平方公尺/時"
+      },
+      {
+        "label": "工作時間",
+        "value": "4 ~6 小時"
+      },
+      {
+        "label": "清水桶",
+        "value": "152 L"
+      }
+    ],
+    "specs": [
+      {
+        "title": null,
+        "items": [
+          {
+            "label": "動力方式",
+            "value": "電池充電式"
+          },
+          {
+            "label": "清洗效率",
+            "value": "4,800 平方公尺/時"
+          },
+          {
+            "label": "使用時間",
+            "value": "4 ~6 小時"
+          },
+          {
+            "label": "清洗寬度",
+            "value": "850 mm"
+          },
+          {
+            "label": "刮水弓寬度",
+            "value": "1,120 mm"
+          },
+          {
+            "label": "盤刷",
+            "value": "17 英吋 × 2PCs"
+          },
+          {
+            "label": "盤刷速度",
+            "value": "220 RPM"
+          },
+          {
+            "label": "盤刷馬達",
+            "value": "800 W × 2PCs"
+          },
+          {
+            "label": "真空馬達",
+            "value": "500 W"
+          },
+          {
+            "label": "行走馬達",
+            "value": "800 W"
+          },
+          {
+            "label": "行進方式",
+            "value": "駕駛式"
+          },
+          {
+            "label": "行進速度",
+            "value": "0 – 6公里/時"
+          },
+          {
+            "label": "最小迴轉半徑",
+            "value": "130 cm"
+          },
+          {
+            "label": "空車爬坡度",
+            "value": "15% / 8.5°"
+          },
+          {
+            "label": "清水桶容量",
+            "value": "152 L"
+          },
+          {
+            "label": "污水桶容量",
+            "value": "160 L"
+          },
+          {
+            "label": "電池",
+            "value": "24V/240Ah (高效能產業用電池2V×12PCs)"
+          },
+          {
+            "label": "充電機",
+            "value": "DC 24V/30A 全自動充電機"
+          },
+          {
+            "label": "尺寸",
+            "value": "長 1,760 × 寬 900 × 高 1,260 (mm)"
+          }
+        ]
+      }
+    ],
+    "summary": "",
+    "features": [],
+    "youtube": "OfzemrDf4_k",
+    "catalogPdf": "https://irp.cdn-website.com/bef5147f/files/uploaded/ride-on-scrubber-DB-33-DB-40-catalog.pdf",
+    "officialUrl": "https://www.fellow.com.tw/product/ride-on-scrubber-db-33",
+    "popular": false,
+    "sort": 20
+  },
+  {
+    "id": "db660",
+    "name": "駕駛式洗地機 DB660",
+    "model": "DB660",
+    "category": "scrubbers",
+    "type": "駕駛式",
+    "power": "電池",
+    "image": "../assets/products/db660.webp",
+    "gallery": [],
+    "keySpecs": [
+      {
+        "label": "清洗寬度",
+        "value": "660 mm"
+      },
+      {
+        "label": "清洗效率",
+        "value": "3,960 平方公尺/時 (最大)"
+      },
+      {
+        "label": "工作時間",
+        "value": "3 ~ 4 小時"
+      },
+      {
+        "label": "清水桶",
+        "value": "75 L"
+      }
+    ],
+    "specs": [
+      {
+        "title": null,
+        "items": [
+          {
+            "label": "動力方式",
+            "value": "電池充電式"
+          },
+          {
+            "label": "清洗效率",
+            "value": "3,960 平方公尺/時 (最大)"
+          },
+          {
+            "label": "工作時間",
+            "value": "3 ~ 4 小時"
+          },
+          {
+            "label": "清洗寬度",
+            "value": "660 mm"
+          },
+          {
+            "label": "刮水弓寬度",
+            "value": "1,000 mm"
+          },
+          {
+            "label": "盤刷尺寸",
+            "value": "13英吋 × 2只"
+          },
+          {
+            "label": "盤刷轉速",
+            "value": "220 轉/分"
+          },
+          {
+            "label": "盤刷馬達",
+            "value": "380W × 2只"
+          },
+          {
+            "label": "真空馬達",
+            "value": "500W"
+          },
+          {
+            "label": "驅動馬達",
+            "value": "800W"
+          },
+          {
+            "label": "行進系統",
+            "value": "0~6 公里/時 (可變速、前進、後退)"
+          },
+          {
+            "label": "最小迴轉半徑",
+            "value": "220 cm"
+          },
+          {
+            "label": "空車爬坡度",
+            "value": "26.5% / 15°"
+          },
+          {
+            "label": "清水桶容量",
+            "value": "75 L"
+          },
+          {
+            "label": "污水桶容量",
+            "value": "85 L"
+          },
+          {
+            "label": "電池",
+            "value": "12V/150AH × 2只"
+          },
+          {
+            "label": "充電機",
+            "value": "直流輸出 24V/15A"
+          },
+          {
+            "label": "機身重量",
+            "value": "230kg (含電池 280kg)"
+          },
+          {
+            "label": "機身尺寸",
+            "value": "長 1,360 × 寬 800 × 高 1,200 (mm)"
+          }
+        ]
+      }
+    ],
+    "summary": "",
+    "features": [],
+    "youtube": null,
+    "catalogPdf": "https://irp.cdn-website.com/bef5147f/files/uploaded/ride-on-scrubber-DB660-catalog.pdf",
+    "officialUrl": "https://www.fellow.com.tw/product/ride-on-scrubber-db660",
+    "popular": true,
+    "sort": 21
+  },
+  {
+    "id": "db860",
+    "name": "駕駛式洗地機 DB860",
+    "model": "DB860",
+    "category": "scrubbers",
+    "type": "駕駛式",
+    "power": "電池",
+    "image": "../assets/products/db860.webp",
+    "gallery": [],
+    "keySpecs": [
+      {
+        "label": "清洗寬度",
+        "value": "860 mm"
+      },
+      {
+        "label": "清洗效率",
+        "value": "5,160 平方公尺/時 (最大)"
+      },
+      {
+        "label": "工作時間",
+        "value": "4 ~ 5 小時"
+      },
+      {
+        "label": "清水桶",
+        "value": "150 L"
+      }
+    ],
+    "specs": [
+      {
+        "title": null,
+        "items": [
+          {
+            "label": "動力方式",
+            "value": "電池充電式"
+          },
+          {
+            "label": "清洗效率",
+            "value": "5,160 平方公尺/時 (最大)"
+          },
+          {
+            "label": "工作時間",
+            "value": "4 ~ 5 小時"
+          },
+          {
+            "label": "清洗寬度",
+            "value": "860 mm"
+          },
+          {
+            "label": "刮水弓寬度",
+            "value": "1,200 mm"
+          },
+          {
+            "label": "盤刷尺寸",
+            "value": "17英吋 × 2只"
+          },
+          {
+            "label": "盤刷轉速",
+            "value": "220 轉/分"
+          },
+          {
+            "label": "盤刷馬達",
+            "value": "600W × 2只"
+          },
+          {
+            "label": "真空馬達",
+            "value": "600W"
+          },
+          {
+            "label": "驅動馬達",
+            "value": "1200W"
+          },
+          {
+            "label": "行進系統",
+            "value": "0~6 公里/時 (可變速、前進、後退)"
+          },
+          {
+            "label": "最小迴轉半徑",
+            "value": "270 cm"
+          },
+          {
+            "label": "空車爬坡度",
+            "value": "26.5% / 15°"
+          },
+          {
+            "label": "清水桶容量",
+            "value": "150 L"
+          },
+          {
+            "label": "污水桶容量",
+            "value": "160 L"
+          },
+          {
+            "label": "電池",
+            "value": "6V/240AH × 4只"
+          },
+          {
+            "label": "充電機",
+            "value": "直流輸出 24V/25A"
+          },
+          {
+            "label": "機身重量",
+            "value": "300kg (含電池 425kg)"
+          },
+          {
+            "label": "機身尺寸",
+            "value": "長 1,660 × 寬 920 × 高 1,380 (mm)"
+          }
+        ]
+      }
+    ],
+    "summary": "",
+    "features": [],
+    "youtube": null,
+    "catalogPdf": "https://irp.cdn-website.com/bef5147f/files/uploaded/ride-on-scrubber-DB860-catalog.pdf",
+    "officialUrl": "https://www.fellow.com.tw/product/ride-on-scrubber-db860",
+    "popular": false,
+    "sort": 22
+  },
+  {
+    "id": "26-b",
+    "name": "自動掃地機 26-B",
+    "model": "26-B",
+    "category": "sweepers",
+    "type": "自走式",
+    "power": "電池",
+    "image": "../assets/products/26-b.webp",
+    "gallery": [],
+    "keySpecs": [
+      {
+        "label": "清掃寬度",
+        "value": "660 mm"
+      },
+      {
+        "label": "清掃效率",
+        "value": "2,925 平方公尺/時"
+      },
+      {
+        "label": "工作時間",
+        "value": "3 小時"
+      },
+      {
+        "label": "垃圾箱",
+        "value": "40 L"
+      }
+    ],
+    "specs": [
+      {
+        "title": null,
+        "items": [
+          {
+            "label": "動力方式",
+            "value": "電池充電式"
+          },
+          {
+            "label": "清掃效率",
+            "value": "2,925 平方公尺/時"
+          },
+          {
+            "label": "使用時間",
+            "value": "3 小時"
+          },
+          {
+            "label": "清掃寬度",
+            "value": "660 mm"
+          },
+          {
+            "label": "清掃寬度(不含邊刷)",
+            "value": "500 mm"
+          },
+          {
+            "label": "主刷",
+            "value": "Ø265 mm × 500 mm"
+          },
+          {
+            "label": "邊刷",
+            "value": "Ø400 mm"
+          },
+          {
+            "label": "馬達",
+            "value": "無刷馬達 DC 24V / 800W"
+          },
+          {
+            "label": "電池",
+            "value": "12V/100Ah × 2PCs"
+          },
+          {
+            "label": "垃圾箱容量",
+            "value": "40 L"
+          },
+          {
+            "label": "過濾系統",
+            "value": "4.5 m² (2個濾塵筒)"
+          },
+          {
+            "label": "自走系統",
+            "value": "0 – 4.5 公里/時"
+          },
+          {
+            "label": "充電機",
+            "value": "DC 24V/15A (微電腦控制，電池充飽後自動斷電)"
+          },
+          {
+            "label": "底盤高度",
+            "value": "60 mm"
+          },
+          {
+            "label": "機身尺寸",
+            "value": "長 1,080 mm × 寬 580 mm × 高 910 mm"
+          },
+          {
+            "label": "重量",
+            "value": "82 kg"
+          },
+          {
+            "label": "重量(含電池)",
+            "value": "130 kg"
+          }
+        ]
+      }
+    ],
+    "summary": "",
+    "features": [],
+    "youtube": "CKV9hmLcIo8",
+    "catalogPdf": "https://irp.cdn-website.com/bef5147f/files/uploaded/vacuum-sweeper-26-B-26-G-36-B-36-G-catalog.pdf",
+    "officialUrl": "https://www.fellow.com.tw/product/vacuum-sweeper-26-b",
+    "popular": false,
+    "sort": 10
+  },
+  {
+    "id": "36-b",
+    "name": "自動掃地機 36-B",
+    "model": "36-B",
+    "category": "sweepers",
+    "type": "自走式",
+    "power": "電池",
+    "image": "../assets/products/36-b.webp",
+    "gallery": [
+      "../assets/products/36-b-effect-01.webp"
+    ],
+    "keySpecs": [
+      {
+        "label": "清掃寬度",
+        "value": "920 mm"
+      },
+      {
+        "label": "清掃效率",
+        "value": "4,140 平方公尺/時"
+      },
+      {
+        "label": "工作時間",
+        "value": "3 小時"
+      },
+      {
+        "label": "垃圾箱",
+        "value": "42 L"
+      }
+    ],
+    "specs": [
+      {
+        "title": null,
+        "items": [
+          {
+            "label": "動力方式",
+            "value": "電池充電式"
+          },
+          {
+            "label": "清掃效率",
+            "value": "4,140 平方公尺/時"
+          },
+          {
+            "label": "使用時間",
+            "value": "3 小時"
+          },
+          {
+            "label": "清掃寬度",
+            "value": "920 mm"
+          },
+          {
+            "label": "清掃寬度(不含邊刷)",
+            "value": "700 mm"
+          },
+          {
+            "label": "主刷",
+            "value": "Ø265 mm × 700 mm"
+          },
+          {
+            "label": "邊刷",
+            "value": "Ø570 mm"
+          },
+          {
+            "label": "馬達",
+            "value": "無刷馬達 DC 24V / 800W"
+          },
+          {
+            "label": "電池",
+            "value": "12V/100Ah × 2PCs"
+          },
+          {
+            "label": "垃圾箱容量",
+            "value": "42 L"
+          },
+          {
+            "label": "過濾系統",
+            "value": "6.15 m² (3個濾塵筒)"
+          },
+          {
+            "label": "自走系統",
+            "value": "0 – 4.5 公里/時"
+          },
+          {
+            "label": "充電機",
+            "value": "DC 24V/15A (微電腦控制，電池充飽後自動斷電)"
+          },
+          {
+            "label": "底盤高度",
+            "value": "60 mm"
+          },
+          {
+            "label": "機身尺寸",
+            "value": "長 1,160 mm × 寬 770 mm × 高 970 mm"
+          },
+          {
+            "label": "重量",
+            "value": "102 kg"
+          },
+          {
+            "label": "重量(含電池)",
+            "value": "150 kg"
+          }
+        ]
+      }
+    ],
+    "summary": "",
+    "features": [],
+    "youtube": "CKV9hmLcIo8",
+    "catalogPdf": "https://irp.cdn-website.com/bef5147f/files/uploaded/vacuum-sweeper-26-B-26-G-36-B-36-G-catalog.pdf",
+    "officialUrl": "https://www.fellow.com.tw/product/vacuum-sweeper-36-b",
+    "popular": true,
+    "sort": 11
+  },
+  {
+    "id": "26-g",
+    "name": "自動掃地機 26-G",
+    "model": "26-G",
+    "category": "sweepers",
+    "type": "自走式",
+    "power": "汽油引擎",
+    "image": "../assets/products/26-g.webp",
+    "gallery": [],
+    "keySpecs": [
+      {
+        "label": "清掃寬度",
+        "value": "660 mm"
+      },
+      {
+        "label": "清掃效率",
+        "value": "2,925 平方公尺/時"
+      },
+      {
+        "label": "工作時間",
+        "value": "24 小時"
+      },
+      {
+        "label": "垃圾箱",
+        "value": "40 L"
+      }
+    ],
+    "specs": [
+      {
+        "title": null,
+        "items": [
+          {
+            "label": "動力方式",
+            "value": "汽油引擎式 (Honda GX-160)"
+          },
+          {
+            "label": "清掃效率",
+            "value": "2,925 平方公尺/時"
+          },
+          {
+            "label": "使用時間",
+            "value": "24 小時"
+          },
+          {
+            "label": "清掃寬度",
+            "value": "660 mm"
+          },
+          {
+            "label": "清掃寬度(不含邊刷)",
+            "value": "500 mm"
+          },
+          {
+            "label": "主刷",
+            "value": "Ø265 mm × 500 mm"
+          },
+          {
+            "label": "邊刷",
+            "value": "Ø400 mm"
+          },
+          {
+            "label": "電池",
+            "value": "12V/4Ah × 1PC"
+          },
+          {
+            "label": "垃圾箱容量",
+            "value": "40 L"
+          },
+          {
+            "label": "過濾系統",
+            "value": "4.5 m² (2個濾塵筒)"
+          },
+          {
+            "label": "自走系統",
+            "value": "0 – 4.5 公里/時"
+          },
+          {
+            "label": "充電機",
+            "value": "DC 12V/4A"
+          },
+          {
+            "label": "底盤高度",
+            "value": "60 mm"
+          },
+          {
+            "label": "機身尺寸",
+            "value": "長 1,080 mm × 寬 580 mm × 高 910 mm"
+          },
+          {
+            "label": "重量",
+            "value": "100 kg"
+          },
+          {
+            "label": "重量(含電池)",
+            "value": "102 kg"
+          }
+        ]
+      }
+    ],
+    "summary": "",
+    "features": [],
+    "youtube": "FLpQNQBZl8c",
+    "catalogPdf": "https://irp.cdn-website.com/bef5147f/files/uploaded/vacuum-sweeper-26-B-26-G-36-B-36-G-catalog.pdf",
+    "officialUrl": "https://www.fellow.com.tw/product/vacuum-sweeper-26-g",
+    "popular": false,
+    "sort": 12
+  },
+  {
+    "id": "36-g",
+    "name": "自動掃地機 36-G",
+    "model": "36-G",
+    "category": "sweepers",
+    "type": "自走式",
+    "power": "汽油引擎",
+    "image": "../assets/products/36-g.webp",
+    "gallery": [],
+    "keySpecs": [
+      {
+        "label": "清掃寬度",
+        "value": "920 mm"
+      },
+      {
+        "label": "清掃效率",
+        "value": "4,140 平方公尺/時"
+      },
+      {
+        "label": "工作時間",
+        "value": "24 小時"
+      },
+      {
+        "label": "垃圾箱",
+        "value": "42 L"
+      }
+    ],
+    "specs": [
+      {
+        "title": null,
+        "items": [
+          {
+            "label": "動力方式",
+            "value": "汽油引擎式 (Honda GX-160)"
+          },
+          {
+            "label": "清掃效率",
+            "value": "4,140 平方公尺/時"
+          },
+          {
+            "label": "使用時間",
+            "value": "24 小時"
+          },
+          {
+            "label": "清掃寬度",
+            "value": "920 mm"
+          },
+          {
+            "label": "清掃寬度(不含邊刷)",
+            "value": "700 mm"
+          },
+          {
+            "label": "主刷",
+            "value": "Ø265 mm × 700 mm"
+          },
+          {
+            "label": "邊刷",
+            "value": "Ø570 mm"
+          },
+          {
+            "label": "電池",
+            "value": "12V/4Ah × 1PC"
+          },
+          {
+            "label": "垃圾箱容量",
+            "value": "42 L"
+          },
+          {
+            "label": "過濾系統",
+            "value": "6.15 m² (3個濾塵筒)"
+          },
+          {
+            "label": "自走系統",
+            "value": "0 – 4.5 公里/時"
+          },
+          {
+            "label": "充電機",
+            "value": "DC 12V/4A"
+          },
+          {
+            "label": "底盤高度",
+            "value": "60 mm"
+          },
+          {
+            "label": "機身尺寸",
+            "value": "長 1,160 mm × 寬 770 mm × 高 970 mm"
+          },
+          {
+            "label": "重量",
+            "value": "122 kg"
+          },
+          {
+            "label": "重量(含電池)",
+            "value": "124 kg"
+          }
+        ]
+      }
+    ],
+    "summary": "",
+    "features": [],
+    "youtube": "CKV9hmLcIo8",
+    "catalogPdf": "https://irp.cdn-website.com/bef5147f/files/uploaded/vacuum-sweeper-26-B-26-G-36-B-36-G-catalog.pdf",
+    "officialUrl": "https://www.fellow.com.tw/product/vacuum-sweeper-36-g",
+    "popular": false,
+    "sort": 13
+  },
+  {
+    "id": "d-36b",
+    "name": "駕駛式掃地機 D-36B",
+    "model": "D-36B",
+    "category": "sweepers",
+    "type": "駕駛式",
+    "power": "電池",
+    "image": "../assets/products/d-36b.webp",
+    "gallery": [
+      "../assets/products/d-48b-effect-01.webp",
+      "../assets/products/d-48b-effect-02.webp",
+      "../assets/products/d-48b-effect-03.webp"
+    ],
+    "keySpecs": [
+      {
+        "label": "清掃寬度",
+        "value": "1,140 mm"
+      },
+      {
+        "label": "清掃效率",
+        "value": "6,840 平方公尺/時"
+      },
+      {
+        "label": "工作時間",
+        "value": "4 小時"
+      },
+      {
+        "label": "垃圾箱",
+        "value": "60 L"
+      }
+    ],
+    "specs": [
+      {
+        "title": null,
+        "items": [
+          {
+            "label": "動力方式",
+            "value": "電池充電式"
+          },
+          {
+            "label": "直流馬達",
+            "value": "24V × 4HP (3w)"
+          },
+          {
+            "label": "清掃效率",
+            "value": "6,840 平方公尺/時"
+          },
+          {
+            "label": "使用時間",
+            "value": "4 小時"
+          },
+          {
+            "label": "清掃寬度(含兩邊刷)",
+            "value": "1,140 mm"
+          },
+          {
+            "label": "清掃寬度(含單邊刷)",
+            "value": "920 mm"
+          },
+          {
+            "label": "清掃寬度(不含邊刷)",
+            "value": "700 mm"
+          },
+          {
+            "label": "主刷",
+            "value": "Ø265 mm × 700 mm"
+          },
+          {
+            "label": "邊刷",
+            "value": "Ø400 mm"
+          },
+          {
+            "label": "電池",
+            "value": "24V/225Ah (高效能產業用電池6V×4PCs)"
+          },
+          {
+            "label": "垃圾箱容量",
+            "value": "60 L"
+          },
+          {
+            "label": "過濾系統",
+            "value": "6.15 m² (3個濾塵筒)"
+          },
+          {
+            "label": "清塵系統",
+            "value": "電動震塵"
+          },
+          {
+            "label": "行進系統",
+            "value": "駕駛式 0 ~ 6 公里/時 (無段變速控制，前進、後退)"
+          },
+          {
+            "label": "充電機",
+            "value": "DC 24V/30A (微電腦控制，電池充飽後自動斷電)"
+          },
+          {
+            "label": "爬坡度",
+            "value": "15% / 8.5°"
+          },
+          {
+            "label": "底盤高度",
+            "value": "80 mm (高底盤設計，不易撞傷底部)"
+          },
+          {
+            "label": "機身尺寸",
+            "value": "長 1,320 mm × 寬 850 mm × 高 1,260 mm"
+          },
+          {
+            "label": "重量",
+            "value": "258 kg"
+          },
+          {
+            "label": "重量(含電池)",
+            "value": "360 kg"
+          },
+          {
+            "label": "選購配備",
+            "value": "倒車喇叭 / 閃光警示燈 / 駕駛室頂棚 / 電池組滾輪架"
+          }
+        ]
+      }
+    ],
+    "summary": "",
+    "features": [],
+    "youtube": "d4z9lAxRzSI",
+    "catalogPdf": "https://irp.cdn-website.com/bef5147f/files/uploaded/ride-on-sweeper-D-36B-D-48B-catalog.pdf",
+    "officialUrl": "https://www.fellow.com.tw/product/ride-on-sweeper-d-36b",
+    "popular": false,
+    "sort": 20
+  },
+  {
+    "id": "d-48b",
+    "name": "駕駛式掃地機 D-48B",
+    "model": "D-48B",
+    "category": "sweepers",
+    "type": "駕駛式",
+    "power": "電池",
+    "image": "../assets/products/d-48b.webp",
+    "gallery": [
+      "../assets/products/d-48b-effect-01.webp",
+      "../assets/products/d-48b-effect-02.webp",
+      "../assets/products/d-48b-effect-03.webp"
+    ],
+    "keySpecs": [
+      {
+        "label": "清掃寬度",
+        "value": "1,440 mm"
+      },
+      {
+        "label": "清掃效率",
+        "value": "8,640 平方公尺/時 (最大)"
+      },
+      {
+        "label": "工作時間",
+        "value": "可達 3.5 小時"
+      },
+      {
+        "label": "垃圾箱",
+        "value": "80 L (最大)"
+      }
+    ],
+    "specs": [
+      {
+        "title": null,
+        "items": [
+          {
+            "label": "動力方式",
+            "value": "電池充電式"
+          },
+          {
+            "label": "直流馬達",
+            "value": "24V × 5HP (3.7kW)"
+          },
+          {
+            "label": "清掃效率",
+            "value": "8,640 平方公尺/時 (最大)"
+          },
+          {
+            "label": "使用時間",
+            "value": "可達 3.5 小時"
+          },
+          {
+            "label": "清掃寬度(含左右邊刷)",
+            "value": "1,440 mm"
+          },
+          {
+            "label": "清掃寬度(含單邊刷)",
+            "value": "1,220 mm"
+          },
+          {
+            "label": "清掃寬度(不含邊刷)",
+            "value": "1,000 mm"
+          },
+          {
+            "label": "主刷",
+            "value": "直徑 300 mm × 長 1,000 mm"
+          },
+          {
+            "label": "邊刷",
+            "value": "直徑 400 mm"
+          },
+          {
+            "label": "電池",
+            "value": "24V / 240Ah (高效能產業用電池 6V × 4PCS)"
+          },
+          {
+            "label": "垃圾箱容量",
+            "value": "80 L (最大)"
+          },
+          {
+            "label": "過濾系統",
+            "value": "10.25 m² (5個濾塵筒)"
+          },
+          {
+            "label": "清塵系統",
+            "value": "電動震塵"
+          },
+          {
+            "label": "充電機",
+            "value": "直流輸出 24V / 30A (微電腦控制，電池充飽後自動斷電)"
+          },
+          {
+            "label": "爬坡度",
+            "value": "15% / 8.5°"
+          },
+          {
+            "label": "底盤高度",
+            "value": "8 cm (高底盤設計，不易撞傷底部)"
+          },
+          {
+            "label": "機身尺寸",
+            "value": "長 1,740 × 寬 1,150 × 高 1,260 (mm)"
+          },
+          {
+            "label": "重量",
+            "value": "318 kg"
+          },
+          {
+            "label": "重量(含電池)",
+            "value": "420 kg"
+          },
+          {
+            "label": "選購配備",
+            "value": "倒車喇叭 / 閃光警示燈 / 駕駛室頂棚 / 電池組滾輪架"
+          }
+        ]
+      }
+    ],
+    "summary": "",
+    "features": [],
+    "youtube": "mwNoQ0n9XHA",
+    "catalogPdf": "https://irp.cdn-website.com/bef5147f/files/uploaded/ride-on-sweeper-D-36B-D-48B-catalog.pdf",
+    "officialUrl": "https://www.fellow.com.tw/product/ride-on-sweeper-d-48b",
+    "popular": false,
+    "sort": 21
+  },
+  {
+    "id": "d2",
+    "name": "駕駛式掃地機 D2",
+    "model": "D2",
+    "category": "sweepers",
+    "type": "駕駛式",
+    "power": "電池",
+    "image": "../assets/products/d2.webp",
+    "gallery": [],
+    "keySpecs": [
+      {
+        "label": "清掃寬度",
+        "value": "1,500 mm"
+      },
+      {
+        "label": "清掃效率",
+        "value": "10,500 平方公尺/時 (最大)"
+      },
+      {
+        "label": "工作時間",
+        "value": "3 ~ 4 小時"
+      },
+      {
+        "label": "垃圾箱",
+        "value": "155 公升 (最大)"
+      }
+    ],
+    "specs": [
+      {
+        "title": null,
+        "items": [
+          {
+            "label": "動力方式",
+            "value": "電池充電式"
+          },
+          {
+            "label": "清掃效率",
+            "value": "10,500 平方公尺/時 (最大)"
+          },
+          {
+            "label": "工作時間",
+            "value": "3 ~ 4 小時"
+          },
+          {
+            "label": "清掃寬度(含左右邊刷)",
+            "value": "1,500 mm"
+          },
+          {
+            "label": "主刷",
+            "value": "直徑 300 mm × 長 800 mm"
+          },
+          {
+            "label": "邊刷",
+            "value": "直徑 500 mm"
+          },
+          {
+            "label": "行進系統",
+            "value": "0~7 公里/時"
+          },
+          {
+            "label": "垃圾箱容量",
+            "value": "155 公升 (最大)"
+          },
+          {
+            "label": "水箱容量",
+            "value": "150 公升 (最大)"
+          },
+          {
+            "label": "空車爬坡度",
+            "value": "26.5% / 15°"
+          },
+          {
+            "label": "過濾系統",
+            "value": "8.4平方公尺 (2個濾塵筒)"
+          },
+          {
+            "label": "清塵系統",
+            "value": "電動震塵"
+          },
+          {
+            "label": "電池",
+            "value": "12V/150AH × 4只"
+          },
+          {
+            "label": "充電機",
+            "value": "直流輸出 48V/15A"
+          },
+          {
+            "label": "機身重量",
+            "value": "570kg (含電池 670kg)"
+          },
+          {
+            "label": "機身尺寸",
+            "value": "長 1,880 × 寬 1,450 × 高 1,230 (mm)"
+          }
+        ]
+      }
+    ],
+    "summary": "",
+    "features": [],
+    "youtube": null,
+    "catalogPdf": "https://irp.cdn-website.com/bef5147f/files/uploaded/ride-on-sweeper-D2-catalog.pdf",
+    "officialUrl": "https://www.fellow.com.tw/product/ride-on-sweeper-d2",
+    "popular": true,
+    "sort": 22
+  },
+  {
+    "id": "s100-n",
+    "name": "S100-N 商用清潔機器人",
+    "model": "S100-N",
+    "category": "robots",
+    "type": "清潔機器人",
+    "power": null,
+    "image": "../assets/products/s100-n.webp",
+    "gallery": [],
+    "keySpecs": [
+      {
+        "label": "清潔寬度",
+        "value": "100cm"
+      },
+      {
+        "label": "清潔效率",
+        "value": "3000m²/h"
+      },
+      {
+        "label": "續航",
+        "value": "6h (綜合工況)"
+      },
+      {
+        "label": "水箱",
+        "value": "60L"
+      }
+    ],
+    "specs": [
+      {
+        "title": null,
+        "items": [
+          {
+            "label": "外型尺寸",
+            "value": "1706(L)x927(W)x1199(H)mm"
+          },
+          {
+            "label": "機體重量",
+            "value": "395kg"
+          },
+          {
+            "label": "清掃寬度",
+            "value": "100cm"
+          },
+          {
+            "label": "電池規格",
+            "value": "24V/200Ah"
+          },
+          {
+            "label": "最大清潔效率",
+            "value": "3000m²/h"
+          },
+          {
+            "label": "水箱容量",
+            "value": "60L"
+          },
+          {
+            "label": "垃圾盒容量",
+            "value": "60L"
+          },
+          {
+            "label": "攀爬坡度",
+            "value": "≤10°"
+          },
+          {
+            "label": "充電時間",
+            "value": "4-5h"
+          },
+          {
+            "label": "最小轉彎半徑",
+            "value": "150cm"
+          },
+          {
+            "label": "運行噪音",
+            "value": "≤70dB(A)"
+          },
+          {
+            "label": "最大行進速度",
+            "value": "5km/h"
+          },
+          {
+            "label": "續航時間",
+            "value": "6h (綜合工況)"
+          },
+          {
+            "label": "適用環境(室外)",
+            "value": "-15-40°C"
+          },
+          {
+            "label": "適用地板",
+            "value": "水泥地、水磨石、瀝青、小方磚、毛石、大理石"
+          }
+        ]
+      }
+    ],
+    "summary": "",
+    "features": [],
+    "youtube": "ODuTtM7Xpfk",
+    "catalogPdf": "https://irp.cdn-website.com/bef5147f/files/uploaded/Ai-Clean-S100N.pdf",
+    "officialUrl": "https://www.fellow.com.tw/product/ai-clean-s100-n",
+    "popular": true,
+    "sort": 10
+  },
+  {
+    "id": "mix1",
+    "name": "MIX1 商用清潔機器人",
+    "model": "MIX1",
+    "category": "robots",
+    "type": "清潔機器人",
+    "power": null,
+    "image": "../assets/products/mix1.webp",
+    "gallery": [
+      "../assets/products/mix1-1.webp",
+      "../assets/products/mix1-2.webp",
+      "../assets/products/mix1-3.webp"
+    ],
+    "keySpecs": [
+      {
+        "label": "清潔寬度",
+        "value": "540mm / 580mm"
+      },
+      {
+        "label": "清潔效率",
+        "value": "1368m²/h"
+      },
+      {
+        "label": "續航",
+        "value": "3.5-4.5h (洗地) / 20-23h (塵推)"
+      },
+      {
+        "label": "水箱",
+        "value": "22L(淨水箱) / 15L(汙水箱)"
+      }
+    ],
+    "specs": [
+      {
+        "title": null,
+        "items": [
+          {
+            "label": "外型尺寸",
+            "value": "650(L)x580(W)x550(H)mm"
+          },
+          {
+            "label": "機體重量",
+            "value": "70kg"
+          },
+          {
+            "label": "清掃寬度",
+            "value": "540mm / 580mm"
+          },
+          {
+            "label": "洗地寬度",
+            "value": "420mm"
+          },
+          {
+            "label": "電池規格",
+            "value": "25.6V /40Ah"
+          },
+          {
+            "label": "最大清潔效率",
+            "value": "1368m²/h"
+          },
+          {
+            "label": "水箱容量",
+            "value": "22L(淨水箱) / 15L(汙水箱)"
+          },
+          {
+            "label": "垃圾盒容量",
+            "value": "1L"
+          },
+          {
+            "label": "攀爬坡度",
+            "value": "6°"
+          },
+          {
+            "label": "充電時間",
+            "value": "<4.5h"
+          },
+          {
+            "label": "最小通行寬度",
+            "value": "700mm"
+          },
+          {
+            "label": "最小轉彎半徑",
+            "value": "850mm"
+          },
+          {
+            "label": "運行噪音",
+            "value": "洗地55dB / 塵推45dB"
+          },
+          {
+            "label": "最大行進速度",
+            "value": "4.3km/h"
+          },
+          {
+            "label": "續航時間",
+            "value": "3.5-4.5h (洗地) / 20-23h (塵推)"
+          },
+          {
+            "label": "適用地板",
+            "value": "塑膠地板、實木地板、水磨石、短毛地墊、複合地板、磁磚、水泥、環養地坪"
+          }
+        ]
+      }
+    ],
+    "summary": "",
+    "features": [],
+    "youtube": "jAkYK9e4jxQ",
+    "catalogPdf": "https://irp.cdn-website.com/bef5147f/files/uploaded/Ai-Clean-MIX1.pdf",
+    "officialUrl": "https://www.fellow.com.tw/product/ai-clean-mix1",
+    "popular": false,
+    "sort": 11
+  },
+  {
+    "id": "sc50",
+    "name": "SC50 商用清潔機器人",
+    "model": "SC50",
+    "category": "robots",
+    "type": "清潔機器人",
+    "power": null,
+    "image": "../assets/products/sc50.webp",
+    "gallery": [],
+    "keySpecs": [
+      {
+        "label": "清潔寬度",
+        "value": "800mm"
+      },
+      {
+        "label": "清潔效率",
+        "value": "1800m²/h"
+      },
+      {
+        "label": "續航",
+        "value": "2-2.5h (洗地) / 5-7h (塵推)"
+      },
+      {
+        "label": "水箱",
+        "value": "42L (淨水箱) / 30L (污水箱)"
+      }
+    ],
+    "specs": [
+      {
+        "title": null,
+        "items": [
+          {
+            "label": "外型尺寸",
+            "value": "800(L)x700(W)x1200(H)mm"
+          },
+          {
+            "label": "機體重量",
+            "value": "180kg"
+          },
+          {
+            "label": "清掃寬度",
+            "value": "800mm"
+          },
+          {
+            "label": "洗地寬度",
+            "value": "500mm"
+          },
+          {
+            "label": "電池規格",
+            "value": "24V/60Ah，鐵鋰電池"
+          },
+          {
+            "label": "最大清潔效率",
+            "value": "1800m²/h"
+          },
+          {
+            "label": "水箱容量",
+            "value": "42L (淨水箱) / 30L (污水箱)"
+          },
+          {
+            "label": "垃圾盒容量",
+            "value": "1.5L"
+          },
+          {
+            "label": "攀爬坡度",
+            "value": "≤8°"
+          },
+          {
+            "label": "續航時間",
+            "value": "2-2.5h (洗地) / 5-7h (塵推)"
+          },
+          {
+            "label": "適用地板",
+            "value": "金剛砂、小方磚、PVC地面、瓷磚、大理石、水泥、毛石、環氧地坪"
+          }
+        ]
+      },
+      {
+        "title": "充電站規格（選配）",
+        "items": [
+          {
+            "label": "外型尺寸",
+            "value": "530(L)x530(W)x1200(H)mm"
+          },
+          {
+            "label": "輸出",
+            "value": "8~30±0.4V"
+          },
+          {
+            "label": "輸入",
+            "value": "150~265VAC"
+          },
+          {
+            "label": "輸入電流",
+            "value": "≤10A"
+          },
+          {
+            "label": "最大充電電流",
+            "value": "50±0.5A"
+          },
+          {
+            "label": "充電方式",
+            "value": "背面面接觸式充電極片"
+          },
+          {
+            "label": "加排水",
+            "value": "支持"
+          },
+          {
+            "label": "到位檢測",
+            "value": "支持"
+          },
+          {
+            "label": "水量檢測",
+            "value": "支持"
+          }
+        ]
+      }
+    ],
+    "summary": "",
+    "features": [],
+    "youtube": "l3d3Fs8Fme0",
+    "catalogPdf": "https://irp.cdn-website.com/bef5147f/files/uploaded/Ai-Clean-SC50.pdf",
+    "officialUrl": "https://www.fellow.com.tw/product/ai-clean-sc50",
+    "popular": false,
+    "sort": 12
+  },
+  {
+    "id": "sc80",
+    "name": "SC80 商用清潔機器人",
+    "model": "SC80",
+    "category": "robots",
+    "type": "清潔機器人",
+    "power": null,
+    "image": "../assets/products/sc80.webp",
+    "gallery": [],
+    "keySpecs": [
+      {
+        "label": "清潔寬度",
+        "value": "1160mm"
+      },
+      {
+        "label": "清潔效率",
+        "value": "4000m²/h"
+      },
+      {
+        "label": "續航",
+        "value": "4-6h"
+      },
+      {
+        "label": "水箱",
+        "value": "140L(淨水箱) / 170L(汙水箱)"
+      }
+    ],
+    "specs": [
+      {
+        "title": null,
+        "items": [
+          {
+            "label": "外型尺寸",
+            "value": "1340(L)x1024(W)x1350(H)mm"
+          },
+          {
+            "label": "機體重量",
+            "value": "400kg"
+          },
+          {
+            "label": "清掃寬度",
+            "value": "1160mm"
+          },
+          {
+            "label": "洗地寬度",
+            "value": "800mm"
+          },
+          {
+            "label": "電池規格",
+            "value": "36V/200Ah，鐵鋰電池"
+          },
+          {
+            "label": "最大清潔效率",
+            "value": "4000m²/h"
+          },
+          {
+            "label": "水箱容量",
+            "value": "140L(淨水箱) / 170L(汙水箱)"
+          },
+          {
+            "label": "垃圾盒容量",
+            "value": "1.5L"
+          },
+          {
+            "label": "攀爬坡度",
+            "value": "≤10°"
+          },
+          {
+            "label": "運行噪音",
+            "value": "≤70dB(A)"
+          },
+          {
+            "label": "續航時間",
+            "value": "4-6h"
+          },
+          {
+            "label": "感測器配置",
+            "value": "多線雷射雷達、單線雷射雷達、深度相機、超聲波雷達、輪速計、IMU、碰撞感測器、防跌落感測器"
+          },
+          {
+            "label": "適用地板",
+            "value": "金剛砂、小方磚、水磨石、磁磚、大理石、水泥、毛石、環氧地坪"
+          }
+        ]
+      },
+      {
+        "title": "充電站規格（選配）",
+        "items": [
+          {
+            "label": "外型尺寸",
+            "value": "540(L)x420(W)x950(H)mm"
+          },
+          {
+            "label": "淨重",
+            "value": "43kg"
+          },
+          {
+            "label": "輸出電壓",
+            "value": "8~44±0.4V"
+          },
+          {
+            "label": "輸入電壓",
+            "value": "150~265VAC"
+          },
+          {
+            "label": "輸入電流",
+            "value": "≤10A"
+          },
+          {
+            "label": "最大充電電流",
+            "value": "40±0.5A"
+          },
+          {
+            "label": "加水速度",
+            "value": "8-11L/min"
+          },
+          {
+            "label": "排水速度",
+            "value": "4~7L/min"
+          }
+        ]
+      }
+    ],
+    "summary": "",
+    "features": [],
+    "youtube": "3qk0VJaiFwc",
+    "catalogPdf": "https://irp.cdn-website.com/bef5147f/files/uploaded/Ai-Clean-SC80.pdf",
+    "officialUrl": "https://www.fellow.com.tw/product/ai-clean-sc80",
+    "popular": false,
+    "sort": 13
+  },
+  {
+    "id": "fc-110",
+    "name": "萬用清潔劑 FC-110 / FC-120",
+    "model": "FC-110 / FC-120",
+    "category": "accessories",
+    "type": "清潔劑",
+    "power": null,
+    "image": "../assets/products/fc-110.webp",
+    "gallery": [],
+    "keySpecs": [],
+    "specs": [],
+    "summary": "",
+    "features": [],
+    "youtube": null,
+    "catalogPdf": null,
+    "officialUrl": "https://www.fellow.com.tw/product/multi-purpose-cleaner",
+    "popular": false,
+    "sort": 10
+  },
+  {
+    "id": "fc-210",
+    "name": "水蠟 FC-210",
+    "model": "FC-210",
+    "category": "accessories",
+    "type": "清潔劑",
+    "power": null,
+    "image": "../assets/products/fc-210.webp",
+    "gallery": [],
+    "keySpecs": [],
+    "specs": [],
+    "summary": "",
+    "features": [],
+    "youtube": null,
+    "catalogPdf": null,
+    "officialUrl": "https://www.fellow.com.tw/product/floor-finish",
+    "popular": false,
+    "sort": 11
+  },
+  {
+    "id": "fc-310",
+    "name": "除蠟劑 FC-310",
+    "model": "FC-310",
+    "category": "accessories",
+    "type": "清潔劑",
+    "power": null,
+    "image": "../assets/products/fc-310.webp",
+    "gallery": [],
+    "keySpecs": [],
+    "specs": [],
+    "summary": "",
+    "features": [],
+    "youtube": null,
+    "catalogPdf": null,
+    "officialUrl": "https://www.fellow.com.tw/product/floor-finish-stripper",
+    "popular": false,
+    "sort": 12
+  },
+  {
+    "id": "fc-320",
+    "name": "強效型除污劑 FC-320 / FC-321",
+    "model": "FC-320 / FC-321",
+    "category": "accessories",
+    "type": "清潔劑",
+    "power": null,
+    "image": "../assets/products/fc-320.webp",
+    "gallery": [],
+    "keySpecs": [],
+    "specs": [],
+    "summary": "",
+    "features": [],
+    "youtube": null,
+    "catalogPdf": null,
+    "officialUrl": "https://www.fellow.com.tw/product/heavy-duty-cleaner",
+    "popular": false,
+    "sort": 13
+  },
+  {
+    "id": "squeegee-blades",
+    "name": "洗地機膠片（刮水膠條）",
+    "model": null,
+    "category": "accessories",
+    "type": "洗地機耗材",
+    "power": null,
+    "image": "../assets/products/squeegee-blades.webp",
+    "gallery": [],
+    "keySpecs": [],
+    "specs": [],
+    "summary": "",
+    "features": [],
+    "youtube": null,
+    "catalogPdf": null,
+    "officialUrl": "https://www.fellow.com.tw/product/squeegee-blades",
+    "popular": false,
+    "sort": 20
+  },
+  {
+    "id": "scrub-pads",
+    "name": "菜瓜布",
+    "model": null,
+    "category": "accessories",
+    "type": "洗地機耗材",
+    "power": null,
+    "image": "../assets/products/scrub-pads.webp",
+    "gallery": [],
+    "keySpecs": [],
+    "specs": [],
+    "summary": "",
+    "features": [],
+    "youtube": null,
+    "catalogPdf": null,
+    "officialUrl": "https://www.fellow.com.tw/product/scrub-pads",
+    "popular": false,
+    "sort": 21
+  },
+  {
+    "id": "nylon-brush",
+    "name": "尼龍刷",
+    "model": null,
+    "category": "accessories",
+    "type": "洗地機耗材",
+    "power": null,
+    "image": "../assets/products/nylon-brush.webp",
+    "gallery": [],
+    "keySpecs": [],
+    "specs": [],
+    "summary": "",
+    "features": [],
+    "youtube": null,
+    "catalogPdf": null,
+    "officialUrl": "https://www.fellow.com.tw/product/nylon-scrub-brush",
+    "popular": false,
+    "sort": 22
+  },
+  {
+    "id": "main-brush",
+    "name": "主刷",
+    "model": null,
+    "category": "accessories",
+    "type": "掃地機耗材",
+    "power": null,
+    "image": "../assets/products/main-brush.webp",
+    "gallery": [],
+    "keySpecs": [],
+    "specs": [],
+    "summary": "",
+    "features": [],
+    "youtube": null,
+    "catalogPdf": null,
+    "officialUrl": "https://www.fellow.com.tw/product/main-brushes",
+    "popular": false,
+    "sort": 30
+  },
+  {
+    "id": "side-brush",
+    "name": "邊刷",
+    "model": null,
+    "category": "accessories",
+    "type": "掃地機耗材",
+    "power": null,
+    "image": "../assets/products/side-brush.webp",
+    "gallery": [],
+    "keySpecs": [],
+    "specs": [],
+    "summary": "",
+    "features": [],
+    "youtube": null,
+    "catalogPdf": null,
+    "officialUrl": "https://www.fellow.com.tw/product/side-brushes",
+    "popular": false,
+    "sort": 31
+  }
+]

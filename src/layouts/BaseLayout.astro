@@ -1,6 +1,11 @@
 ---
 import '../styles/global.css';
 import { gtmId, isPreview, productionUrl, site } from '../config/site';
+import SiteHeader from '../components/layout/SiteHeader.astro';
+import SiteFooter from '../components/layout/SiteFooter.astro';
+import ContactDock from '../components/layout/ContactDock.astro';
+import Breadcrumb, { type Crumb } from '../components/layout/Breadcrumb.astro';
+import AddToQuote from '../components/product/AddToQuote.astro';
 
 interface Props {
   title: string;
@@ -9,9 +14,28 @@ interface Props {
   path?: string;
   /** 正式版也不想被收錄的頁面（例如詢價完成頁） */
   noindex?: boolean;
+  /** 麵包屑（不含「首頁」）；首頁不傳 */
+  breadcrumb?: Crumb[];
 }
 
-const { title, description, path = '', noindex = false } = Astro.props;
+const { title, description, path = '', noindex = false, breadcrumb } = Astro.props;
+const hasMobileBar = Astro.slots.has('mobile-bar');
+
+// 全站共用的公司資料
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.legalName,
+  alternateName: site.name,
+  url: site.officialUrl,
+  email: site.email,
+  telephone: site.phone.display,
+  address: site.offices.map((o) => ({
+    '@type': 'PostalAddress',
+    addressCountry: 'TW',
+    streetAddress: o.address,
+  })),
+};
 const canonical = productionUrl(path);
 const robots = isPreview || noindex ? 'noindex, nofollow' : 'index, follow';
 ---
@@ -59,9 +83,10 @@ const robots = isPreview || noindex ? 'noindex, nofollow' : 'index, follow';
         </script>
       )
     }
+    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
     <slot name="head" />
   </head>
-  <body class="bg-white text-ink antialiased">
+  <body class="bg-white pb-[76px] text-ink antialiased lg:pb-0">
     {
       gtmId && (
         <noscript>
@@ -81,7 +106,49 @@ const robots = isPreview || noindex ? 'noindex, nofollow' : 'index, follow';
         </div>
       )
     }
-    <slot />
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+    >跳到主要內容</a>
+    <SiteHeader current={path} />
+    {breadcrumb && <Breadcrumb items={breadcrumb} />}
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
+    {
+      hasMobileBar ? (
+        <ContactDock>
+          <slot name="mobile-bar" slot="mobile-bar" />
+        </ContactDock>
+      ) : (
+        <ContactDock />
+      )
+    }
+    <AddToQuote />
+
+    <script>
+      // 頁首與手機底部的詢價車件數
+      import { countItems } from '../scripts/quote-store';
+      const render = (animate: boolean) => {
+        const n = countItems();
+        document.querySelectorAll<HTMLElement>('[data-quote-count]').forEach((el) => {
+          el.hidden = n === 0;
+          if (el.textContent === String(n)) return;
+          el.textContent = String(n);
+          if (animate && n > 0) {
+            el.classList.remove('motion-safe:animate-pop');
+            void el.offsetWidth; // 重新播放「彈一下」的動畫
+            el.classList.add('motion-safe:animate-pop');
+          }
+        });
+        document.querySelectorAll<HTMLElement>('[data-quote-link]').forEach((el) => {
+          el.setAttribute('aria-label', n ? `詢價車，${n} 項` : '詢價車');
+        });
+      };
+      render(false);
+      window.addEventListener('quote:change', () => render(true));
+    </script>
 
     <script>
       // 捲動淡入：加了 .reveal 的元素進入畫面時播放一次

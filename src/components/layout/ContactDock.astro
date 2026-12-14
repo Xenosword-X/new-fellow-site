@@ -1,0 +1,69 @@
+---
+// 固定聯絡按鈕：手機在畫面底部一排，桌機在右下角。
+// 頁面可以用 <Fragment slot="mobile-bar"> 換掉手機底部的按鈕（例如產品頁放「加入詢價車」）。
+import Icon from '../Icon.astro';
+import { site, url } from '../../config/site';
+import { pages } from '../../data/pages';
+
+const hasCustomBar = Astro.slots.has('mobile-bar');
+---
+
+<div
+  class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden"
+>
+  {
+    hasCustomBar ? (
+      <slot name="mobile-bar" />
+    ) : (
+      <div class="grid grid-cols-3 gap-2">
+        <a
+          href={`tel:${site.phone.tel}`}
+          class="flex h-12 flex-col items-center justify-center rounded-field text-[12px] font-bold text-ink-2 active:bg-surface"
+        >
+          <Icon name="phone" size={20} class="text-brand" />
+          撥打電話
+        </a>
+        <a
+          href={site.lineUrl}
+          target="_blank"
+          rel="noopener"
+          class="flex h-12 flex-col items-center justify-center rounded-field text-[12px] font-bold text-ink-2 active:bg-surface"
+        >
+          <Icon name="line" size={20} class="text-[#06c755]" />
+          LINE 諮詢
+        </a>
+        <a
+          href={url(pages.quote)}
+          class="relative flex h-12 flex-col items-center justify-center rounded-field bg-brand text-[12px] font-bold text-white active:bg-brand-dark"
+        >
+          <Icon name="cart" size={20} />
+          詢價車
+          <span
+            hidden
+            data-quote-count
+            class="absolute top-0.5 right-[calc(50%-26px)] min-w-[18px] rounded-full bg-cta px-1 text-center font-num text-[11px] leading-[18px] text-white"
+          />
+        </a>
+      </div>
+    )
+  }
+</div>
+
+<div class="fixed right-6 bottom-6 z-30 hidden flex-col gap-3 lg:flex">
+  <a
+    href={site.lineUrl}
+    target="_blank"
+    rel="noopener"
+    class="group flex size-14 items-center justify-center rounded-full bg-[#06c755] text-white shadow-float transition-transform hover:-translate-y-0.5"
+    aria-label="LINE 諮詢"
+  >
+    <Icon name="line" size={26} />
+  </a>
+  <a
+    href={`tel:${site.phone.tel}`}
+    class="flex size-14 items-center justify-center rounded-full bg-white text-brand shadow-float transition-transform hover:-translate-y-0.5"
+    aria-label={`撥打電話 ${site.phone.display}`}
+  >
+    <Icon name="phone" size={24} />
+  </a>
+</div>

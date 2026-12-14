@@ -1,0 +1,32 @@
+---
+// 分類頁（初版）：先列出商品，篩選、排序、選購說明之後補上。
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/product/ProductCard.astro';
+import { categories, categoryPath, type Category } from '../../data/categories';
+
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { slug: c.slug }, props: { category: c } }));
+}
+
+const { category } = Astro.props as { category: Category };
+const products = (await getCollection('products', (p) => p.data.category === category.id)).sort(
+  (a, b) => a.data.sort - b.data.sort,
+);
+---
+
+<BaseLayout
+  title={`${category.name}｜飛樂科技`}
+  description={`${category.name}：${category.blurb}。`}
+  path={categoryPath(category)}
+  breadcrumb={[{ name: category.name }]}
+>
+  <div class="mx-auto max-w-site px-4 pt-6 pb-20 sm:px-8">
+    <h1 class="text-3xl font-bold sm:text-4xl">{category.name}</h1>
+    <p class="mt-2 text-ink-2">{category.blurb}</p>
+    <p class="mt-6 text-sm text-muted">共 <span class="font-num font-bold text-ink">{products.length}</span> 項</p>
+    <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {products.map((p, i) => <ProductCard product={p} eager={i < 4} headingLevel="h2" />)}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,65 @@
+---
+// 商品卡片：分類頁、首頁熱門機型、相似機型共用。
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Icon from '../Icon.astro';
+import { url } from '../../config/site';
+
+interface Props {
+  product: CollectionEntry<'products'>;
+  /** 首屏的卡片設為 true，圖片不延遲載入 */
+  eager?: boolean;
+  /** 卡片標題的標題層級 */
+  headingLevel?: 'h2' | 'h3';
+}
+const { product, eager = false, headingLevel: Heading = 'h3' } = Astro.props;
+const p = product.data;
+const href = url(`product/${p.id}.html`);
+---
+
+<article
+  class="group relative flex flex-col overflow-hidden rounded-card border border-line bg-white transition-[box-shadow,translate] duration-300 hover:-translate-y-1 hover:shadow-soft"
+>
+  <div class="relative aspect-square bg-surface">
+    <Image
+      src={p.image}
+      alt={p.name}
+      widths={[300, 480, 600]}
+      sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 90vw"
+      loading={eager ? 'eager' : 'lazy'}
+      class="size-full object-contain p-6 transition-transform duration-500 group-hover:scale-105"
+    />
+    <span class="absolute top-4 left-4 rounded-full bg-white px-3 py-1 text-xs font-bold text-brand-dark shadow-sm">
+      {p.type}{p.power === '汽油引擎' && '・汽油'}
+    </span>
+  </div>
+  <div class="flex flex-1 flex-col p-5">
+    <Heading class="text-lg leading-snug font-bold">
+      <a href={href} class="after:absolute after:inset-0 hover:text-brand">{p.name}</a>
+    </Heading>
+    {
+      p.keySpecs.length > 0 && (
+        <dl class="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[13px]">
+          {p.keySpecs.map((s) => (
+            <div>
+              <dt class="text-muted">{s.label}</dt>
+              <dd class="font-num font-bold text-ink-2">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+    <div class="mt-auto flex items-center justify-between gap-3 pt-5">
+      <span class="text-sm font-bold text-ink-2">來電詢價</span>
+      <button
+        type="button"
+        class="relative z-10 inline-flex h-10 items-center gap-1.5 rounded-full bg-brand px-4 text-sm font-bold text-white transition-colors hover:bg-brand-dark data-[added]:bg-brand-dark"
+        data-add-quote={p.id}
+        data-name={p.name}
+      >
+        <Icon name="cart" size={16} />
+        <span data-label>加入詢價</span>
+      </button>
+    </div>
+  </div>
+</article>

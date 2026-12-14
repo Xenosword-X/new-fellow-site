@@ -5,21 +5,38 @@ export const isPreview = SITE_MODE === 'preview';
 
 export const site = {
   name: '飛樂科技',
-  /** GTM 容器：舊站每頁都有 GTM-KM4K2BF，新站是否沿用待 1111 確認，確認前不載入。預覽版一律不載入。 */
-  gtmId: null as string | null,
+  legalName: '飛樂科技有限公司',
+  /** 聯絡資訊以官網為準（https://www.fellow.com.tw/contact） */
+  phone: { display: '02-2291-5309', tel: '+886222915309' },
+  email: 'info@fellow.com.tw',
+  /** 廠商說是 LINE 官方帳號，但目前只有這個個人帳號格式的連結；拿到 @ID 後改用預填訊息連結 */
+  lineUrl: 'https://line.me/ti/p/~fellowsales01',
+  officialUrl: 'https://www.fellow.com.tw/',
+  offices: [
+    { name: '台北', address: '新北市五股區五福路33巷5號', phone: '02-2291-5309', tel: '+886222915309' },
+    { name: '台中', address: '台中市神岡區神洲路458巷78號', phone: '04-2563-4922', tel: '+886425634922' },
+    { name: '台南', address: '台南市永康區鹽信街146巷39號', phone: '06-253-6611', tel: '+88662536611' },
+  ],
+  /** GTM 容器：沿用舊站的 GTM-KM4K2BF，維持 1111 原本的追蹤。預覽版一律不載入。 */
+  gtmId: 'GTM-KM4K2BF' as string | null,
   /**
-   * 詢價車送出的 FormSubmit 接口。
-   * 正式版：收件信箱啟用後，改用 FormSubmit 提供的隨機代碼，不在原始碼露出信箱。
-   * 預覽版：送到測試信箱，不寄給飛樂業務。
+   * 詢價車用 EmailJS 寄信。收件人寫死在 EmailJS 的範本裡，不從前端傳。
+   * 公開金鑰本來就會出現在前端，放在這裡沒關係。
+   * 正式版範本寄給廠商；預覽版範本寄到測試信箱，不寄給廠商。
    */
-  quoteEndpoint: {
-    production: '', // 待廠商提供收件信箱並完成啟用
-    preview: '', // 待設定測試信箱
+  emailjs: {
+    publicKey: '', // 待註冊 EmailJS
+    serviceId: '', // 連結專案用 Gmail 後取得
+    templateId: {
+      production: '', // 範本 1：寄給廠商
+      preview: '', // 範本 2：寄到測試信箱
+    },
   },
 };
 
-export const quoteEndpoint = isPreview ? site.quoteEndpoint.preview : site.quoteEndpoint.production;
-export const gtmId = isPreview ? null : site.gtmId;
+export const emailjsTemplateId = isPreview ? site.emailjs.templateId.preview : site.emailjs.templateId.production;
+// 本機開發和預覽版都不載入 GTM，避免測試資料混進正式數據
+export const gtmId = isPreview || import.meta.env.DEV ? null : site.gtmId;
 
 /** 站內網址：加上 base，例如 url('product/db660.html') → /web/fellow/product/db660.html */
 export function url(path = ''): string {

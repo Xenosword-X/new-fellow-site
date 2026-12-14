@@ -1,0 +1,96 @@
+---
+import logo from '../../assets/brand/logo.svg';
+import Icon from '../Icon.astro';
+import { site, url } from '../../config/site';
+import { categories, categoryPath } from '../../data/categories';
+import { guides, pages } from '../../data/pages';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-surface text-sm text-ink-2">
+  <div class="mx-auto grid max-w-site gap-10 px-4 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <div>
+      <img src={logo.src} width="140" height="40" alt={site.name} class="h-10 w-auto" />
+      <p class="mt-4 max-w-xs leading-relaxed">
+        台灣洗地機、掃地機製造商，提供工廠、倉儲、賣場、停車場等場域的清潔設備與售後服務。
+      </p>
+      <div class="mt-5 flex flex-wrap gap-2">
+        <a
+          href={site.lineUrl}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex h-10 items-center gap-2 rounded-full bg-[#06c755] px-4 font-bold text-white hover:brightness-95"
+        >
+          <Icon name="line" size={16} /> LINE 諮詢
+        </a>
+        <a
+          href={`mailto:${site.email}`}
+          class="inline-flex h-10 items-center gap-2 rounded-full border border-field bg-white px-4 font-bold text-ink hover:border-brand hover:text-brand"
+        >
+          <Icon name="mail" size={16} /> Email
+        </a>
+      </div>
+    </div>
+
+    <nav aria-label="產品型錄">
+      <h2 class="font-bold text-ink">產品型錄</h2>
+      <ul class="mt-3 grid gap-1.5">
+        {
+          categories.map((c) => (
+            <li>
+              <a href={url(categoryPath(c))} class="hover:text-brand">
+                {c.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav aria-label="選購指南與詢價">
+      <h2 class="font-bold text-ink">選購與詢價</h2>
+      <ul class="mt-3 grid gap-1.5">
+        {
+          guides.map((g) => (
+            <li>
+              <a href={url(g.path)} class="hover:text-brand">
+                {g.label}
+              </a>
+            </li>
+          ))
+        }
+        <li><a href={url(pages.quote)} class="hover:text-brand">詢價車</a></li>
+        <li>
+          <a href={site.officialUrl} target="_blank" rel="noopener" class="hover:text-brand">飛樂科技官網</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="font-bold text-ink">服務據點</h2>
+      <ul class="mt-3 grid gap-3">
+        {
+          site.offices.map((o) => (
+            <li>
+              <span class="font-bold text-ink">{o.name}</span>　{o.address}
+              <br />
+              <a href={`tel:${o.tel}`} class="font-num hover:text-brand">
+                {o.phone}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <div
+      class="mx-auto flex max-w-site flex-wrap items-center justify-between gap-2 px-4 py-5 text-[13px] text-muted sm:px-8"
+    >
+      <p>© {year} {site.legalName}</p>
+      <a href={url(pages.privacy)} class="hover:text-brand">隱私權聲明</a>
+    </div>
+  </div>
+</footer>
