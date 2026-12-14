@@ -27,7 +27,7 @@ const href = url(`product/${p.id}.html`);
       widths={[300, 480, 600]}
       sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 90vw"
       loading={eager ? 'eager' : 'lazy'}
-      class="size-full object-contain p-6 transition-transform duration-500 group-hover:scale-105"
+      class="size-full object-contain p-6 mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
     />
     <span class="absolute top-4 left-4 rounded-full bg-white px-3 py-1 text-xs font-bold text-brand-dark shadow-sm">
       {p.type}{p.power === '汽油引擎' && '・汽油'}

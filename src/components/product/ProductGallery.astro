@@ -1,0 +1,97 @@
+---
+// 產品相簿：第一張是去背主圖，其他是使用情境照。
+// 手機：左右滑動，右下角顯示張數；桌機：下方縮圖切換。
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  name: string;
+  image: ImageMetadata;
+  gallery: ImageMetadata[];
+}
+const { name, image, gallery } = Astro.props;
+const slides = [
+  { src: image, alt: name, cover: false },
+  ...gallery.map((src, i) => ({ src, alt: `${name} 使用情境 ${i + 1}`, cover: true })),
+];
+---
+
+<div data-gallery>
+  <div
+    class="flex snap-x snap-mandatory overflow-x-auto rounded-panel bg-surface [scrollbar-width:none] lg:overflow-hidden [&::-webkit-scrollbar]:hidden"
+    data-track
+  >
+    {
+      slides.map((s, i) => (
+        <figure class="aspect-square w-full shrink-0 snap-center bg-surface" data-slide={i}>
+          <Image
+            src={s.src}
+            alt={s.alt}
+            widths={[400, 640, 900]}
+            sizes="(min-width: 1024px) 560px, 100vw"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : undefined}
+            class:list={['size-full', s.cover ? 'object-cover' : 'object-contain p-8 mix-blend-multiply sm:p-12']}
+          />
+        </figure>
+      ))
+    }
+  </div>
+  {
+    slides.length > 1 && (
+      <>
+        <p class="mt-2 text-center font-num text-xs text-muted lg:hidden" aria-live="polite" data-counter>
+          1 / {slides.length}
+        </p>
+        <div class="mt-3 hidden gap-3 lg:flex" role="group" aria-label="切換圖片">
+          {slides.map((s, i) => (
+            <button
+              type="button"
+              class="size-20 overflow-hidden rounded-field border-2 border-transparent bg-surface transition-colors hover:border-field aria-pressed:border-brand"
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              aria-label={`第 ${i + 1} 張圖`}
+              data-thumb={i}
+            >
+              <Image
+                src={s.src}
+                alt=""
+                width={160}
+                class:list={['size-full', s.cover ? 'object-cover' : 'object-contain p-2 mix-blend-multiply']}
+              />
+            </button>
+          ))}
+        </div>
+      </>
+    )
+  }
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const thumbs = [...root.querySelectorAll<HTMLButtonElement>('[data-thumb]')];
+    const counter = root.querySelector('[data-counter]');
+    if (slides.length < 2) return;
+
+    const mark = (i: number) => {
+      thumbs.forEach((t, n) => t.setAttribute('aria-pressed', String(n === i)));
+      if (counter) counter.textContent = `${i + 1} / ${slides.length}`;
+    };
+    // 桌機點縮圖：捲到那一張
+    thumbs.forEach((t, i) =>
+      t.addEventListener('click', () => {
+        track.scrollTo({ left: slides[i].offsetLeft, behavior: 'smooth' });
+        mark(i);
+      }),
+    );
+    // 手機滑動：更新張數
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) mark(slides.indexOf(e.target as HTMLElement));
+      },
+      { root: track, threshold: 0.6 },
+    );
+    slides.forEach((s) => io.observe(s));
+  });
+</script>

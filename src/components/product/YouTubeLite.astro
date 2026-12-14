@@ -1,0 +1,44 @@
+---
+// 輕量 YouTube：先只放縮圖，按下播放才載入 YouTube 播放器，避免拖慢頁面。
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+
+<div class="relative aspect-video overflow-hidden rounded-card bg-ink" data-yt={id} data-yt-title={title}>
+  <img
+    src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+    alt=""
+    loading="lazy"
+    width="480"
+    height="360"
+    class="size-full object-cover opacity-90"
+  />
+  <button
+    type="button"
+    class="group absolute inset-0 flex items-center justify-center"
+    aria-label={`播放影片：${title}`}
+  >
+    <span
+      class="flex size-16 items-center justify-center rounded-full bg-cta text-white shadow-float transition-transform group-hover:scale-110"
+    >
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+    </span>
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-yt]').forEach((box) => {
+    box.querySelector('button')?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`;
+      iframe.title = box.dataset.ytTitle || '產品影片';
+      iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.className = 'absolute inset-0 size-full';
+      box.replaceChildren(iframe);
+    });
+  });
+</script>

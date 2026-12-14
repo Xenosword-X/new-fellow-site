@@ -1,0 +1,52 @@
+---
+// 數量選擇：− 數字 +。「加入詢價車」按鈕用 data-qty-input="#<id>" 讀這裡的數量。
+interface Props {
+  id: string;
+  label?: string;
+  class?: string;
+}
+const { id, label = '數量', class: className = '' } = Astro.props;
+---
+
+<div class:list={['inline-flex h-12 items-center rounded-full border border-field bg-white', className]} data-stepper>
+  <button
+    type="button"
+    class="flex size-12 items-center justify-center rounded-full text-xl text-ink-2 hover:text-brand disabled:text-field"
+    aria-label="減少數量"
+    data-step="-1"
+  >−</button>
+  <label class="sr-only" for={id}>{label}</label>
+  <input
+    id={id}
+    type="number"
+    inputmode="numeric"
+    min="1"
+    max="99"
+    value="1"
+    class="w-10 [appearance:textfield] bg-transparent text-center font-num text-base font-bold outline-none [&::-webkit-inner-spin-button]:appearance-none"
+  />
+  <button
+    type="button"
+    class="flex size-12 items-center justify-center rounded-full text-xl text-ink-2 hover:text-brand disabled:text-field"
+    aria-label="增加數量"
+    data-step="1"
+  >+</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-stepper]').forEach((box) => {
+    const input = box.querySelector('input')!;
+    const [minus, plus] = box.querySelectorAll<HTMLButtonElement>('[data-step]');
+    const sync = (v: number) => {
+      const n = Math.min(99, Math.max(1, Math.round(v) || 1));
+      input.value = String(n);
+      minus.disabled = n <= 1;
+      plus.disabled = n >= 99;
+    };
+    box.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+      b.addEventListener('click', () => sync(Number(input.value) + Number(b.dataset.step))),
+    );
+    input.addEventListener('change', () => sync(Number(input.value)));
+    sync(Number(input.value));
+  });
+</script>
