@@ -6,7 +6,7 @@ export const pages = {
   privacy: 'privacy.html',
 };
 
-/** 選購指南。題目之後用 SERP 逆向工程定案，這裡先放暫定的網址和導覽名稱 */
+/** 選購指南（文章在 src/pages/guide/）。第一篇是洗地機、第二篇是掃地機，分類頁依這個順序連結。 */
 export const guides = [
   { path: 'guide/floor-scrubber.html', label: '洗地機選購指南' },
   { path: 'guide/floor-sweeper.html', label: '掃地機選購指南' },

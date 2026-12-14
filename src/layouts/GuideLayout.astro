@@ -1,0 +1,208 @@
+---
+// 選購指南共用版型：標題區、目錄、內文、常見問題、推薦機型、詢價入口，
+// 並輸出 Article 與 FAQPage 結構化資料。內文由各篇文章頁放進預設 slot。
+import type { ImageMetadata } from 'astro';
+import { Image, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import ProductCard from '../components/product/ProductCard.astro';
+import Icon from '../components/Icon.astro';
+import { productionUrl, site, url } from '../config/site';
+import { categoryById, categoryPath, type CategoryId } from '../data/categories';
+import { pages } from '../data/pages';
+
+export interface GuideFaq {
+  q: string;
+  /** 純文字答案，同時用在畫面和結構化資料 */
+  a: string;
+}
+
+interface Props {
+  /** <title> */
+  title: string;
+  description: string;
+  /** 網站根目錄底下的路徑，例如 'guide/floor-scrubber.html' */
+  path: string;
+  h1: string;
+  /** 標題下的一段引言 */
+  lead: string;
+  /** 麵包屑上這一頁的名稱 */
+  crumb: string;
+  /** 文章所屬分類，麵包屑和「看全部」連結用 */
+  category: CategoryId;
+  image: ImageMetadata;
+  imageAlt: string;
+  /** 首次發布與最後更新日期，格式 YYYY-MM-DD */
+  published: string;
+  updated: string;
+  toc: { id: string; label: string }[];
+  faqs: GuideFaq[];
+  /** 文末推薦的產品代號，依順序顯示 */
+  related: string[];
+}
+
+const { title, description, path, h1, lead, crumb, category, image, imageAlt, published, updated, toc, faqs, related } =
+  Astro.props;
+
+const cat = categoryById(category);
+const all = await getCollection('products');
+const relatedProducts = related.map((id) => {
+  const p = all.find((x) => x.data.id === id);
+  if (!p) throw new Error(`選購指南 ${path} 的推薦機型找不到：${id}`);
+  return p;
+});
+
+const fmt = (d: string) => {
+  const [y, m, day] = d.split('-').map(Number);
+  return `${y} 年 ${m} 月 ${day} 日`;
+};
+
+const ogImage = await getImage({ src: image, width: 1200, format: 'jpg' });
+const publisher = {
+  '@type': 'Organization',
+  name: site.legalName,
+  url: site.officialUrl,
+};
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: h1,
+  description,
+  // getImage 回傳的路徑帶著目前建置的 base，換成正式站的網址
+  image: productionUrl(ogImage.src.slice(import.meta.env.BASE_URL.replace(/\/$/, '').length)),
+  datePublished: published,
+  dateModified: updated,
+  inLanguage: 'zh-Hant-TW',
+  mainEntityOfPage: productionUrl(path),
+  author: publisher,
+  publisher,
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+const fullToc = [...toc, { id: 'faq', label: '常見問題' }, { id: 'models', label: '推薦機型' }];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  breadcrumb={[{ name: cat.name, path: categoryPath(cat) }, { name: crumb }]}
+>
+  <article class="mx-auto max-w-site px-4 pt-6 pb-20 sm:px-8">
+    <header class="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-12">
+      <div>
+        <p class="inline-flex rounded-full bg-brand-soft px-3 py-1 text-xs font-bold text-brand-dark">選購指南</p>
+        <h1 class="mt-4 text-3xl leading-tight font-bold sm:text-[40px]">{h1}</h1>
+        <p class="mt-4 text-lg leading-relaxed text-ink-2">{lead}</p>
+        <p class="mt-5 text-sm text-muted">
+          {site.name}整理・最後更新 <time datetime={updated}>{fmt(updated)}</time>
+        </p>
+      </div>
+      <Image
+        src={image}
+        alt={imageAlt}
+        widths={[480, 720, 880]}
+        sizes="(min-width: 1024px) 440px, 92vw"
+        loading="eager"
+        fetchpriority="high"
+        class="aspect-[4/3] w-full rounded-card object-cover"
+      />
+    </header>
+
+    <div class="mt-10 grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14">
+      <aside class="lg:order-none">
+        <!-- 手機：可收合的目錄 -->
+        <details class="rounded-card border border-line bg-surface px-5 py-4 lg:hidden">
+          <summary class="cursor-pointer font-bold text-ink">本文目錄</summary>
+          <ol class="mt-3 space-y-2 text-[15px]">
+            {fullToc.map((t) => <li><a href={`#${t.id}`} class="text-ink-2 hover:text-brand">{t.label}</a></li>)}
+          </ol>
+        </details>
+        <!-- 桌機：固定在左側的目錄 -->
+        <nav aria-label="本文目錄" class="sticky top-28 hidden lg:block">
+          <p class="text-sm font-bold text-ink">本文目錄</p>
+          <ol class="mt-3 space-y-2 border-l border-line text-sm">
+            {
+              fullToc.map((t) => (
+                <li>
+                  <a href={`#${t.id}`} class="-ml-px block border-l-2 border-transparent pl-4 leading-snug text-muted hover:border-brand hover:text-brand">
+                    {t.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+      </aside>
+
+      <div class="min-w-0 max-w-[780px]">
+        <div class="guide-body">
+          <slot />
+
+          <h2 id="faq">常見問題</h2>
+        </div>
+        <div class="mt-5 divide-y divide-line rounded-card border border-line">
+          {
+            faqs.map((f) => (
+              <details class="group px-5 py-4 sm:px-6">
+                <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-bold text-ink [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-base leading-relaxed">{f.q}</h3>
+                  <Icon name="chevron-down" size={20} class="mt-1 shrink-0 text-muted transition-transform group-open:rotate-180" />
+                </summary>
+                <p class="mt-3 leading-relaxed text-ink-2">{f.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <section id="models" class="reveal mt-20" aria-labelledby="models-title">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <h2 id="models-title" class="text-2xl font-bold sm:text-3xl">推薦機型</h2>
+        <a href={url(categoryPath(cat))} class="inline-flex items-center gap-1 text-sm font-bold text-brand hover:underline">
+          看全部{cat.name} <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+      <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {relatedProducts.map((p) => <ProductCard product={p} />)}
+      </div>
+    </section>
+
+    <section
+      class="reveal mt-16 rounded-panel bg-night px-6 py-10 text-center text-white sm:px-12 sm:py-14"
+      aria-labelledby="guide-cta-title"
+    >
+      <h2 id="guide-cta-title" class="text-2xl font-bold sm:text-3xl">不確定哪一台適合？</h2>
+      <p class="mx-auto mt-3 max-w-xl leading-relaxed text-night-muted">
+        告訴我們場地面積和地面狀況，業務到現場示範，確認清得乾淨再決定。
+      </p>
+      <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+        <a
+          href={url(pages.demo)}
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-cta px-8 py-3.5 text-lg font-bold text-white transition hover:brightness-95"
+        >
+          預約到府試機
+        </a>
+        <a
+          href={site.lineUrl}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-white/40 px-8 py-3.5 text-lg font-bold text-white transition-colors hover:bg-white hover:text-night"
+        >
+          <Icon name="line" size={20} /> LINE 諮詢
+        </a>
+      </div>
+    </section>
+  </article>
+
+  <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</BaseLayout>
