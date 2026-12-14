@@ -1,0 +1,478 @@
+---
+// 詢價車：清單存在瀏覽器（localStorage），送出用 EmailJS 寄到廠商信箱。
+// 網址加 #demo 時，自動勾選「我想預約到府試機」。
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { emailjsTemplateId, isPreview, site, url } from '../config/site';
+import { categories, categoryById, categoryPath } from '../data/categories';
+import { pages } from '../data/pages';
+
+// 給前端畫清單用的產品目錄：代號 → 名稱、網址、縮圖、分類
+const products = await getCollection('products');
+const catalog: Record<string, { name: string; url: string; img: string; type: string }> = {};
+for (const p of products) {
+  const thumb = await getImage({ src: p.data.image, width: 160, format: 'webp' });
+  catalog[p.data.id] = {
+    name: p.data.name,
+    url: url(`product/${p.data.id}.html`),
+    img: thumb.src,
+    type: `${categoryById(p.data.category).name}・${p.data.type}`,
+  };
+}
+
+const config = {
+  emailjs: { publicKey: site.emailjs.publicKey, serviceId: site.emailjs.serviceId, templateId: emailjsTemplateId },
+  lineUrl: site.lineUrl,
+  isPreview,
+};
+
+const siteOptions = ['工廠、倉儲', '停車場', '商場、賣場', '醫院、學校', '戶外、廣場', '其他'];
+const steps = ['選好機型', '填寫聯絡資料', '業務聯絡報價'];
+const fieldCls =
+  'mt-1.5 block w-full rounded-field border border-field bg-white px-4 py-3 text-base outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand/20 user-invalid:border-cta';
+---
+
+<BaseLayout
+  title={`詢價車｜${site.name}`}
+  description="把想詢問的洗地機、掃地機加入詢價車，一次送出，業務會依場地與數量聯絡報價。"
+  path={pages.quote}
+  noindex
+  breadcrumb={[{ name: '詢價車' }]}
+>
+  <script type="application/json" id="quote-catalog" set:html={JSON.stringify(catalog)} />
+  <script type="application/json" id="quote-config" set:html={JSON.stringify(config)} />
+
+  <div class="mx-auto max-w-site px-4 pt-6 pb-16 sm:px-8" data-quote-app>
+    <h1 class="text-3xl font-bold sm:text-4xl">詢價車</h1>
+
+    <ol class="mt-6 grid grid-cols-3 gap-2 text-center text-[13px] font-bold sm:text-sm" aria-label="詢價步驟">
+      {
+        steps.map((s, i) => (
+          <li
+            class="group flex flex-col items-center gap-1.5 rounded-field bg-surface px-2 py-3 text-muted data-[state=active]:bg-brand-soft data-[state=active]:text-brand-dark data-[state=done]:text-brand sm:flex-row sm:justify-center"
+            data-step={i + 1}
+          >
+            <span class="flex size-7 items-center justify-center rounded-full bg-white font-num text-sm group-data-[state=active]:bg-brand group-data-[state=active]:text-white">
+              {i + 1}
+            </span>
+            {s}
+          </li>
+        ))
+      }
+    </ol>
+
+    <!-- 詢價清單＋聯絡表單 -->
+    <div class="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_440px]" data-main>
+      <section aria-labelledby="list-title">
+        <h2 id="list-title" class="text-xl font-bold">
+          詢價清單 <span class="font-num text-base font-bold text-muted" data-list-count></span>
+        </h2>
+
+        <ul class="mt-4 grid gap-3" data-list></ul>
+
+        <div class="mt-4 rounded-card border border-dashed border-field p-8 text-center" data-empty hidden>
+          <p class="text-lg font-bold">詢價車是空的</p>
+          <p class="mt-1 text-sm text-muted">可以先去挑機型，或不指定機型，直接在聯絡資料留下需求。</p>
+          <div class="mt-5 flex flex-wrap justify-center gap-2">
+            {
+              categories.map((c) => (
+                <a
+                  href={url(categoryPath(c))}
+                  class="inline-flex h-10 items-center rounded-full bg-surface px-4 text-sm font-bold hover:bg-brand hover:text-white"
+                >
+                  {c.name}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <noscript>
+          <p class="mt-4 rounded-card bg-hot-bg p-5 text-hot">
+            詢價車需要開啟瀏覽器的 JavaScript。也可以直接來電 {site.phone.display} 或使用 LINE 詢問。
+          </p>
+        </noscript>
+
+        <a
+          href={url(categoryPath(categories[0]))}
+          class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand hover:underline"
+          data-continue
+          hidden
+        >
+          ＋ 繼續加入其他機型
+        </a>
+
+        <p class="mt-6 rounded-field bg-surface px-5 py-4 text-sm text-ink-2">
+          詢價車不是訂單，送出後不會付款。業務會依您的場地、需求與數量，盡快以電話或 Email 聯絡報價。
+        </p>
+      </section>
+
+      <section aria-labelledby="form-title" class="rounded-card border border-line p-5 sm:p-7 lg:sticky lg:top-24">
+        <h2 id="form-title" class="text-xl font-bold">聯絡資料</h2>
+        <form id="quote-form" class="mt-5 grid gap-4" autocomplete="on">
+          <label class="block text-sm font-bold">
+            公司名稱
+            <input name="company" autocomplete="organization" class={fieldCls} />
+          </label>
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            <label class="block text-sm font-bold">
+              聯絡人 <span class="text-cta">*</span>
+              <input name="name" required autocomplete="name" class={fieldCls} />
+            </label>
+            <label class="block text-sm font-bold">
+              電話 <span class="text-cta">*</span>
+              <input
+                name="phone"
+                type="tel"
+                required
+                autocomplete="tel"
+                pattern="[0-9+\-#() ]{8,20}"
+                title="請輸入 8 碼以上的電話號碼"
+                class={fieldCls}
+              />
+            </label>
+          </div>
+          <label class="block text-sm font-bold">
+            Email
+            <input name="email" type="email" autocomplete="email" class={fieldCls} />
+          </label>
+
+          <fieldset>
+            <legend class="text-sm font-bold">使用場域</legend>
+            <div class="mt-2 flex flex-wrap gap-2">
+              {
+                siteOptions.map((o) => (
+                  <label class="cursor-pointer">
+                    <input type="checkbox" name="sites" value={o} class="peer sr-only" />
+                    <span class="inline-flex h-9 items-center rounded-full border border-field px-3.5 text-sm transition-colors peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40">
+                      {o}
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <label class="block text-sm font-bold">
+            清潔面積（坪）
+            <input name="area" inputmode="numeric" placeholder="例如 800" class={fieldCls} />
+          </label>
+          <label class="block text-sm font-bold">
+            需求說明
+            <textarea
+              name="message"
+              rows="4"
+              placeholder="地坪材質、髒污狀況、想解決的問題等"
+              class={fieldCls}></textarea>
+          </label>
+          <label class="flex cursor-pointer items-center gap-3 rounded-field bg-surface px-4 py-3 text-sm font-bold">
+            <input type="checkbox" name="demo" id="want-demo" class="size-5 accent-[var(--color-brand)]" />
+            我想預約到府試機（免費）
+          </label>
+
+          <!-- 防機器人：真人看不到這一欄 -->
+          <div class="absolute -left-[9999px]" aria-hidden="true">
+            <label>網站<input name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <p class="text-[13px] leading-relaxed text-muted">
+            送出即表示您同意我們依<a href={url(pages.privacy)} class="text-brand underline">隱私權聲明</a
+            >使用以上資料聯絡報價。
+          </p>
+
+          <p class="hidden rounded-field bg-hot-bg px-4 py-3 text-sm font-bold text-hot" role="alert" data-error></p>
+
+          <button
+            type="submit"
+            class="hidden h-13 items-center justify-center gap-2 rounded-full bg-cta py-3.5 text-lg font-bold text-white transition hover:brightness-95 disabled:opacity-60 lg:flex"
+            data-submit
+          >
+            送出詢價
+          </button>
+          <button
+            type="button"
+            class="flex h-11 items-center justify-center gap-2 rounded-full border-[1.5px] border-[#06c755] text-sm font-bold text-[#04883a] hover:bg-[#06c755] hover:text-white"
+            data-line-copy
+          >
+            <Icon name="line" size={16} /> 改用 LINE 傳送這份清單
+          </button>
+          <p class="hidden text-center text-[13px] text-brand-dark" role="status" data-copy-note></p>
+        </form>
+      </section>
+    </div>
+
+    <!-- 送出失敗的備援 -->
+    <section class="mt-8 rounded-card border-2 border-cta p-6 sm:p-8" data-fallback hidden tabindex="-1" aria-labelledby="fallback-title">
+      <h2 id="fallback-title" class="text-xl font-bold">線上送出沒有成功</h2>
+      <p class="mt-2 text-ink-2" data-fallback-reason>您的詢價車和填寫的資料都還在。請改用以下方式聯絡我們：</p>
+      <div class="mt-5 grid gap-3 sm:grid-cols-3">
+        <a
+          href={`tel:${site.phone.tel}`}
+          class="flex h-12 items-center justify-center gap-2 rounded-full bg-brand font-bold text-white"
+        >
+          <Icon name="phone" size={18} /> {site.phone.display}
+        </a>
+        <a
+          href={site.lineUrl}
+          target="_blank"
+          rel="noopener"
+          class="flex h-12 items-center justify-center gap-2 rounded-full bg-[#06c755] font-bold text-white"
+        >
+          <Icon name="line" size={18} /> LINE 諮詢
+        </a>
+        <button
+          type="button"
+          class="flex h-12 items-center justify-center gap-2 rounded-full border-[1.5px] border-brand font-bold text-brand"
+          data-copy
+        >
+          複製詢價內容
+        </button>
+      </div>
+      <p class="mt-3 text-sm text-muted">複製後貼到 LINE 或 Email（{site.email}）傳給我們即可。</p>
+    </section>
+
+    <!-- 送出成功 -->
+    <section class="mx-auto mt-8 max-w-xl rounded-panel bg-surface p-8 text-center sm:p-12" data-done hidden tabindex="-1" aria-labelledby="done-title">
+      <span class="mx-auto flex size-16 items-center justify-center rounded-full bg-brand text-3xl text-white">✓</span>
+      <h2 id="done-title" class="mt-5 text-2xl font-bold">已收到您的詢價</h2>
+      <p class="mt-3 text-ink-2">業務會盡快與您聯繫報價。若需要更快回覆，也歡迎直接來電 {site.phone.display}。</p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a href={url('')} class="inline-flex h-12 items-center rounded-full bg-brand px-6 font-bold text-white hover:bg-brand-dark">回首頁</a>
+        <a
+          href={url(categoryPath(categories[0]))}
+          class="inline-flex h-12 items-center rounded-full border-[1.5px] border-brand px-6 font-bold text-brand hover:bg-brand hover:text-white"
+        >繼續看機型</a>
+      </div>
+    </section>
+  </div>
+
+  <template id="quote-row">
+    <li class="flex items-center gap-4 rounded-card border border-line p-3 pr-4">
+      <a data-link class="size-20 shrink-0 overflow-hidden rounded-field bg-surface">
+        <img data-img alt="" width="80" height="80" class="size-full object-contain p-1 mix-blend-multiply" loading="lazy" />
+      </a>
+      <div class="min-w-0 flex-1">
+        <a data-link data-name class="block leading-snug font-bold hover:text-brand"></a>
+        <p data-type class="text-[13px] text-muted"></p>
+        <div class="mt-2 flex items-center justify-between gap-2">
+          <div class="inline-flex h-9 items-center rounded-full border border-field">
+            <button type="button" class="flex size-9 items-center justify-center text-lg disabled:text-field" data-dec>−</button>
+            <input type="number" min="1" max="99" inputmode="numeric" class="w-9 [appearance:textfield] bg-transparent text-center font-num font-bold outline-none [&::-webkit-inner-spin-button]:appearance-none" data-qty />
+            <button type="button" class="flex size-9 items-center justify-center text-lg disabled:text-field" data-inc>+</button>
+          </div>
+          <button type="button" class="text-sm text-muted underline-offset-2 hover:text-cta hover:underline" data-remove>移除</button>
+        </div>
+      </div>
+    </li>
+  </template>
+
+  <div slot="mobile-bar">
+    <button
+      type="submit"
+      form="quote-form"
+      class="flex h-12 w-full items-center justify-center rounded-full bg-cta text-lg font-bold text-white active:brightness-95 disabled:opacity-60"
+      data-submit
+    >
+      送出詢價
+    </button>
+  </div>
+</BaseLayout>
+
+<script>
+  import { getItems, setQty, removeItem, clearItems, type QuoteItem } from '../scripts/quote-store';
+  import { quoteText, sendQuote, type QuoteForm } from '../scripts/quote-submit';
+
+  type Catalog = Record<string, { name: string; url: string; img: string; type: string }>;
+  const catalog: Catalog = JSON.parse(document.getElementById('quote-catalog')!.textContent || '{}');
+  const config = JSON.parse(document.getElementById('quote-config')!.textContent || '{}');
+
+  const app = document.querySelector<HTMLElement>('[data-quote-app]')!;
+  const $ = <T extends Element = HTMLElement>(sel: string) => app.querySelector<T>(sel)!;
+  const list = $('[data-list]');
+  const empty = $('[data-empty]');
+  const listCount = $('[data-list-count]');
+  const cont = $('[data-continue]');
+  const form = document.getElementById('quote-form') as HTMLFormElement;
+  const errorBox = $('[data-error]');
+  const fallback = $('[data-fallback]');
+  const done = $('[data-done]');
+  const main = $('[data-main]');
+  const rowTpl = document.getElementById('quote-row') as HTMLTemplateElement;
+  const submitBtns = document.querySelectorAll<HTMLButtonElement>('[data-submit]');
+  const loadedAt = Date.now();
+
+  function setStep(n: number) {
+    app.querySelectorAll<HTMLElement>('[data-step]').forEach((el) => {
+      const s = Number(el.dataset.step);
+      el.dataset.state = s === n ? 'active' : s < n ? 'done' : '';
+    });
+  }
+
+  function render() {
+    const items = getItems();
+    list.replaceChildren(
+      ...items.map((item) => {
+        const info = catalog[item.id];
+        const row = rowTpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
+        row.querySelectorAll<HTMLAnchorElement>('[data-link]').forEach((a) => (info ? (a.href = info.url) : a.removeAttribute('href')));
+        row.querySelector('[data-name]')!.textContent = info?.name ?? item.name;
+        row.querySelector('[data-type]')!.textContent = info?.type ?? '';
+        const img = row.querySelector<HTMLImageElement>('[data-img]')!;
+        if (info) img.src = info.img;
+        else img.remove();
+        const qty = row.querySelector<HTMLInputElement>('[data-qty]')!;
+        const dec = row.querySelector<HTMLButtonElement>('[data-dec]')!;
+        const inc = row.querySelector<HTMLButtonElement>('[data-inc]')!;
+        const name = info?.name ?? item.name;
+        qty.value = String(item.qty);
+        qty.setAttribute('aria-label', `${name} 數量`);
+        dec.setAttribute('aria-label', `減少 ${name} 數量`);
+        inc.setAttribute('aria-label', `增加 ${name} 數量`);
+        dec.disabled = item.qty <= 1;
+        inc.disabled = item.qty >= 99;
+        dec.addEventListener('click', () => setQty(item.id, item.qty - 1));
+        inc.addEventListener('click', () => setQty(item.id, item.qty + 1));
+        qty.addEventListener('change', () => setQty(item.id, Number(qty.value)));
+        const rm = row.querySelector<HTMLButtonElement>('[data-remove]')!;
+        rm.setAttribute('aria-label', `從詢價車移除 ${name}`);
+        rm.addEventListener('click', () => removeItem(item.id));
+        return row;
+      }),
+    );
+    empty.hidden = items.length > 0;
+    cont.hidden = items.length === 0;
+    listCount.textContent = items.length ? `（${items.length} 項）` : '';
+    if (done.hidden) setStep(items.length ? 2 : 1);
+  }
+
+  function readForm(): QuoteForm {
+    const d = new FormData(form);
+    const str = (k: string) => String(d.get(k) ?? '').trim();
+    return {
+      company: str('company'),
+      name: str('name'),
+      phone: str('phone'),
+      email: str('email'),
+      sites: d.getAll('sites').map(String),
+      area: str('area'),
+      message: str('message'),
+      demo: d.get('demo') === 'on',
+    };
+  }
+
+  function showError(msg: string) {
+    errorBox.textContent = msg;
+    errorBox.classList.toggle('hidden', !msg);
+  }
+
+  async function copyText(text: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // 舊瀏覽器或非 https：退回傳統做法
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.append(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    }
+  }
+
+  function setBusy(busy: boolean) {
+    submitBtns.forEach((b) => {
+      b.disabled = busy;
+      b.textContent = busy ? '送出中…' : '送出詢價';
+    });
+  }
+
+  function finish(items: QuoteItem[], track = true) {
+    clearItems();
+    main.hidden = true;
+    fallback.hidden = true;
+    done.hidden = false;
+    setStep(3);
+    form.reset();
+    document.querySelector('[data-mobile-bar]')?.setAttribute('hidden', '');
+    done.focus();
+    window.scrollTo({ top: 0 });
+    if (!track) return;
+    // GA4 詢價轉換：正式版有 GTM 才會收到
+    const w = window as unknown as { dataLayer?: unknown[] };
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({ event: 'generate_lead', lead_source: 'quote_cart', item_count: items.length });
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    showError('');
+    if (!form.reportValidity()) return;
+
+    const items = getItems();
+    const data = readForm();
+    if (!items.length && !data.message && !data.demo) {
+      showError('請先加入想詢問的機型，或在「需求說明」寫下您的需求。');
+      return;
+    }
+
+    // 機器人：隱藏欄位有值，或開頁不到 3 秒就送出 → 假裝成功，不寄信
+    if ((form.elements.namedItem('website') as HTMLInputElement).value || Date.now() - loadedAt < 3000) {
+      finish(items, false);
+      return;
+    }
+
+    setBusy(true);
+    try {
+      await sendQuote(config.emailjs, items, data);
+      finish(items);
+    } catch (err) {
+      const notReady = err instanceof Error && err.message === 'not-configured';
+      $('[data-fallback-reason]').textContent = notReady
+        ? config.isPreview
+          ? '預覽版尚未設定 EmailJS，線上送出還不能用。您的詢價車和資料都還在，可以用以下方式聯絡：'
+          : '線上送出暫時無法使用。您的詢價車和填寫的資料都還在，請改用以下方式聯絡我們：'
+        : '網路或寄信服務暫時有問題。您的詢價車和填寫的資料都還在，請改用以下方式聯絡我們：';
+      fallback.hidden = false;
+      fallback.focus();
+      fallback.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  // 失敗備援：複製詢價內容
+  $('[data-copy]').addEventListener('click', async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    const ok = await copyText(quoteText(getItems(), readForm()));
+    btn.textContent = ok ? '✓ 已複製' : '複製失敗，請改用電話';
+  });
+
+  // 改用 LINE：先開 LINE（要在點擊當下開，才不會被擋），再把清單複製到剪貼簿
+  $('[data-line-copy]').addEventListener('click', async () => {
+    window.open(config.lineUrl, '_blank', 'noopener');
+    const ok = await copyText(quoteText(getItems(), readForm()));
+    const note = $('[data-copy-note]');
+    note.textContent = ok ? '已複製詢價內容，請在 LINE 對話中貼上送出。' : '無法自動複製，請在 LINE 直接告訴我們想詢問的機型。';
+    note.classList.remove('hidden');
+  });
+
+  // 從「預約到府試機」連過來：自動勾選（在本頁點頂端提示條也一樣）
+  function applyDemoHash(scroll: boolean) {
+    if (location.hash !== '#demo') return;
+    const demo = document.getElementById('want-demo') as HTMLInputElement;
+    demo.checked = true;
+    if (!scroll || !done.hidden) return;
+    demo.closest('label')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  applyDemoHash(false);
+  window.addEventListener('hashchange', () => applyDemoHash(true));
+
+  render();
+  window.addEventListener('quote:change', render);
+</script>

@@ -34,7 +34,9 @@ export const site = {
   },
 };
 
-export const emailjsTemplateId = isPreview ? site.emailjs.templateId.preview : site.emailjs.templateId.production;
+// 本機開發和預覽版都寄到測試信箱，只有正式版寄給廠商
+export const emailjsTemplateId =
+  isPreview || import.meta.env.DEV ? site.emailjs.templateId.preview : site.emailjs.templateId.production;
 // 本機開發和預覽版都不載入 GTM，避免測試資料混進正式數據
 export const gtmId = isPreview || import.meta.env.DEV ? null : site.gtmId;
 

@@ -1,6 +1,8 @@
 // 分類頁以外的固定頁面路徑，導覽列、頁尾、按鈕都從這裡取，改網址只要改一個地方。
 export const pages = {
   quote: 'quote.html',
+  /** 詢價車並自動勾選「我想預約到府試機」 */
+  demo: 'quote.html#demo',
   privacy: 'privacy.html',
 };
 
