@@ -132,7 +132,11 @@ const fullToc = [...toc, { id: 'faq', label: '常見問題' }, { id: 'models', l
             {
               fullToc.map((t) => (
                 <li>
-                  <a href={`#${t.id}`} class="-ml-px block border-l-2 border-transparent pl-4 leading-snug text-muted hover:border-brand hover:text-brand">
+                  <a
+                    href={`#${t.id}`}
+                    class="-ml-px block border-l-2 border-transparent pl-4 leading-snug text-muted transition-colors hover:border-brand hover:text-brand aria-[current=location]:border-brand aria-[current=location]:text-brand"
+                    data-toc-link
+                  >
                     {t.label}
                   </a>
                 </li>
@@ -206,3 +210,42 @@ const fullToc = [...toc, { id: 'faq', label: '常見問題' }, { id: 'models', l
   <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 </BaseLayout>
+
+<script>
+  // 桌機目錄跟著捲動：目前讀到的章節在目錄上顯示和滑過時一樣的樣式（aria-current="location"）
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+  const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+
+  const update = () => {
+    // 標題捲到頁首下方（scroll-padding-top 96px）再往下一點，就算讀到這一節
+    const line = 140;
+    let current = -1;
+    targets.forEach((el, i) => {
+      if (el && el.getBoundingClientRect().top <= line) current = i;
+    });
+    // 捲到底時，最後幾節的標題可能到不了判斷線，直接標最後一節
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = targets.length - 1;
+    links.forEach((a, i) => {
+      if (i === current) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  };
+
+  if (links.length) {
+    let ticking = false;
+    addEventListener(
+      'scroll',
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          update();
+          ticking = false;
+        });
+      },
+      { passive: true },
+    );
+    addEventListener('resize', update);
+    update();
+  }
+</script>
