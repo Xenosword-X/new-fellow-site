@@ -1,5 +1,6 @@
 ---
-// 固定聯絡按鈕：手機在畫面底部一排，桌機在右下角。
+// 固定聯絡按鈕：手機在畫面底部一排（電話、LINE、詢價車），桌機在右下角（LINE、回到頂端）。
+// 回到頂端按鈕捲過約一個畫面高度才出現。
 // 頁面可以用 <Fragment slot="mobile-bar"> 換掉手機底部的按鈕（例如產品頁放「加入詢價車」）。
 import Icon from '../Icon.astro';
 import { site, url } from '../../config/site';
@@ -60,11 +61,34 @@ const hasCustomBar = Astro.slots.has('mobile-bar');
   >
     <Icon name="line" size={26} />
   </a>
-  <a
-    href={`tel:${site.phone.tel}`}
-    class="flex size-14 items-center justify-center rounded-full bg-white text-brand shadow-float transition-transform hover:-translate-y-0.5"
-    aria-label={`撥打電話 ${site.phone.display}`}
+  <button
+    type="button"
+    data-back-to-top
+    class="pointer-events-none flex size-14 translate-y-2 items-center justify-center rounded-full bg-white text-brand opacity-0 shadow-float transition-[opacity,translate] duration-200 hover:-translate-y-0.5 data-[show]:pointer-events-auto data-[show]:translate-y-0 data-[show]:opacity-100 data-[show]:hover:-translate-y-0.5"
+    aria-label="回到頁面頂端"
+    inert
   >
-    <Icon name="phone" size={24} />
-  </a>
+    <Icon name="arrow-up" size={24} />
+  </button>
 </div>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
+  if (btn) {
+    const update = () => {
+      const show = window.scrollY > window.innerHeight * 0.8;
+      btn.toggleAttribute('data-show', show);
+      // 隱藏時鍵盤和螢幕報讀軟體都碰不到
+      btn.inert = !show;
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+    btn.addEventListener('click', () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      // 焦點移到頁首，鍵盤使用者從頁面開頭繼續
+      const first = [...document.querySelectorAll<HTMLElement>('header a, header button')].find((el) => el.offsetParent);
+      first?.focus({ preventScroll: true });
+    });
+  }
+</script>

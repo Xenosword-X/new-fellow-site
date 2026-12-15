@@ -10,6 +10,7 @@ interface Props {
     | 'chevron-down'
     | 'chevron-right'
     | 'arrow-right'
+    | 'arrow-up'
     | 'mail'
     | 'pin'
     | 'truck'
@@ -30,6 +31,7 @@ const paths: Record<Props['name'], string> = {
   'chevron-down': '<path d="m6 9 6 6 6-6"/>',
   'chevron-right': '<path d="m9 6 6 6-6 6"/>',
   'arrow-right': '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  'arrow-up': '<path d="M12 19V5M6 11l6-6 6 6"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
   truck:
