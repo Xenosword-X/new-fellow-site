@@ -72,7 +72,7 @@ const fieldCls =
 
         <ul class="mt-4 grid gap-3" data-list></ul>
 
-        <div class="mt-4 rounded-card border border-dashed border-field p-8 text-center" data-empty hidden>
+        <div class="mt-4 rounded-card border border-dashed border-field p-8 text-center" data-empty>
           <p class="text-lg font-bold">詢價車是空的</p>
           <p class="mt-1 text-sm text-muted">可以先去挑機型，或不指定機型，直接在聯絡資料留下需求。</p>
           <div class="mt-5 flex flex-wrap justify-center gap-2">
@@ -193,7 +193,7 @@ const fieldCls =
           </button>
           <button
             type="button"
-            class="flex h-11 items-center justify-center gap-2 rounded-full border-[1.5px] border-[#06c755] text-sm font-bold text-[#04883a] hover:bg-[#06c755] hover:text-white"
+            class="flex h-11 items-center justify-center gap-2 rounded-full border-[1.5px] border-linebrand-dark text-sm font-bold text-linebrand-dark hover:bg-linebrand-dark hover:text-white"
             data-line-copy
           >
             <Icon name="line" size={16} /> 改用 LINE 傳送這份清單
@@ -218,7 +218,7 @@ const fieldCls =
           href={site.lineUrl}
           target="_blank"
           rel="noopener"
-          class="flex h-12 items-center justify-center gap-2 rounded-full bg-[#06c755] font-bold text-white"
+          class="flex h-12 items-center justify-center gap-2 rounded-full bg-linebrand-dark font-bold text-white"
         >
           <Icon name="line" size={18} /> LINE 諮詢
         </a>
