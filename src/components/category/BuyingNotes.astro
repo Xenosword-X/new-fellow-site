@@ -71,7 +71,7 @@ const catLink = (id: CategoryId) => url(categoryPath(categoryById(id)));
             <tr><th scope="row">店面、餐廳、辦公室</th><td>面積較小、走道窄，營業時間外清潔</td><td>自走式</td><td><a href={p('cb-21d')}>CB-21D</a></td></tr>
             <tr><th scope="row">工廠、倉儲</th><td>面積大，有油污、粉塵</td><td>駕駛式</td><td><a href={p('db660')}>DB660</a>、<a href={p('db860')}>DB860</a></td></tr>
             <tr><th scope="row">停車場</th><td>面積大、砂土多</td><td>先用掃地機清砂土，再用駕駛式洗地機刷洗</td><td><a href={p('d-36b')}>D-36B</a>（掃地機）、<a href={p('db660')}>DB660</a></td></tr>
-            <tr><th scope="row">賣場、商場</th><td>面積大、夜間清潔、人力有限</td><td>清潔機器人或駕駛式</td><td><a href={p('s100-n')}>S100-N</a>、<a href={p('db860')}>DB860</a></td></tr>
+            <tr><th scope="row">賣場、商場</th><td>面積大、夜間清潔、人力有限</td><td>清潔機器人或駕駛式</td><td><a href={p('sc80')}>SC80</a>、<a href={p('db860')}>DB860</a></td></tr>
             <tr><th scope="row">醫院、長照機構</th><td>有人在場時也要清，噪音要低</td><td>自走式或清潔機器人</td><td><a href={p('cb-21')}>CB-21</a>（65 dBA）、<a href={p('mix1')}>MIX1</a>（洗地時 55 dB）</td></tr>
           </tbody>
         </table>
@@ -157,7 +157,7 @@ const catLink = (id: CategoryId) => url(categoryPath(categoryById(id)));
         </table>
       </div>
       <p>
-        需要有人操作、或場地以砂土碎屑為主的，可以看<a href={catLink('scrubbers')}>洗地機</a>和<a href={catLink('sweepers')}>掃地機</a>。
+        S100-N 是戶外機型，負責掃地、灑水壓低揚塵和收集垃圾，不洗地；室內洗地看 MIX1、SC50、SC80。需要有人操作、或場地以砂土碎屑為主的，可以看<a href={catLink('scrubbers')}>洗地機</a>和<a href={catLink('sweepers')}>掃地機</a>。
       </p>
     </>
   )

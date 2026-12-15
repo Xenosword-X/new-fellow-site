@@ -95,13 +95,24 @@ const productLd = {
         <h1 class="mt-2 text-3xl leading-tight font-bold sm:text-4xl">{p.name}</h1>
         {
           p.summary ? (
-            <p class="mt-4 text-lg text-ink-2">{p.summary}</p>
+            <p class="mt-4 text-lg leading-relaxed text-ink-2">{p.summary}</p>
           ) : (
             isPreview && (
               <p class="mt-4 rounded-field border border-dashed border-field px-4 py-3 text-sm text-muted">
                 預覽版提示：一句話介紹撰寫中（不照抄官網文字）。
               </p>
             )
+          )
+        }
+
+        {
+          p.scenes.length > 0 && (
+            <div class="mt-4 flex flex-wrap items-center gap-2 text-sm">
+              <span class="font-bold text-ink">適合場地</span>
+              {p.scenes.map((s) => (
+                <span class="rounded-full bg-brand-soft px-3 py-1 text-brand-dark">{s}</span>
+              ))}
+            </div>
           )
         }
 
@@ -206,12 +217,25 @@ const productLd = {
           <section id="features" class="reveal">
             <h2 class="text-2xl font-bold">產品特色</h2>
             <ul class="mt-5 grid gap-4 sm:grid-cols-2">
-              {p.features.map((f) => (
-                <li class="flex gap-3 rounded-card bg-surface p-5">
-                  <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs text-white">✓</span>
-                  {f}
-                </li>
-              ))}
+              {p.features.map((f) => {
+                const [lead, ...rest] = f.split('：');
+                const body = rest.join('：');
+                return (
+                  <li class="flex gap-3 rounded-card bg-surface p-5 leading-relaxed">
+                    <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs text-white">✓</span>
+                    <p>
+                      {body ? (
+                        <>
+                          <strong class="block text-ink">{lead}</strong>
+                          <span class="text-ink-2">{body}</span>
+                        </>
+                      ) : (
+                        f
+                      )}
+                    </p>
+                  </li>
+                );
+              })}
             </ul>
           </section>
         )

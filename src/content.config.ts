@@ -30,8 +30,10 @@ const products = defineCollection({
       specs: z.array(z.object({ title: z.string().nullable(), items: z.array(spec) })),
       /** 一句話介紹。商搜站自己的文字，不可照抄官網；空字串代表還沒寫 */
       summary: z.string(),
-      /** 產品特色。商搜站自己的文字；空陣列代表還沒寫 */
+      /** 產品特色。商搜站自己的文字；「重點：說明」格式時，冒號前的重點會加粗 */
       features: z.array(z.string()),
+      /** 適合的場地，產品頁標題下方顯示；配件耗材留空 */
+      scenes: z.array(z.string()).default([]),
       youtube: z.string().nullable(),
       /** 官網上的電子型錄 PDF */
       catalogPdf: z.string().url().nullable(),
