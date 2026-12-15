@@ -3,7 +3,7 @@ import logo from '../../assets/brand/logo.svg';
 import Icon from '../Icon.astro';
 import { site, url } from '../../config/site';
 import { categories, categoryPath } from '../../data/categories';
-import { guides, pages } from '../../data/pages';
+import { pages } from '../../data/pages';
 
 /** 目前這一頁的路徑（不含 base），用來標示導覽列的目前位置 */
 interface Props {
@@ -11,7 +11,6 @@ interface Props {
 }
 const { current = '' } = Astro.props;
 const isCurrent = (path: string) => current === path;
-const guideActive = guides.some((g) => isCurrent(g.path));
 ---
 
 <a
@@ -53,37 +52,6 @@ const guideActive = guides.some((g) => isCurrent(g.path));
             </li>
           ))
         }
-        <li class="group relative">
-          <button
-            type="button"
-            class:list={[
-              'flex items-center gap-1 rounded-full px-3.5 py-2 transition-colors hover:bg-surface hover:text-brand',
-              guideActive && 'text-brand',
-            ]}
-            aria-haspopup="true"
-          >
-            選購指南 <Icon name="chevron-down" size={16} class="transition-transform group-hover:rotate-180" />
-          </button>
-          <div
-            class="invisible absolute top-full left-0 pt-2 opacity-0 transition-[opacity,visibility] duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"
-          >
-            <ul class="w-56 rounded-field border border-line bg-white p-2 shadow-float">
-              {
-                guides.map((g) => (
-                  <li>
-                    <a
-                      href={url(g.path)}
-                      aria-current={isCurrent(g.path) ? 'page' : undefined}
-                      class="block rounded-lg px-3 py-2 font-bold hover:bg-surface hover:text-brand aria-[current=page]:text-brand"
-                    >
-                      {g.label}
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
-        </li>
       </ul>
     </nav>
 
@@ -145,18 +113,6 @@ const guideActive = guides.some((g) => isCurrent(g.path));
                 <span class="block text-[13px] leading-snug text-muted">{c.blurb}</span>
               </span>
               <Icon name="chevron-right" size={18} class="shrink-0 text-muted" />
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    <p class="mt-5 px-3 text-xs font-bold tracking-wider text-muted">選購指南</p>
-    <ul class="mt-2">
-      {
-        guides.map((g) => (
-          <li>
-            <a href={url(g.path)} class="block rounded-field px-3 py-3 font-bold hover:bg-surface">
-              {g.label}
             </a>
           </li>
         ))

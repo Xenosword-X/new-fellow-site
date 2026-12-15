@@ -1,0 +1,187 @@
+---
+// 分類頁商品列表下方的「怎麼選」：重點說明加比較表。數字都取自 products.json 的規格。
+// 開頭幾段文字在 src/data/category-content.ts（howTo），表格寫在這裡。
+// 換算：1 坪 ≈ 3.3058 平方公尺；時間＝面積 ÷ 規格上的清潔效率（理論值）。
+import { url } from '../../config/site';
+import { categoryById, categoryPath, type CategoryId } from '../../data/categories';
+
+interface Props {
+  category: CategoryId;
+}
+const { category } = Astro.props;
+const p = (id: string) => url(`product/${id}.html`);
+const catLink = (id: CategoryId) => url(categoryPath(categoryById(id)));
+---
+
+{
+  category === 'scrubbers' && (
+    <>
+      <h3>自走式、駕駛式、清潔機器人怎麼分</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>型式</th><th>怎麼操作</th><th>適合場地</th><th>飛樂機型</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">自走式（手推式）</th>
+              <td>人走在機器後面操作。CB-21 由刷盤帶動前進；CB-21D 另有驅動馬達，可以變速、後退</td>
+              <td>店面、餐廳、辦公室、走道較窄的廠區</td>
+              <td><a href={p('cb-21')}>CB-21</a>、<a href={p('cb-21d')}>CB-21D</a></td>
+            </tr>
+            <tr>
+              <th scope="row">駕駛式</th>
+              <td>人坐在機器上駕駛，一趟清的寬度更大</td>
+              <td>工廠、倉儲、停車場、大型賣場</td>
+              <td><a href={p('db660')}>DB660</a>、<a href={p('db860')}>DB860</a>、<a href={p('db-33')}>DB-33</a></td>
+            </tr>
+            <tr>
+              <th scope="row">清潔機器人</th>
+              <td>建好地圖後自動清潔，可以排程在夜間作業</td>
+              <td>賣場、商場、辦公大樓、醫院與長照機構</td>
+              <td><a href={catLink('robots')}>清潔機器人系列</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>清 1,000 坪要多久</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>理論值＝面積 ÷ 規格上的清洗效率，實際會因轉彎、閃避障礙物、加水倒水而變慢。1,000 坪約 3,306 平方公尺。</caption>
+          <thead>
+            <tr><th>機型</th><th>清洗效率</th><th>換算每小時</th><th>清 1,000 坪約需</th><th>充飽可用</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><a href={p('cb-21')}>CB-21</a>、<a href={p('cb-21d')}>CB-21D</a></th><td>2,650 m²/時</td><td>約 800 坪</td><td>約 1 小時 15 分</td><td>3 小時</td></tr>
+            <tr><th scope="row"><a href={p('db660')}>DB660</a></th><td>3,960 m²/時</td><td>約 1,200 坪</td><td>約 50 分鐘</td><td>3～4 小時</td></tr>
+            <tr><th scope="row"><a href={p('db-33')}>DB-33</a></th><td>4,800 m²/時</td><td>約 1,450 坪</td><td>約 41 分鐘</td><td>4～6 小時</td></tr>
+            <tr><th scope="row"><a href={p('db860')}>DB860</a></th><td>5,160 m²/時</td><td>約 1,560 坪</td><td>約 38 分鐘</td><td>4～5 小時</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>依場地挑</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>場地</th><th>常見需求</th><th>建議型式</th><th>可以先看</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">店面、餐廳、辦公室</th><td>面積較小、走道窄，營業時間外清潔</td><td>自走式</td><td><a href={p('cb-21d')}>CB-21D</a></td></tr>
+            <tr><th scope="row">工廠、倉儲</th><td>面積大，有油污、粉塵</td><td>駕駛式</td><td><a href={p('db660')}>DB660</a>、<a href={p('db860')}>DB860</a></td></tr>
+            <tr><th scope="row">停車場</th><td>面積大、砂土多</td><td>先用掃地機清砂土，再用駕駛式洗地機刷洗</td><td><a href={p('d-36b')}>D-36B</a>（掃地機）、<a href={p('db660')}>DB660</a></td></tr>
+            <tr><th scope="row">賣場、商場</th><td>面積大、夜間清潔、人力有限</td><td>清潔機器人或駕駛式</td><td><a href={p('s100-n')}>S100-N</a>、<a href={p('db860')}>DB860</a></td></tr>
+            <tr><th scope="row">醫院、長照機構</th><td>有人在場時也要清，噪音要低</td><td>自走式或清潔機器人</td><td><a href={p('cb-21')}>CB-21</a>（65 dBA）、<a href={p('mix1')}>MIX1</a>（洗地時 55 dB）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        不想自己算，可以用首頁的<a href={`${url()}#finder`}>依場地快速找機型</a>。刷具、吸水膠條和清潔劑在<a href={catLink('accessories')}>配件耗材</a>。
+      </p>
+    </>
+  )
+}
+
+{
+  category === 'sweepers' && (
+    <>
+      <h3>自走式、駕駛式怎麼分</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>型式</th><th>清掃寬度</th><th>每小時清掃面積</th><th>垃圾箱</th><th>飛樂機型</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">自走式（電池）</th>
+              <td>660～920 mm</td><td>2,925～4,140 m²</td><td>40～42 公升</td>
+              <td><a href={p('26-b')}>26-B</a>、<a href={p('36-b')}>36-B</a></td>
+            </tr>
+            <tr>
+              <th scope="row">自走式（汽油引擎）</th>
+              <td>660～920 mm</td><td>2,925～4,140 m²</td><td>40～42 公升</td>
+              <td><a href={p('26-g')}>26-G</a>、<a href={p('36-g')}>36-G</a></td>
+            </tr>
+            <tr>
+              <th scope="row">駕駛式（電池）</th>
+              <td>1,140～1,500 mm</td><td>6,840～10,500 m²</td><td>60～155 公升</td>
+              <td><a href={p('d-36b')}>D-36B</a>、<a href={p('d-48b')}>D-48B</a>、<a href={p('d2')}>D2</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        駕駛式有坡道的場地要看爬坡度：D-36B、D-48B 為 15%（8.5°），D2 空車爬坡度 26.5%（15°）。含電池重 360～670 公斤，要預留停放和充電的位置。
+      </p>
+
+      <h3>清 3,000 坪要多久</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>理論值＝面積 ÷ 規格上的清掃效率，實際會因轉彎、障礙物和倒垃圾而變慢。3,000 坪約 9,917 平方公尺。</caption>
+          <thead>
+            <tr><th>機型</th><th>清掃效率</th><th>清 3,000 坪約需</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><a href={p('26-b')}>26-B</a>、<a href={p('26-g')}>26-G</a></th><td>2,925 m²/時</td><td>約 3 小時 25 分</td></tr>
+            <tr><th scope="row"><a href={p('36-b')}>36-B</a>、<a href={p('36-g')}>36-G</a></th><td>4,140 m²/時</td><td>約 2 小時 25 分</td></tr>
+            <tr><th scope="row"><a href={p('d-36b')}>D-36B</a></th><td>6,840 m²/時</td><td>約 1 小時 25 分</td></tr>
+            <tr><th scope="row"><a href={p('d-48b')}>D-48B</a></th><td>8,640 m²/時</td><td>約 1 小時 10 分</td></tr>
+            <tr><th scope="row"><a href={p('d2')}>D2</a></th><td>10,500 m²/時</td><td>約 57 分鐘</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        地面有油污，或要洗到乾淨光亮，就要搭配<a href={catLink('scrubbers')}>洗地機</a>。停車場、工廠常見的做法是先用掃地機清掉砂土和大顆粒，再用洗地機刷洗。
+      </p>
+    </>
+  )
+}
+
+{
+  category === 'robots' && (
+    <>
+      <h3>清 1,000 坪要多久</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>理論值＝面積 ÷ 規格上的清潔效率，實際會因閃避障礙物、回充和加水而變慢。1,000 坪約 3,306 平方公尺。</caption>
+          <thead>
+            <tr><th>機型</th><th>清潔效率</th><th>水箱</th><th>清 1,000 坪約需</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><a href={p('mix1')}>MIX1</a></th><td>1,368 m²/時</td><td>22 公升</td><td>約 2 小時 25 分</td></tr>
+            <tr><th scope="row"><a href={p('sc50')}>SC50</a></th><td>1,800 m²/時</td><td>42 公升</td><td>約 1 小時 50 分</td></tr>
+            <tr><th scope="row"><a href={p('s100-n')}>S100-N</a></th><td>3,000 m²/時</td><td>60 公升</td><td>約 1 小時 6 分</td></tr>
+            <tr><th scope="row"><a href={p('sc80')}>SC80</a></th><td>4,000 m²/時</td><td>140 公升</td><td>約 50 分鐘</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        需要有人操作、或場地以砂土碎屑為主的，可以看<a href={catLink('scrubbers')}>洗地機</a>和<a href={catLink('sweepers')}>掃地機</a>。
+      </p>
+    </>
+  )
+}
+
+{
+  category === 'accessories' && (
+    <>
+      <h3>刷具硬度對照</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>刷具</th><th>硬度</th><th>適合的地面</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">菜瓜布（白）</th><td>軟</td><td>軟質地面、剛完工的新地面</td></tr>
+            <tr><th scope="row">菜瓜布（紅）</th><td>中</td><td>一般地面通用</td></tr>
+            <tr><th scope="row">菜瓜布（黑）</th><td>硬</td><td>硬質地面、污垢重的地方</td></tr>
+            <tr><th scope="row">尼龍刷（軟毛）</th><td>軟</td><td>軟質地面、新的環氧（EPOXY）地坪</td></tr>
+            <tr><th scope="row">尼龍刷（硬毛）</th><td>硬</td><td>硬質地面、污垢多的地方</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>清潔劑要選洗地機專用、低泡沫的產品，泡沫太多會影響吸水。</p>
+    </>
+  )
+}

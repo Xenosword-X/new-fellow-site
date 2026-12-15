@@ -9,7 +9,7 @@ import QuickFinder from '../components/home/QuickFinder.astro';
 import FinderResult from '../components/home/FinderResult.astro';
 import { site, url } from '../config/site';
 import { categories, categoryPath, type CategoryId } from '../data/categories';
-import { guides, pages } from '../data/pages';
+import { pages } from '../data/pages';
 import hero from '../assets/home/hero.jpg';
 import catScrubbers from '../assets/home/cat-scrubbers.jpg';
 import catSweepers from '../assets/home/cat-sweepers.jpg';
@@ -45,16 +45,6 @@ const stats = [
   { value: 365, suffix: '', unit: '天', label: '機台保固' },
 ];
 
-const guideBlurbs: Record<string, { title: string; blurb: string }> = {
-  'guide/floor-scrubber.html': {
-    title: '洗地機怎麼選？家用、商用、工業用一次看懂',
-    blurb: '清洗寬度、續航、水箱容量怎麼看，依場地面積挑機型。',
-  },
-  'guide/floor-sweeper.html': {
-    title: '掃地機怎麼選？掃地機器人、手推式、駕駛式比較',
-    blurb: '依場地大小與垃圾種類，找到適合的清掃方式。',
-  },
-};
 
 const description =
   '飛樂科技提供工廠、倉儲、停車場、賣場適用的洗地機、掃地機與清潔機器人，台灣製造、365 天機台保固、免費到府試機。選好機型加入詢價車，業務協助報價。';
@@ -308,34 +298,6 @@ const description =
           </article>
         </div>
       </div>
-    </section>
-
-    <!-- 選購指南 -->
-    <section class="reveal" aria-labelledby="guides-title">
-      <h2 id="guides-title" class="text-2xl font-bold sm:text-3xl">選購指南</h2>
-      <ul class="mt-6 grid gap-5 md:grid-cols-2">
-        {
-          guides.map((g) => {
-            const info = guideBlurbs[g.path];
-            return (
-              <li class="group relative flex items-center gap-5 rounded-card border border-line bg-white p-6 transition-shadow hover:shadow-soft sm:p-7">
-                <div class="min-w-0 flex-1">
-                  <span class="text-xs font-bold text-brand">{g.label}</span>
-                  <h3 class="mt-1.5 text-lg leading-snug font-bold">
-                    <a href={url(g.path)} class="after:absolute after:inset-0 group-hover:text-brand">
-                      {info?.title ?? g.label}
-                    </a>
-                  </h3>
-                  {info && <p class="mt-1.5 text-sm text-muted">{info.blurb}</p>}
-                </div>
-                <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-surface text-brand transition-colors group-hover:bg-brand group-hover:text-white">
-                  <Icon name="arrow-right" size={20} />
-                </span>
-              </li>
-            );
-          })
-        }
-      </ul>
     </section>
 
     <!-- CTA -->

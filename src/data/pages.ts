@@ -6,8 +6,12 @@ export const pages = {
   privacy: 'privacy.html',
 };
 
-/** 選購指南（文章在 src/pages/guide/）。第一篇是洗地機、第二篇是掃地機，分類頁依這個順序連結。 */
-export const guides = [
-  { path: 'guide/floor-scrubber.html', label: '洗地機選購指南' },
-  { path: 'guide/floor-sweeper.html', label: '掃地機選購指南' },
+/**
+ * 商搜網「搜情報」上的選購文章。商搜網站本身不放選購文章（避免和搜情報互搶關鍵字），
+ * 分類頁與頁尾改連到這裡。url 還沒有就留空，留空的不會顯示。
+ */
+export const articles: { category: 'scrubbers' | 'sweepers'; label: string; url: string }[] = [
+  { category: 'scrubbers', label: '洗地機怎麼挑？家用、商用洗地機一次看懂', url: '' },
+  { category: 'sweepers', label: '掃地機怎麼挑？掃地機器人與工業掃地機比較', url: '' },
 ];
+export const publishedArticles = articles.filter((a) => a.url);

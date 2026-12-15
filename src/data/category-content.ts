@@ -1,5 +1,5 @@
 // 分類頁的文案：頁面標題、說明、簡介、「怎麼選」短文與常見問題。
-// 數字都取自 products.json 的規格；選購的完整說明放在選購指南，這裡只寫重點並連過去。
+// 數字都取自 products.json 的規格。商搜網站不另外放選購文章，「怎麼選」的表格在 src/components/category/BuyingNotes.astro。
 import type { CategoryId } from './categories';
 
 export interface CategoryContent {
@@ -9,8 +9,6 @@ export interface CategoryContent {
   /** H1 下的簡介 */
   intro: string;
   howTo: { heading: string; paragraphs: string[] };
-  /** 對應的選購指南在 guides 陣列的位置；沒有就不放連結 */
-  guide?: number;
   faqs: { q: string; a: string }[];
 }
 
@@ -37,7 +35,6 @@ export const categoryContent: Record<CategoryId, CategoryContent> = {
         '再看地面和髒污。地面越新、越軟，刷具要越軟；油污重的地方用較硬的刷具，並搭配洗地機專用的清潔劑。',
       ],
     },
-    guide: 0,
     faqs: [
       {
         q: '自走式和駕駛式洗地機怎麼選？',
@@ -64,7 +61,6 @@ export const categoryContent: Record<CategoryId, CategoryContent> = {
         '再看室內外。室內和半室內選電池式，安靜、沒有廢氣；戶外或沒有充電環境，可以選汽油引擎式。地面有油污、需要濕洗時，再搭配洗地機。',
       ],
     },
-    guide: 1,
     faqs: [
       {
         q: '掃地機和家用掃地機器人差在哪？',
@@ -107,7 +103,7 @@ export const categoryContent: Record<CategoryId, CategoryContent> = {
     howTo: {
       heading: '刷具怎麼挑？',
       paragraphs: [
-        '菜瓜布分三種硬度：白色最軟，適合軟質或新地面；紅色中等，一般地面通用；黑色最硬，適合硬質地面或重污垢。尼龍刷分軟毛和硬毛，新的環氧地坪用軟毛。',
+        '地面越軟、越新，刷具要越軟；污垢越重，刷具要越硬。各種刷具的硬度見下表。',
         '刷具尺寸有 10、12、17、20 吋，要配合機型的刷盤尺寸。不確定的話，詢價時告訴我們機型，業務會幫你確認。',
       ],
     },

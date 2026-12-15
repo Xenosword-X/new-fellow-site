@@ -82,38 +82,38 @@
  * 首屏主標題與主圖不要加 .reveal。
  */
 /*
- * 選購指南的文章內文。內文用一般 HTML 標籤撰寫，樣式集中在這裡，
- * 寫文章時不用在每個段落加 class。
+ * 長文內文（分類頁的「怎麼選」）。內文用一般 HTML 標籤撰寫，樣式集中在這裡，
+ * 不用在每個段落加 class。
  */
 @layer components {
-  .guide-body {
+  .prose-body {
     color: var(--color-ink-2);
     font-size: 16px;
     line-height: 1.9;
   }
-  .guide-body > * + * { margin-top: 1rem; }
-  .guide-body h2 {
+  .prose-body > * + * { margin-top: 1rem; }
+  .prose-body h2 {
     margin-top: 3.5rem;
     color: var(--color-ink);
     font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.4;
   }
-  .guide-body h3 {
+  .prose-body h3 {
     margin-top: 2rem;
     color: var(--color-ink);
     font-size: 1.15rem;
     font-weight: 700;
     line-height: 1.5;
   }
-  .guide-body h2 + *,
-  .guide-body h3 + * { margin-top: 0.75rem; }
-  .guide-body ul { list-style: disc; padding-left: 1.4rem; }
-  .guide-body ol { list-style: decimal; padding-left: 1.4rem; }
-  .guide-body li + li { margin-top: 0.35rem; }
-  .guide-body li::marker { color: var(--color-brand); }
-  .guide-body strong { color: var(--color-ink); font-weight: 700; }
-  .guide-body a:not(.btn) {
+  .prose-body h2 + *,
+  .prose-body h3 + * { margin-top: 0.75rem; }
+  .prose-body ul { list-style: disc; padding-left: 1.4rem; }
+  .prose-body ol { list-style: decimal; padding-left: 1.4rem; }
+  .prose-body li + li { margin-top: 0.35rem; }
+  .prose-body li::marker { color: var(--color-brand); }
+  .prose-body strong { color: var(--color-ink); font-weight: 700; }
+  .prose-body a:not(.btn) {
     color: var(--color-brand);
     font-weight: 500;
     text-decoration: underline;
@@ -121,21 +121,21 @@
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
   }
-  .guide-body a:not(.btn):hover { text-decoration-color: var(--color-brand); }
+  .prose-body a:not(.btn):hover { text-decoration-color: var(--color-brand); }
   /* 表格在手機上可以左右滑 */
-  .guide-body .table-wrap {
+  .prose-body .table-wrap {
     overflow-x: auto;
     border: 1px solid var(--color-line);
     border-radius: var(--radius-field);
   }
-  .guide-body table {
+  .prose-body table {
     width: 100%;
     min-width: 640px;
     border-collapse: collapse;
     font-size: 14px;
     line-height: 1.65;
   }
-  .guide-body th {
+  .prose-body th {
     background: var(--color-surface);
     color: var(--color-ink);
     font-weight: 700;
@@ -143,32 +143,24 @@
     padding: 0.75rem 1rem;
     vertical-align: bottom;
   }
-  .guide-body td {
+  .prose-body td {
     border-top: 1px solid var(--color-line);
     padding: 0.75rem 1rem;
     vertical-align: top;
   }
-  .guide-body tbody th {
+  .prose-body tbody th {
     background: transparent;
     border-top: 1px solid var(--color-line);
     vertical-align: top;
     white-space: nowrap;
   }
-  .guide-body caption {
+  .prose-body caption {
     caption-side: bottom;
     padding: 0.6rem 1rem;
     color: var(--color-muted);
     font-size: 12px;
     text-align: left;
   }
-  /* 每段開頭的直接答案 */
-  .guide-body .answer {
-    border-radius: var(--radius-card);
-    background: var(--color-brand-soft);
-    padding: 1.25rem 1.5rem;
-    color: var(--color-ink);
-  }
-  .guide-body .note { color: var(--color-muted); font-size: 13px; line-height: 1.7; }
 }
 
 @layer components {
