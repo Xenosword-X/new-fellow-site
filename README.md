@@ -2,7 +2,7 @@
 
 1111 商搜網上飛樂科技的網站：<https://trade.1111.com.tw/web/fellow/>。用 Astro 輸出純靜態檔案，樣式用 Tailwind CSS。
 
-線框圖與視覺風格見 [design/wireframes/](design/wireframes/README.md)。改版規劃與關鍵字分析是內部文件，只放在本機，不在這個儲存庫裡。
+線框圖與視覺風格見 [design/wireframes/](design/wireframes/README.md)。改版規劃、關鍵字與 SERP 分析等內部文件放在本機的 `內部文件/` 資料夾，不在這個儲存庫裡。
 
 ## 常用指令
 
