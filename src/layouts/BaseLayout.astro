@@ -32,6 +32,7 @@ const orgLd = {
   name: site.legalName,
   alternateName: site.name,
   url: site.officialUrl,
+  foundingDate: String(site.foundingYear),
   email: site.email,
   telephone: site.phone.display,
   address: site.offices.map((o) => ({

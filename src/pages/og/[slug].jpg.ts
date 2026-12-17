@@ -2,6 +2,7 @@
 // - default：首頁主視覺，左下角放 LOGO
 // - cat-<分類>：分類情境照，左下角放 LOGO
 // - service：服務頁，用維修照片
+// - about：關於飛樂，用洗地機情境照
 // - <產品代號>：淺綠底，產品去背圖置中，左上角放 LOGO
 // 圖上不放文字：建置環境不一定有中文字型，標題交給 og:title 顯示。
 import type { APIRoute, GetStaticPaths } from 'astro';
@@ -35,6 +36,7 @@ type Props = { kind: 'photo'; photo: string } | { kind: 'product'; image: string
 
 export const getStaticPaths = (() => [
   { params: { slug: 'default' }, props: { kind: 'photo', photo: asset('assets/home/hero.jpg') } },
+  { params: { slug: 'about' }, props: { kind: 'photo', photo: asset('assets/home/cat-scrubbers.jpg') } },
   { params: { slug: 'service' }, props: { kind: 'photo', photo: asset('assets/home/orphan-repair.jpg') } },
   ...categories.map((c) => ({
     params: { slug: `cat-${c.id}` },

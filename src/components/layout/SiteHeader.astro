@@ -61,6 +61,15 @@ const isCurrent = (path: string) => current === path;
             維修與服務
           </a>
         </li>
+        <li>
+          <a
+            href={url(pages.about)}
+            aria-current={isCurrent(pages.about) ? 'page' : undefined}
+            class="rounded-full px-3.5 py-2 transition-colors hover:bg-surface hover:text-brand aria-[current=page]:text-brand"
+          >
+            關於飛樂
+          </a>
+        </li>
       </ul>
     </nav>
 
@@ -127,7 +136,7 @@ const isCurrent = (path: string) => current === path;
         ))
       }
     </ul>
-    <p class="mt-6 px-3 text-xs font-bold tracking-wider text-muted">售後服務</p>
+    <p class="mt-6 px-3 text-xs font-bold tracking-wider text-muted">服務與公司</p>
     <ul class="mt-2">
       <li>
         <a
@@ -138,6 +147,19 @@ const isCurrent = (path: string) => current === path;
           <span>
             <span class="block font-bold">維修與服務</span>
             <span class="block text-[13px] leading-snug text-muted">保固維修、零件耗材、孤兒機檢修、租賃</span>
+          </span>
+          <Icon name="chevron-right" size={18} class="shrink-0 text-muted" />
+        </a>
+      </li>
+      <li>
+        <a
+          href={url(pages.about)}
+          aria-current={isCurrent(pages.about) ? 'page' : undefined}
+          class="flex items-center justify-between rounded-field px-3 py-3 hover:bg-surface aria-[current=page]:bg-brand-soft aria-[current=page]:text-brand-dark"
+        >
+          <span>
+            <span class="block font-bold">關於飛樂</span>
+            <span class="block text-[13px] leading-snug text-muted">公司沿革、認證與北中南服務據點</span>
           </span>
           <Icon name="chevron-right" size={18} class="shrink-0 text-muted" />
         </a>

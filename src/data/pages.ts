@@ -5,6 +5,9 @@ export const pages = {
   demo: 'quote.html#demo',
   privacy: 'privacy.html',
   service: 'service.html',
+  about: 'about.html',
+  /** 關於飛樂頁的服務據點段落 */
+  locations: 'about.html#locations',
   /** 服務頁的孤兒機檢修段落 */
   orphan: 'service.html#orphan',
 };
