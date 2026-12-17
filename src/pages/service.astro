@@ -1,0 +1,268 @@
+---
+// 服務頁：試機、交機教學與保固、維修據點、零件耗材、孤兒機檢修、租賃與以舊換新。
+// 內容只用官網已公開的服務說明（首頁、關於我們、聯絡我們的常見問題），不自己編保固條款或收費方式；
+// 廠商補充保固範圍、孤兒機可修品牌與收費、服務地區後，再更新這一頁。
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site, url } from '../config/site';
+import { pages } from '../data/pages';
+import { categories, categoryPath } from '../data/categories';
+import orphanRepair from '../assets/home/orphan-repair.jpg';
+
+const accessories = categories.find((c) => c.id === 'accessories')!;
+
+const sections = [
+  { id: 'demo', title: '免費到府試機', icon: 'truck', blurb: '業務帶機台到現場實測，確認合適再買' },
+  { id: 'warranty', title: '交機教學與保固', icon: 'shield', blurb: '365 天機台保固，交機時教操作與保養' },
+  { id: 'repair', title: '維修與服務據點', icon: 'pin', blurb: '台北、台中、台南三個據點' },
+  { id: 'parts', title: '零件與耗材', icon: 'box', blurb: '台灣工廠製造，零件耗材在地供應' },
+  { id: 'orphan', title: '孤兒機檢修', icon: 'wrench', blurb: '代理商不在了的進口機，也能協助檢修' },
+  { id: 'rental', title: '租賃、以舊換新與大量採購', icon: 'cart', blurb: '先租再買可折抵，舊機不限品牌評估' },
+] as const;
+
+const faqs = [
+  {
+    q: '洗地機、掃地機買了之後有保固嗎？',
+    a: '有。飛樂的機台提供 365 天保固，保固期間內非人為因素造成的故障，依保固條款檢修。各機型的保固範圍以產品保固規範為準，詢價時可以請業務說明。',
+  },
+  {
+    q: '其他品牌的洗地機、掃地機也能修嗎？',
+    a: '可以詢問。代理商停業或找不到人維修的進口機（孤兒機），飛樂可以協助檢修。能否修復要看機況與零件，詢問時請提供品牌、型號、故障狀況，附上照片或影片會更快判斷。',
+  },
+  {
+    q: '第一次用工業洗地機，不會操作怎麼辦？',
+    a: '交機時會提供操作教學和基本保養說明，也有教學影片可以複習。之後使用上有問題，可以聯絡客服或技術人員。',
+  },
+  {
+    q: '電池充飽可以用多久？',
+    a: '依機型和使用環境不同，大約可以連續使用 3～4 小時。每天要清很久的場地，可以請業務協助規劃電池配置或改看其他機型；各機型的規格頁也有列出電池與作業時間。',
+  },
+  {
+    q: '刷盤、膠條這些耗材買得到嗎？',
+    a: '買得到。刷盤、吸水膠條、濾網和清潔劑等常用耗材都可以向飛樂購買。飛樂在台灣有自己的工廠，零件耗材在地供應，不用擔心等不到料。',
+  },
+  {
+    q: '可以先租再買嗎？舊機可以折抵嗎？',
+    a: '可以。飛樂提供短期租賃，租用後決定購買可以折抵部分金額；也提供舊機折抵評估，飛樂或其他品牌的舊機都可以詢問。',
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const h2 = 'scroll-mt-28 text-2xl font-bold sm:text-3xl';
+const p = 'mt-3 leading-[1.9] text-ink-2';
+const ul = 'mt-3 grid gap-2 leading-[1.8] text-ink-2 [&>li]:relative [&>li]:pl-5 [&>li]:before:absolute [&>li]:before:top-[0.8em] [&>li]:before:left-1 [&>li]:before:size-1.5 [&>li]:before:rounded-full [&>li]:before:bg-brand';
+const iconBox = 'flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand';
+---
+
+<BaseLayout
+  title={`洗地機、掃地機維修保養與售後服務｜孤兒機檢修・到府試機｜${site.name}`}
+  description={`${site.name}在台灣自有工廠製造洗地機、掃地機，台北、台中、台南三個服務據點，提供免費到府試機、365 天機台保固、維修保養、零件耗材在地供應，以及它牌進口孤兒機檢修。`}
+  path={pages.service}
+  breadcrumb={[{ name: '維修與服務' }]}
+  ogImage="service"
+>
+  <div class="mx-auto max-w-site px-4 pt-6 pb-20 sm:px-8">
+    <header class="max-w-3xl">
+      <h1 class="text-3xl font-bold sm:text-4xl">維修保養與售後服務</h1>
+      <p class="mt-3 leading-relaxed text-ink-2">
+        飛樂在台灣有自己的工廠，洗地機、掃地機從製造、試機、交機教學到保固維修、零件耗材都在地處理，台北、台中、台南設有服務據點。買了其他品牌的進口機、找不到人修，也可以問我們。
+      </p>
+    </header>
+
+    <!-- 服務總覽：點了跳到下方段落 -->
+    <ul class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        sections.map((s) => (
+          <li>
+            <a
+              href={`#${s.id}`}
+              class="group flex h-full items-center gap-4 rounded-card border border-line bg-white p-4 transition hover:border-brand sm:p-5"
+            >
+              <span class={iconBox}>
+                <Icon name={s.icon} size={22} />
+              </span>
+              <span class="min-w-0">
+                <span class="block font-bold group-hover:text-brand">{s.title}</span>
+                <span class="block text-sm leading-snug text-muted">{s.blurb}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-14 grid max-w-[860px] gap-14">
+      <section aria-labelledby="demo" class="reveal">
+        <h2 id="demo" class={h2}>免費到府試機</h2>
+        <p class={p}>
+          不確定哪一台適合？業務可以帶適合的機台到您的場地實際操作，確認清潔效果和操作方式後再決定，避免買到規格過高或不夠用的機型。現場試機特別適合確認這些事：
+        </p>
+        <ul class={ul}>
+          <li>地坪材質（Epoxy、磨石子、水泥地等）要搭配哪一種刷具。</li>
+          <li>最窄的走道、轉角和坡道，機器過不過得去。</li>
+          <li>每天要清的範圍，一次充電清不清得完。</li>
+        </ul>
+        <a
+          href={url(pages.demo)}
+          class="mt-5 inline-flex h-12 items-center gap-2 rounded-full bg-cta px-6 font-bold text-white transition hover:brightness-95"
+        >
+          <Icon name="truck" size={18} /> 預約免費到府試機
+        </a>
+      </section>
+
+      <section aria-labelledby="warranty" class="reveal">
+        <h2 id="warranty" class={h2}>交機教學與保固</h2>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          <div class="rounded-card bg-surface p-5 sm:p-6">
+            <p class="font-num text-4xl font-bold text-brand">365<span class="ml-1 text-lg">天</span></p>
+            <p class="mt-1 font-bold">機台保固</p>
+            <p class="mt-2 text-sm leading-relaxed text-ink-2">
+              保固期間內，非人為因素造成的故障依保固條款檢修。各機型的保固範圍以產品保固規範為準，詢價時可以請業務說明。
+            </p>
+          </div>
+          <div class="rounded-card bg-surface p-5 sm:p-6">
+            <span class={iconBox}><Icon name="book" size={22} /></span>
+            <p class="mt-3 font-bold">交機教學</p>
+            <p class="mt-2 text-sm leading-relaxed text-ink-2">
+              交機時提供操作教學和基本保養說明，也有教學影片可以複習。之後有問題，客服與技術人員都能協助。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="repair" class="reveal">
+        <h2 id="repair" class={h2}>維修與服務據點</h2>
+        <p class={p}>
+          飛樂自 1993 年在台南設立南區售後服務站，2016 年成立台中分公司，現在北中南都有據點，由自己的技術團隊處理保養與維修。機器需要維修時，請就近聯絡：
+        </p>
+        <ul class="mt-5 grid gap-3 sm:grid-cols-3">
+          {
+            site.offices.map((o) => (
+              <li class="rounded-card border border-line p-5">
+                <p class="font-bold">{o.name}</p>
+                <p class="mt-1.5 text-sm leading-relaxed text-ink-2">{o.address}</p>
+                <a href={`tel:${o.tel}`} class="mt-2 inline-flex items-center gap-1.5 font-num font-bold text-brand hover:underline">
+                  <Icon name="phone" size={16} /> {o.phone}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class={p}>報修時先準備機型、購買時間和故障狀況，能附上照片或影片，技術人員可以更快判斷問題。</p>
+      </section>
+
+      <section aria-labelledby="parts" class="reveal">
+        <h2 id="parts" class={h2}>零件與耗材</h2>
+        <p class={p}>
+          飛樂是台灣本地的製造廠，零件和耗材在地供應，不用擔心進口零件缺貨、一等好幾個月，也能降低長期的保養成本。機器的核心零件由飛樂自行開發製造，包括：
+        </p>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {
+            ['真空馬達', '盤刷馬達', '高效率馬達', '馬達控制器', '直流永磁馬達速度控制器', '控制儀錶面板', '齒輪箱', '洗地機耐油膠片'].map((t) => (
+              <li class="rounded-full bg-surface px-3.5 py-1.5 text-sm font-bold text-ink-2">{t}</li>
+            ))
+          }
+        </ul>
+        <p class={p}>
+          刷盤、吸水膠條、濾網和清潔劑等常用耗材，可以直接在
+          <a href={url(categoryPath(accessories))} class="font-bold text-brand hover:underline">配件耗材</a>
+          加入詢價車，詢價時告訴我們機型或尺寸即可。
+        </p>
+      </section>
+
+      <section aria-labelledby="orphan" class="reveal">
+        <div class="relative overflow-hidden rounded-card bg-night text-white">
+          <Image
+            src={orphanRepair}
+            alt=""
+            widths={[640, 960, 1280]}
+            sizes="(min-width: 1024px) 860px, 92vw"
+            class="absolute inset-0 size-full object-cover opacity-30"
+          />
+          <div class="relative bg-gradient-to-r from-night via-night/85 to-night/40 p-6 sm:p-10">
+            <span class="flex size-11 items-center justify-center rounded-full bg-white/15">
+              <Icon name="wrench" size={22} />
+            </span>
+            <h2 id="orphan" class="mt-4 scroll-mt-28 text-2xl font-bold sm:text-3xl">孤兒機檢修</h2>
+            <p class="mt-3 max-w-2xl leading-[1.9] text-night-muted">
+              「孤兒機」指的是買了進口的洗地機、掃地機，後來代理商停業或解散，失去售後保障的機器。常見的狀況是找不到人維修，零件耗材要等好幾個月，甚至缺貨。
+            </p>
+            <p class="mt-3 max-w-2xl leading-[1.9] text-night-muted">
+              飛樂不限品牌協助檢修孤兒機。我們自己開發製造馬達、控制器、齒輪箱等核心零件，技術團隊熟悉掃地機、洗地機的機械原理，不只會換零件。能否修復要看機況與零件，詢問時請提供：
+            </p>
+            <ul class="mt-3 grid max-w-2xl gap-1.5 leading-[1.8] text-night-muted [&>li]:relative [&>li]:pl-5 [&>li]:before:absolute [&>li]:before:top-[0.8em] [&>li]:before:left-1 [&>li]:before:size-1.5 [&>li]:before:rounded-full [&>li]:before:bg-highlight">
+              <li>機器的品牌、型號（機身銘牌拍照最清楚）。</li>
+              <li>故障狀況，例如不會吸水、刷盤不轉、無法充電，附上照片或影片。</li>
+              <li>機器所在的縣市。</li>
+            </ul>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a
+                href={site.lineUrl}
+                target="_blank"
+                rel="noopener"
+                class="inline-flex h-12 items-center gap-2 rounded-full bg-linebrand-dark px-6 font-bold text-white"
+              >
+                <Icon name="line" size={18} /> 用 LINE 傳照片詢問
+              </a>
+              <a
+                href={`tel:${site.phone.tel}`}
+                class="inline-flex h-12 items-center gap-2 rounded-full border-[1.5px] border-white/60 px-6 font-bold text-white hover:bg-white/10"
+              >
+                <Icon name="phone" size={18} /> {site.phone.display}
+              </a>
+            </div>
+            <p class="mt-4 max-w-2xl text-sm leading-relaxed text-night-muted">修理不划算時，也可以評估以舊換新，舊機不限品牌都能折抵評估。</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="rental" class="reveal">
+        <h2 id="rental" class={h2}>租賃、以舊換新與大量採購</h2>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          {
+            [
+              { t: '短期租賃', d: '先租來用，確定合適再買；租用後決定購買，可以折抵部分金額。' },
+              { t: '以舊換新', d: '舊機可以評估折抵，飛樂或其他品牌都能詢問，用更合理的預算升級設備。' },
+              { t: '大量採購', d: '企業、連鎖品牌與政府機關的大量採購，可以提供專案規劃與優惠方案。' },
+              { t: '客製服務', d: '有特殊規格需求，可以和我們討論修改的可行性。' },
+            ].map((x) => (
+              <div class="rounded-card border border-line p-5 sm:p-6">
+                <p class="font-bold">{x.t}</p>
+                <p class="mt-2 text-sm leading-relaxed text-ink-2">{x.d}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section aria-labelledby="faq" class="reveal">
+        <h2 id="faq" class={h2}>常見問題</h2>
+        <div class="mt-5 divide-y divide-line rounded-card border border-line">
+          {
+            faqs.map((f) => (
+              <details class="group px-5 py-4 sm:px-6">
+                <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-bold text-ink [&::-webkit-details-marker]:hidden">
+                  <h3 class="text-base leading-relaxed">{f.q}</h3>
+                  <Icon name="chevron-down" size={20} class="mt-1 shrink-0 text-muted transition-transform group-open:rotate-180" />
+                </summary>
+                <p class="mt-3 leading-relaxed text-ink-2">{f.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</BaseLayout>

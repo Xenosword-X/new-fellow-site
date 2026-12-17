@@ -4,6 +4,9 @@ export const pages = {
   /** 詢價車並自動勾選「我想預約到府試機」 */
   demo: 'quote.html#demo',
   privacy: 'privacy.html',
+  service: 'service.html',
+  /** 服務頁的孤兒機檢修段落 */
+  orphan: 'service.html#orphan',
 };
 
 /**

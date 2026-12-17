@@ -15,6 +15,7 @@ export const GET: APIRoute = async () => {
     '',
     ...categories.map(categoryPath),
     ...products.map((p) => `product/${p.data.id}.html`),
+    pages.service,
     pages.privacy,
   ];
 
