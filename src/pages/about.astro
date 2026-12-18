@@ -4,11 +4,11 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import { site, url } from '../config/site';
+import { site, siteYear, url } from '../config/site';
 import { pages } from '../data/pages';
 import clientLogos from '../assets/brand/client-logos.jpg';
 
-const years = new Date().getFullYear() - site.foundingYear;
+const years = siteYear - site.foundingYear;
 
 const stats = [
   { value: String(site.foundingYear), unit: '年', label: '開始自行研發製造掃地機' },

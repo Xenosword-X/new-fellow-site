@@ -1,11 +1,11 @@
 ---
 import logo from '../../assets/brand/logo.svg';
 import Icon from '../Icon.astro';
-import { site, url } from '../../config/site';
+import { site, siteYear, url } from '../../config/site';
 import { categories, categoryPath } from '../../data/categories';
 import { pages, publishedArticles } from '../../data/pages';
 
-const year = new Date().getFullYear();
+const year = siteYear;
 ---
 
 <footer class="bg-surface text-sm text-ink-2">
