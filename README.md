@@ -41,38 +41,9 @@ CSS、JS、字型放在 `dist/assets/`，檔名每次建置都會變，所以每
 
 第一次使用前要在 GitHub 設定一次：`new-fellow-site` → Settings → Pages → Build and deployment → Source 選 **GitHub Actions**。設定後到 Actions 分頁，把失敗的「Deploy preview」重新執行（Re-run all jobs）。
 
-## 詢價車寄信（EmailJS）
+## 詢價車（不寄信）
 
-詢價車用 [EmailJS](https://www.emailjs.com) 免費方案寄信（每月 200 封、2 個範本）。設定好以下四個值，填進 `src/config/site.ts` 的 `emailjs`，沒填之前按「送出詢價」會顯示改用電話、LINE 的備援畫面。
-
-1. 用專案專用的 Gmail 註冊 EmailJS，在 **Email Services** 連結這個 Gmail，取得 **Service ID**。
-2. 在 **Account → General** 取得 **Public Key**。公開金鑰放在網頁裡沒關係，收件人寫死在範本裡，別人拿到也只能寄到這兩個信箱。
-3. 在 **Email Templates** 建兩個範本，內容相同，只有收件人不同：
-   - 範本 1（正式版）：To Email 填 `info@fellow.com.tw`
-   - 範本 2（預覽版與本機開發）：To Email 填測試信箱
-4. 兩個範本都這樣設定：
-   - **Subject**：`{{subject}}`
-   - **Reply To**：`{{reply_to}}`（客人有填 Email 時，業務按「回覆」就是回給客人）
-   - **Content**：
-
-```
-詢價品項（{{item_count}} 項）：
-{{items}}
-
-公司名稱：{{company}}
-聯絡人：{{name}}
-電話：{{phone}}
-Email：{{email}}
-使用場域：{{sites}}
-清潔面積：{{area}}
-預約到府試機：{{demo}}
-需求說明：
-{{message}}
-
-送出頁面：{{page_url}}
-```
-
-5. 在 EmailJS 的 **Account → Security** 開啟頻率限制。垃圾信變多時，再到範本的 **Settings** 開 reCAPTCHA。
+詢價車不寄信，也沒有後端。清單存在瀏覽器的 localStorage，最後一步「產生詢價單」只在畫面上整理出機型、數量與場地需求，讓客人看著詢價單來電；另外可以複製、用 LINE 傳送或列印（存成 PDF）。程式在 `src/pages/quote.astro` 和 `src/scripts/quote-sheet.ts`。
 
 ## 注意
 

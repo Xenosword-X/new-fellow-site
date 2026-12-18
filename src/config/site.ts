@@ -27,27 +27,11 @@ export const site = {
   ],
   /** GTM 容器：沿用舊站的 GTM-KM4K2BF，維持 1111 原本的追蹤。預覽版一律不載入。 */
   gtmId: 'GTM-KM4K2BF' as string | null,
-  /**
-   * 詢價車用 EmailJS 寄信。收件人寫死在 EmailJS 的範本裡，不從前端傳。
-   * 公開金鑰本來就會出現在前端，放在這裡沒關係。
-   * 正式版範本寄給廠商；預覽版範本寄到測試信箱，不寄給廠商。
-   */
-  emailjs: {
-    publicKey: '', // 待註冊 EmailJS
-    serviceId: '', // 連結專案用 Gmail 後取得
-    templateId: {
-      production: '', // 範本 1：寄給廠商
-      preview: '', // 範本 2：寄到測試信箱
-    },
-  },
 };
 
 /** 頁面上顯示的年份：建置當年和上線年取較大的，2026 年底建置也會顯示 2027 */
 export const siteYear = Math.max(new Date().getFullYear(), site.launchYear);
 
-// 本機開發和預覽版都寄到測試信箱，只有正式版寄給廠商
-export const emailjsTemplateId =
-  isPreview || import.meta.env.DEV ? site.emailjs.templateId.preview : site.emailjs.templateId.production;
 // 本機開發和預覽版都不載入 GTM，避免測試資料混進正式數據
 export const gtmId = isPreview || import.meta.env.DEV ? null : site.gtmId;
 

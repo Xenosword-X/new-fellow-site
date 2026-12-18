@@ -1,6 +1,6 @@
 ---
 // 隱私權聲明：依網站實際收集的資料與用到的外部服務撰寫。
-// 網站的表單、外部服務有變動時，要一起更新這一頁和「最後更新」日期。
+// 不寄信：詢價單只在使用者畫面上產生（2026-12-18 決定）。網站的表單、外部服務有變動時，要一起更新這一頁和「最後更新」日期。
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site, url } from '../config/site';
 import { pages } from '../data/pages';
@@ -8,9 +8,8 @@ import { pages } from '../data/pages';
 const updated = '2027 年 1 月';
 
 const sections = [
-  { id: 'collect', title: '我們收集哪些資料' },
-  { id: 'purpose', title: '使用目的' },
-  { id: 'share', title: '資料經過哪些服務' },
+  { id: 'collect', title: '網站不會收集您的個人資料' },
+  { id: 'purpose', title: '您主動聯絡我們時' },
   { id: 'browser', title: '瀏覽器儲存與流量統計' },
   { id: 'period', title: '保存期間、地區與對象' },
   { id: 'rights', title: '您的權利' },
@@ -26,7 +25,7 @@ const ul = 'mt-3 grid gap-2 leading-[1.8] text-ink-2 [&>li]:relative [&>li]:pl-5
 
 <BaseLayout
   title={`隱私權聲明｜${site.name}`}
-  description={`${site.legalName}說明本網站收集哪些個人資料、使用目的、經過哪些服務，以及您可以如何查詢、更正或刪除自己的資料。`}
+  description={`${site.legalName}說明本網站不收集個人資料、詢價車資料只存在您的瀏覽器，以及您聯絡我們時資料的使用目的與您的權利。`}
   path={pages.privacy}
   breadcrumb={[{ name: '隱私權聲明' }]}
 >
@@ -51,67 +50,56 @@ const ul = 'mt-3 grid gap-2 leading-[1.8] text-ink-2 [&>li]:relative [&>li]:pl-5
         <p class="mt-3 text-sm text-muted">最後更新：{updated}</p>
 
         <p class={p}>
-          {site.legalName}（以下簡稱「飛樂」或「我們」）重視您的隱私。本聲明說明您在本網站（{site.name}商搜網頁面）瀏覽、使用詢價車時，我們收集哪些資料、如何使用與保護，以及您享有的權利。
+          {site.legalName}（以下簡稱「飛樂」或「我們」）重視您的隱私。本聲明說明您在本網站（{site.name}商搜網頁面）瀏覽、使用詢價車時，資料存在哪裡，以及您聯絡我們時，我們如何使用與保護您的資料，以及您享有的權利。
         </p>
 
         <div class="mt-6 rounded-card bg-surface p-5 sm:p-6">
           <p class="font-bold">重點摘要</p>
           <ul class={ul}>
-            <li>只有您送出詢價時，我們才會收到您填寫的聯絡資料，用途是聯絡報價與安排到府試機。</li>
-            <li>詢價單透過寄信服務 EmailJS 寄到飛樂的信箱，我們不會出售或出租您的資料。</li>
-            <li>詢價車清單只存在您自己的瀏覽器，送出前不會傳給任何人。</li>
+            <li>本網站沒有會送出資料的表單，詢價車和詢價單只存在您自己的瀏覽器，不會傳給飛樂或任何人。</li>
+            <li>您來電、用 LINE 或 Email 聯絡我們時提供的資料，只用於報價、到府試機與售後服務。</li>
+            <li>我們不會出售或出租您的個人資料。</li>
           </ul>
         </div>
 
         <div class="mt-12 grid gap-12">
           <section aria-labelledby="collect">
-            <h2 id="collect" class={h2}>1. 我們收集哪些資料</h2>
-            <p class={p}>您在詢價車送出詢價時，我們會收到以下資料：</p>
+            <h2 id="collect" class={h2}>1. 網站不會收集您的個人資料</h2>
+            <p class={p}>
+              本網站是放在 1111 商搜網上的靜態網頁，沒有自己的資料庫，也沒有會把資料送出的表單。
+            </p>
             <ul class={ul}>
-              <li>聯絡資料：聯絡人姓名、電話（必填），公司名稱、Email（選填）。</li>
-              <li>需求資料：想詢問的機型與數量、使用場域、清潔面積、需求說明、是否預約到府試機。</li>
-              <li>送出詢價的頁面網址。</li>
+              <li>詢價車：您加入的機型與數量，存在您自己瀏覽器的本機儲存空間（localStorage）。</li>
+              <li>詢價單：您填寫的使用場域、清潔面積、地面材質、需求說明與是否預約到府試機，只用來在您的畫面上產生詢價單，不會儲存，也不會傳送出去。</li>
             </ul>
             <p class={p}>
-              聯絡人與電話是業務聯絡您所必需的；未提供時無法送出線上詢價，您仍可改用電話或 LINE 與我們聯絡。只是瀏覽網站、不送出詢價時，我們不會收到上述資料。
+              您按「複製詢價單」「用 LINE 傳送詢價單」或列印時，內容只會放到您的剪貼簿或印表機，要不要傳給我們由您決定。
             </p>
           </section>
 
           <section aria-labelledby="purpose">
-            <h2 id="purpose" class={h2}>2. 使用目的</h2>
-            <p class={p}>您提供的資料只會用在以下目的：</p>
+            <h2 id="purpose" class={h2}>2. 您主動聯絡我們時</h2>
+            <p class={p}>
+              您來電、用 LINE 或 Email 聯絡我們時，可能會提供姓名、公司、電話、Email 與詢價內容。這些資料只會用在以下目的：
+            </p>
             <ul class={ul}>
               <li>回覆您的詢價、提供報價與產品資訊。</li>
               <li>安排到府試機、現場評估與教育訓練。</li>
               <li>成交後的出貨、保固、維修與耗材服務聯繫。</li>
             </ul>
-            <p class={p}>我們不會把您的資料用於上述以外的目的；如需另作他用，會事先取得您的同意。</p>
-          </section>
-
-          <section aria-labelledby="share">
-            <h2 id="share" class={h2}>3. 資料經過哪些服務</h2>
             <p class={p}>
-              本網站是放在 1111 商搜網上的靜態網頁，沒有自己的資料庫。為了把詢價單送到我們手上，資料會經過以下服務：
-            </p>
-            <ul class={ul}>
-              <li>
-                <b class="text-ink">EmailJS</b>：詢價單由 EmailJS 的寄信服務寄到飛樂的信箱（{site.email}）。EmailJS 依其隱私權政策處理寄送過程中的資料，並只保留短期的寄送紀錄。
-              </li>
-              <li><b class="text-ink">Gmail</b>：寄信使用飛樂的 Gmail 帳號，詢價信會保存在飛樂的信箱中。</li>
-            </ul>
-            <p class={p}>
-              除上述寄送詢價所需的服務，以及法律規定或司法、主管機關依法要求外，我們不會將您的個人資料提供、出售或出租給第三方。
+              我們不會把您的資料用於上述以外的目的；如需另作他用，會事先取得您的同意。除法律規定或司法、主管機關依法要求外，我們不會將您的個人資料提供、出售或出租給第三方。LINE、Email 等通訊服務依其各自的隱私權政策處理傳送過程中的資料。
             </p>
           </section>
 
           <section aria-labelledby="browser">
-            <h2 id="browser" class={h2}>4. 瀏覽器儲存與流量統計</h2>
+            <h2 id="browser" class={h2}>3. 瀏覽器儲存與流量統計</h2>
             <ul class={ul}>
               <li>
-                <b class="text-ink">詢價車</b>：您加入詢價車的機型與數量，存在您自己瀏覽器的本機儲存空間（localStorage），送出詢價前不會傳到任何伺服器。您可以在詢價車移除品項，或清除瀏覽器資料來刪除。
+                <b class="text-ink">詢價車</b>：您加入詢價車的機型與數量，以及加入機型比較的機型，存在您自己瀏覽器的本機儲存空間（localStorage），不會傳到任何伺服器。您可以在詢價車、機型比較移除品項，或清除瀏覽器資料來刪除。
               </li>
               <li>
-                <b class="text-ink">流量統計</b>：本網站所在的 1111 商搜網平台使用 Google 代碼管理工具（Google Tag Manager）及相關的流量統計工具，可能透過 Cookie 記錄瀏覽頁面、裝置與來源等不具名的使用情形。您可以在瀏覽器設定中拒絕或刪除 Cookie，不影響瀏覽與詢價。
+                <b class="text-ink">流量統計</b>：本網站所在的 1111 商搜網平台使用 Google 代碼管理工具（Google Tag Manager）及相關的流量統計工具，可能透過 Cookie 記錄瀏覽頁面、裝置與來源等不具名的使用情形。您可以在瀏覽器設定中拒絕或刪除 Cookie，不影響瀏覽與使用詢價車。
               </li>
               <li><b class="text-ink">字型</b>：網頁文字使用 Google Fonts 提供的字型，載入時您的瀏覽器會連線到 Google 的伺服器。</li>
               <li>
@@ -124,17 +112,17 @@ const ul = 'mt-3 grid gap-2 leading-[1.8] text-ink-2 [&>li]:relative [&>li]:pl-5
           </section>
 
           <section aria-labelledby="period">
-            <h2 id="period" class={h2}>5. 保存期間、地區與對象</h2>
+            <h2 id="period" class={h2}>4. 保存期間、地區與對象</h2>
             <ul class={ul}>
               <li>期間：在詢價、交易與售後服務所需的期間內保存；法令另有保存期間規定的，依其規定。</li>
-              <li>地區：中華民國境內，以及第 3 節所列服務的伺服器所在地。</li>
+              <li>地區：中華民國境內，以及您使用的通訊服務（例如 LINE、Email）的伺服器所在地。</li>
               <li>對象：飛樂科技負責業務、售後服務的人員。</li>
               <li>方式：以電子郵件、電話、書面等方式聯絡與處理。</li>
             </ul>
           </section>
 
           <section aria-labelledby="rights">
-            <h2 id="rights" class={h2}>6. 您的權利</h2>
+            <h2 id="rights" class={h2}>5. 您的權利</h2>
             <p class={p}>依個人資料保護法，您可以就您的個人資料向我們請求：</p>
             <ul class={ul}>
               <li>查詢或請求閱覽。</li>
@@ -144,24 +132,24 @@ const ul = 'mt-3 grid gap-2 leading-[1.8] text-ink-2 [&>li]:relative [&>li]:pl-5
               <li>請求刪除。</li>
             </ul>
             <p class={p}>
-              請透過第 9 節的聯絡方式提出，我們確認是您本人後會盡快處理。依法令規定或為履行契約所必須保存的資料，可能無法立即刪除，我們會向您說明。
+              請透過第 8 節的聯絡方式提出，我們確認是您本人後會盡快處理。依法令規定或為履行契約所必須保存的資料，可能無法立即刪除，我們會向您說明。
             </p>
           </section>
 
           <section aria-labelledby="security">
-            <h2 id="security" class={h2}>7. 資料安全</h2>
+            <h2 id="security" class={h2}>6. 資料安全</h2>
             <p class={p}>
-              詢價資料以加密連線（HTTPS）傳送。我們會限制能存取詢價信箱的人員，並以合理的技術與管理措施保護您的資料。網路傳輸無法保證百分之百安全，若發生資料外洩，我們會依法通知您。
+              詢價車與詢價單的內容不會經由網路傳送。您聯絡我們時提供的資料，我們會限制能存取的人員，並以合理的技術與管理措施保護。網路傳輸無法保證百分之百安全，若發生資料外洩，我們會依法通知您。
             </p>
           </section>
 
           <section aria-labelledby="changes">
-            <h2 id="changes" class={h2}>8. 聲明的修改</h2>
+            <h2 id="changes" class={h2}>7. 聲明的修改</h2>
             <p class={p}>網站功能或法令變動時，我們會修改本聲明，修改後的內容公布在本頁，並更新頁首的「最後更新」日期。</p>
           </section>
 
           <section aria-labelledby="contact">
-            <h2 id="contact" class={h2}>9. 聯絡我們</h2>
+            <h2 id="contact" class={h2}>8. 聯絡我們</h2>
             <p class={p}>對本聲明或您的個人資料有任何問題，歡迎聯絡：</p>
             <dl class="mt-4 grid gap-2 rounded-card border border-line p-5 text-ink-2 sm:grid-cols-[6em_1fr] sm:p-6">
               <dt class="font-bold text-ink">公司</dt>
