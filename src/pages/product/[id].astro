@@ -11,6 +11,7 @@ import YouTubeLite from '../../components/product/YouTubeLite.astro';
 import { isPreview, productionUrl, site, url } from '../../config/site';
 import { categoryById, categoryPath } from '../../data/categories';
 import { pages } from '../../data/pages';
+import { isComparable } from '../../data/compare';
 import { consumablesFor, similarTo } from '../../data/related';
 
 export async function getStaticPaths() {
@@ -28,6 +29,8 @@ const category = categoryById(p.category);
 const path = `product/${p.id}.html`;
 const isMachine = p.category !== 'accessories';
 const madeInTaiwan = p.category === 'scrubbers' || p.category === 'sweepers';
+// 「加入比較」用的縮圖；配件耗材不能比較
+const compareThumb = isComparable(p.category) ? (await getImage({ src: p.image, width: 160, format: 'webp' })).src : null;
 
 const consumables = consumablesFor(product, all);
 const similar = similarTo(product, all);
@@ -177,6 +180,25 @@ const productLd = {
               )
             }
           </div>
+          {
+            compareThumb && (
+              <button
+                type="button"
+                class="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-full text-sm font-bold text-ink-2 transition-colors hover:bg-surface aria-pressed:bg-brand-soft aria-pressed:text-brand-dark"
+                aria-pressed="false"
+                data-compare-toggle
+                data-id={p.id}
+                data-name={p.name}
+                data-category={p.category}
+                data-img={compareThumb}
+              >
+                <Icon name="compare" size={18} />
+                <span data-compare-label data-off="加入機型比較" data-on="已加入比較（再按一次移除）">
+                  加入機型比較
+                </span>
+              </button>
+            )
+          }
         </div>
 
         <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold text-ink-2">

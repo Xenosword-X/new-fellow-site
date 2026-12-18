@@ -1,9 +1,10 @@
 ---
 // 商品卡片：分類頁、首頁熱門機型、相似機型共用。
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Icon from '../Icon.astro';
 import { url } from '../../config/site';
+import { isComparable } from '../../data/compare';
 
 interface Props {
   product: CollectionEntry<'products'>;
@@ -17,6 +18,8 @@ interface Props {
 const { product, eager = false, headingLevel: Heading = 'h3', listOnMobile = false } = Astro.props;
 const p = product.data;
 const href = url(`product/${p.id}.html`);
+// 機型才有「比較」；縮圖給底部比較列用
+const compareThumb = isComparable(p.category) ? (await getImage({ src: p.image, width: 160, format: 'webp' })).src : null;
 ---
 
 <article
@@ -45,6 +48,29 @@ const href = url(`product/${p.id}.html`);
     >
       {p.type}{p.power === '汽油引擎' && '・汽油'}
     </span>
+    {
+      compareThumb && (
+        <button
+          type="button"
+          class:list={[
+            'group/cmp absolute top-4 right-4 z-10 inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-white pr-3 pl-2 text-xs font-bold text-ink-2 shadow-sm transition-colors hover:border-brand hover:text-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white',
+            listOnMobile && 'max-sm:top-auto max-sm:right-auto max-sm:bottom-2 max-sm:left-2 max-sm:h-7 max-sm:pr-2.5 max-sm:pl-1.5 max-sm:text-[11px]',
+          ]}
+          aria-pressed="false"
+          aria-label={`比較 ${p.name}`}
+          data-compare-toggle
+          data-id={p.id}
+          data-name={p.name}
+          data-category={p.category}
+          data-img={compareThumb}
+        >
+          <span class="flex size-4 items-center justify-center rounded-[5px] border-[1.5px] border-current">
+            <Icon name="check" size={12} class="opacity-0 group-aria-pressed/cmp:opacity-100" />
+          </span>
+          比較
+        </button>
+      )
+    }
   </div>
   <div class:list={['flex flex-1 flex-col p-5', listOnMobile && 'max-sm:min-w-0 max-sm:p-4']}>
     <Heading class="text-lg leading-snug font-bold">

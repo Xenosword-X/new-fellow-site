@@ -1,0 +1,306 @@
+---
+// 機型比較：最多 3 台同類機型的規格並排。
+// 清單存在瀏覽器（localStorage），網址也會帶 ?ids=db660,db860，複製網址給同事就能看到同一組比較。
+// 內容由瀏覽器畫出來，對搜尋引擎沒有獨立價值，所以 noindex、不列進 sitemap。
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../config/site';
+import { categories, categoryById, categoryPath, typeLabel } from '../data/categories';
+import { pages } from '../data/pages';
+import { alignSpecs, compareCategories, compareRows, isComparable, MAX_COMPARE } from '../data/compare';
+
+const machines = (await getCollection('products'))
+  .filter((p) => isComparable(p.data.category))
+  .sort((a, b) => a.data.sort - b.data.sort);
+
+// 給前端畫表格用的機型資料
+const catalog: Record<string, unknown> = {};
+for (const { data: p } of machines) {
+  if (!isComparable(p.category)) continue;
+  const [thumb, img] = await Promise.all([
+    getImage({ src: p.image, width: 160, format: 'webp' }),
+    getImage({ src: p.image, width: 360, format: 'webp' }),
+  ]);
+  const extra = p.specs.filter((s) => s.title).map((s) => s.title);
+  catalog[p.id] = {
+    name: p.name,
+    category: p.category,
+    url: url(`product/${p.id}.html`),
+    thumb: thumb.src,
+    img: img.src,
+    summary: {
+      類型: typeLabel(p.category, p.type),
+      ...(p.power ? { 動力: p.power } : {}),
+      ...(p.scenes.length ? { 適合場地: p.scenes.join('、') } : {}),
+    },
+    specs: alignSpecs(p.category, p.specs.find((s) => !s.title)?.items ?? []),
+    note: extra.length ? `${extra.join('、')}請看產品頁` : '',
+  };
+}
+
+const config = {
+  max: MAX_COMPARE,
+  rows: Object.fromEntries(compareCategories.map((c) => [c, compareRows[c].map((r) => r.label)])),
+  categories: Object.fromEntries(compareCategories.map((c) => [c, { name: categoryById(c).name, url: url(categoryPath(categoryById(c))) }])),
+};
+const pickable = categories.filter((c) => isComparable(c.id));
+---
+
+<BaseLayout
+  title="機型比較｜洗地機、掃地機規格並排｜飛樂科技"
+  description="最多 3 台同類機型的規格並排比較：清洗寬度、清潔效率、工作時間、水桶容量一次看清楚，比完直接加入詢價車。"
+  path={pages.compare}
+  breadcrumb={[{ name: '機型比較' }]}
+  noindex
+>
+  <div class="mx-auto max-w-site px-4 pt-6 pb-16 sm:px-8" data-compare-page>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 class="text-3xl font-bold sm:text-4xl">機型比較</h1>
+        <p class="mt-2 text-ink-2">同一類機型最多 {MAX_COMPARE} 台並排，規格差在哪裡一眼看清楚。</p>
+      </div>
+      <div hidden class="flex flex-wrap items-center gap-4" data-compare-tools>
+        <label class="inline-flex cursor-pointer items-center gap-2 text-sm font-bold text-ink-2">
+          <input type="checkbox" class="size-4 accent-brand" data-diff-only />
+          只看不同的規格
+        </label>
+        <button type="button" class="text-sm font-bold text-muted underline-offset-4 hover:text-ink hover:underline" data-clear>
+          清空比較
+        </button>
+      </div>
+    </div>
+
+    <!-- 還沒選機型 -->
+    <div hidden class="mt-8 rounded-panel bg-surface px-6 py-10 text-center sm:px-10" data-empty>
+      <Icon name="compare" size={40} class="mx-auto text-brand" />
+      <h2 class="mt-3 text-xl font-bold">還沒有加入比較的機型</h2>
+      <p class="mt-2 text-ink-2">在分類頁或產品頁按「比較」，選 2～{MAX_COMPARE} 台同類機型就能並排比較。</p>
+      <div class="mx-auto mt-6 grid max-w-2xl gap-3 sm:grid-cols-3">
+        {
+          pickable.map((c) => (
+            <a
+              href={url(categoryPath(c))}
+              class="flex items-center justify-between gap-2 rounded-field border border-line bg-white px-4 py-3 font-bold hover:border-brand hover:text-brand"
+            >
+              {c.name}
+              <Icon name="arrow-right" size={18} />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- 比較表：由下方的程式畫出來 -->
+    <div hidden class="mt-8" data-table-wrap>
+      <div role="table" aria-label="機型規格比較" class="compare-table" data-table></div>
+      <p class="mt-4 text-[13px] text-muted">規格以原廠公告為準，實際配備與價格請透過詢價車或 LINE 洽詢。</p>
+    </div>
+  </div>
+
+  <script type="application/json" id="compare-catalog" set:html={JSON.stringify(catalog)} />
+  <script type="application/json" id="compare-config" set:html={JSON.stringify(config)} />
+</BaseLayout>
+
+<style is:global>
+  /* 桌機：左邊一欄規格名稱；手機：規格名稱自己一行，下面並排各機型的值 */
+  .compare-table {
+    --cols: 2;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  }
+  .compare-table [role='row'] {
+    display: contents;
+  }
+  .compare-table [role='rowheader'] {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 768px) {
+    .compare-table {
+      grid-template-columns: 180px repeat(var(--cols), minmax(0, 1fr));
+    }
+    .compare-table [role='rowheader']:not([data-section]) {
+      grid-column: auto;
+    }
+  }
+</style>
+
+<script>
+  import { getCompare, removeCompare, setCompare, clearCompare, type CompareItem } from '../scripts/compare-store';
+
+  interface Machine {
+    name: string;
+    category: string;
+    url: string;
+    thumb: string;
+    img: string;
+    summary: Record<string, string>;
+    specs: Record<string, string>;
+    note: string;
+  }
+  interface Config {
+    max: number;
+    rows: Record<string, string[]>;
+    categories: Record<string, { name: string; url: string }>;
+  }
+
+  const catalog: Record<string, Machine> = JSON.parse(document.getElementById('compare-catalog')!.textContent!);
+  const config: Config = JSON.parse(document.getElementById('compare-config')!.textContent!);
+
+  const table = document.querySelector<HTMLElement>('[data-table]')!;
+  const wrap = document.querySelector<HTMLElement>('[data-table-wrap]')!;
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  const tools = document.querySelector<HTMLElement>('[data-compare-tools]')!;
+  const diffOnly = document.querySelector<HTMLInputElement>('[data-diff-only]')!;
+
+  const toItem = (id: string): CompareItem => ({ id, name: catalog[id].name, category: catalog[id].category, img: catalog[id].thumb });
+
+  // 網址帶 ?ids= 時，以網址為準（同事傳來的比較連結）
+  const fromUrl = (new URLSearchParams(location.search).get('ids') || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter((id, i, all) => catalog[id] && all.indexOf(id) === i);
+  if (fromUrl.length) {
+    const cat = catalog[fromUrl[0]].category;
+    setCompare(fromUrl.filter((id) => catalog[id].category === cat).slice(0, config.max).map(toItem));
+  }
+
+  const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  };
+
+  /** 一列：規格名稱＋各機型的值。全部相同時標記，給「只看不同的規格」用 */
+  function row(label: string, values: string[], placeholder: boolean, section = false) {
+    const r = el('div');
+    r.setAttribute('role', 'row');
+    const same = values.length > 1 && values.every((v) => v === values[0]);
+    if (same) r.dataset.same = '';
+    const th = el(
+      'div',
+      section
+        ? 'pt-8 pb-2 text-lg font-bold text-ink'
+        : 'border-t border-line pt-3 pb-1 text-[13px] font-bold text-muted md:py-3 md:text-sm md:text-ink-2',
+      label,
+    );
+    th.setAttribute('role', 'rowheader');
+    if (section) th.dataset.section = '';
+    r.append(th);
+    if (section) return r;
+    values.forEach((v) => {
+      const td = el('div', 'pb-3 pr-3 text-sm leading-relaxed text-ink md:border-t md:border-line md:py-3', v || '—');
+      td.setAttribute('role', 'cell');
+      if (!v) td.classList.add('text-muted');
+      r.append(td);
+    });
+    if (placeholder) {
+      const td = el('div', 'md:border-t md:border-line');
+      td.setAttribute('role', 'cell');
+      r.append(td);
+    }
+    return r;
+  }
+
+  function header(ids: string[], placeholder: boolean, cat: string) {
+    const r = el('div');
+    r.setAttribute('role', 'row');
+    // 左上角的空白格只在桌機出現（手機版規格名稱自己佔一行）
+    const corner = el('div', 'hidden md:block');
+    corner.setAttribute('role', 'columnheader');
+    corner.innerHTML = '<span class="sr-only">規格</span>';
+    r.append(corner);
+    for (const id of ids) {
+      const m = catalog[id];
+      const th = el('div', 'flex flex-col pr-3 pb-4');
+      th.setAttribute('role', 'columnheader');
+      const box = el('div', 'relative aspect-square rounded-field bg-surface md:aspect-[4/3]');
+      const img = el('img', 'size-full object-contain p-3 mix-blend-multiply');
+      img.src = m.img;
+      img.alt = '';
+      const x = el('button', 'absolute top-2 right-2 flex size-8 items-center justify-center rounded-full bg-white text-muted shadow-sm hover:text-cta');
+      x.type = 'button';
+      x.setAttribute('aria-label', `移除 ${m.name}`);
+      x.innerHTML =
+        '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+      x.addEventListener('click', () => removeCompare(id));
+      box.append(img, x);
+      const a = el('a', 'mt-3 text-sm leading-snug font-bold hover:text-brand sm:text-base', m.name);
+      a.href = m.url;
+      const add = el('button', 'mt-auto inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-brand px-3 text-[13px] font-bold text-white transition-colors hover:bg-brand-dark data-[added]:bg-brand-dark sm:text-sm');
+      add.type = 'button';
+      add.dataset.addQuote = id;
+      add.dataset.name = m.name;
+      add.innerHTML = '<span data-label>加入詢價</span>';
+      const spacer = el('div', 'h-3');
+      th.append(box, a, spacer, add);
+      r.append(th);
+    }
+    if (placeholder) {
+      const th = el('div', 'pb-4');
+      th.setAttribute('role', 'columnheader');
+      const c = config.categories[cat];
+      const a = el(
+        'a',
+        'flex aspect-square flex-col items-center justify-center gap-1 rounded-field md:aspect-[4/3] border-[1.5px] border-dashed border-field text-center text-sm font-bold text-brand hover:border-brand hover:bg-brand-soft',
+      );
+      a.href = c.url;
+      a.innerHTML = `<span class="text-3xl leading-none" aria-hidden="true">＋</span><span>再選一台${c.name}</span>`;
+      th.append(a);
+      r.append(th);
+    }
+    return r;
+  }
+
+  function render() {
+    const items = getCompare().filter((i) => catalog[i.id]);
+    const ids = items.map((i) => i.id);
+
+    // 網址跟著清單更新，方便複製分享
+    history.replaceState(null, '', ids.length ? `?ids=${ids.join(',')}` : location.pathname);
+
+    empty.hidden = ids.length > 0;
+    wrap.hidden = ids.length === 0;
+    tools.hidden = ids.length < 2;
+    if (!ids.length) return;
+
+    const cat = catalog[ids[0]].category;
+    const placeholder = ids.length < config.max;
+    table.style.setProperty('--cols', String(ids.length + (placeholder ? 1 : 0)));
+    const machines = ids.map((id) => catalog[id]);
+
+    const rows: HTMLElement[] = [header(ids, placeholder, cat)];
+    for (const label of ['類型', '動力', '適合場地']) {
+      if (machines.some((m) => m.summary[label])) rows.push(row(label, machines.map((m) => m.summary[label] ?? ''), placeholder));
+    }
+    rows.push(row('規格', [], placeholder, true));
+    // 先照比較表的順序，再接上個別機型才有的規格
+    const labels = [...config.rows[cat]];
+    for (const m of machines) for (const k of Object.keys(m.specs)) if (!labels.includes(k)) labels.push(k);
+    for (const label of labels) {
+      if (!machines.some((m) => m.specs[label])) continue;
+      rows.push(row(label, machines.map((m) => m.specs[label] ?? ''), placeholder));
+    }
+    const notes = machines.map((m) => m.note);
+    if (notes.some(Boolean)) rows.push(row('其他', notes, placeholder));
+
+    table.replaceChildren(...rows);
+    applyDiff();
+  }
+
+  function applyDiff() {
+    const on = diffOnly.checked && getCompare().length > 1;
+    table.querySelectorAll<HTMLElement>('[role="row"][data-same]').forEach((r) => {
+      r.hidden = on;
+      // display: contents 的列藏不起來，要藏裡面的格子
+      r.querySelectorAll<HTMLElement>(':scope > *').forEach((c) => (c.hidden = on));
+    });
+  }
+
+  diffOnly.addEventListener('change', applyDiff);
+  document.querySelector('[data-clear]')!.addEventListener('click', () => clearCompare());
+  window.addEventListener('compare:change', render);
+  render();
+</script>

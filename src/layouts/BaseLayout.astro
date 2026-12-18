@@ -6,6 +6,7 @@ import SiteFooter from '../components/layout/SiteFooter.astro';
 import ContactDock from '../components/layout/ContactDock.astro';
 import Breadcrumb, { type Crumb } from '../components/layout/Breadcrumb.astro';
 import AddToQuote from '../components/product/AddToQuote.astro';
+import CompareTray from '../components/product/CompareTray.astro';
 
 interface Props {
   title: string;
@@ -147,6 +148,7 @@ const robots = isPreview || noindex ? 'noindex, nofollow' : 'index, follow';
       )
     }
     <AddToQuote />
+    <CompareTray />
 
     <script>
       // 頁首與手機底部的詢價車件數

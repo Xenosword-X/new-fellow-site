@@ -4,6 +4,8 @@ export const pages = {
   /** 詢價車並自動勾選「我想預約到府試機」 */
   demo: 'quote.html#demo',
   privacy: 'privacy.html',
+  /** 機型比較（noindex，網址可帶 ?ids=db660,db860） */
+  compare: 'compare.html',
   service: 'service.html',
   about: 'about.html',
   /** 關於飛樂頁的服務據點段落 */

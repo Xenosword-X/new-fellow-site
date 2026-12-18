@@ -173,3 +173,11 @@
     .js .reveal.is-visible { animation: none; }
   }
 }
+
+/* 比較列出現時：頁面底部多留空間，不要蓋住頁尾；手機的詢價提示往上移，不要疊在比較列上 */
+body[data-compare-open] { padding-bottom: 168px; }
+body[data-compare-open] #quote-toast { bottom: 168px; }
+@media (min-width: 1024px) {
+  body[data-compare-open] { padding-bottom: 112px; }
+  body[data-compare-open] #quote-toast { bottom: auto; }
+}

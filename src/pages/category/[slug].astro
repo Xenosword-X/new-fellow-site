@@ -11,6 +11,7 @@ import { buildFacets, buildSorts, efficiency, facetValues, widthMm } from '../..
 import { articles, pages } from '../../data/pages';
 import BuyingNotes from '../../components/category/BuyingNotes.astro';
 import { productionUrl, site, url } from '../../config/site';
+import { isComparable, MAX_COMPARE } from '../../data/compare';
 
 export function getStaticPaths() {
   return categories.map((c) => ({ params: { slug: c.slug }, props: { category: c } }));
@@ -160,6 +161,12 @@ const faqLd = {
               <p class="text-sm text-muted" aria-live="polite">
                 共 <span class="font-num font-bold text-ink" data-result-count>{products.length}</span> 款
               </p>
+              {isComparable(category.id) && (
+                <p class="hidden items-center gap-1.5 text-sm text-muted md:flex">
+                  <Icon name="compare" size={16} class="text-brand" />
+                  按卡片上的「比較」，最多 {MAX_COMPARE} 台並排看規格
+                </p>
+              )}
               {sorts.length > 1 && (
                 <label class="ml-auto flex items-center gap-2 text-sm">
                   <span class="text-muted max-sm:sr-only">排序</span>
