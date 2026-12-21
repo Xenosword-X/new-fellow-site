@@ -55,7 +55,8 @@ const pickable = categories.filter((c) => isComparable(c.id));
   breadcrumb={[{ name: '機型比較' }]}
   noindex
 >
-  <div class="mx-auto max-w-site px-4 pt-6 pb-16 sm:px-8" data-compare-page>
+  <!-- 比較表由 JavaScript 畫出：先撐住高度，頁尾一開始就在畫面外，避免載入時往下跳（CLS） -->
+  <div class="mx-auto min-h-[85svh] max-w-site px-4 pt-6 pb-16 sm:px-8" data-compare-page>
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <h1 class="text-3xl font-bold sm:text-4xl">機型比較</h1>
