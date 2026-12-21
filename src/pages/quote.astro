@@ -213,11 +213,6 @@ const outlineBtn =
           </a>
           <p class="mt-2 hidden text-center text-[13px] text-ink-2 lg:block">用電腦瀏覽的話，用手機撥打這支號碼即可。</p>
 
-          <div class="mt-5 rounded-field bg-white p-4">
-            <p class="text-[13px] font-bold text-muted">您可以這樣說</p>
-            <p class="mt-1.5 leading-relaxed" data-call-script></p>
-          </div>
-
           <p class="mt-5 text-[13px] font-bold text-ink-2">或打給離您最近的據點</p>
           <ul class="mt-2 grid gap-1.5 text-sm">
             {
@@ -328,7 +323,7 @@ const outlineBtn =
 
 <script>
   import { getItems, setQty, removeItem } from '../scripts/quote-store';
-  import { callScript, hasNeeds, needsRows, quoteText, type QuoteForm } from '../scripts/quote-sheet';
+  import { hasNeeds, needsRows, quoteText, type QuoteForm } from '../scripts/quote-sheet';
 
   type Catalog = Record<string, { name: string; url: string; img: string; type: string }>;
   const catalog: Catalog = JSON.parse(document.getElementById('quote-catalog')!.textContent || '{}');
@@ -452,7 +447,6 @@ const outlineBtn =
         return [dt, dd];
       }),
     );
-    $('[data-call-script]').textContent = `「${callScript(items, f)}」`;
   }
 
   function showSheet(push: boolean) {
