@@ -71,16 +71,32 @@ const iconBox = 'flex size-11 shrink-0 items-center justify-center rounded-full 
   breadcrumb={[{ name: '維修與服務' }]}
   ogImage="service"
 >
-  <div class="mx-auto max-w-site px-4 pt-6 pb-20 sm:px-8">
-    <header class="max-w-3xl">
-      <h1 class="text-3xl font-bold sm:text-4xl">維修保養與售後服務</h1>
-      <p class="mt-3 leading-relaxed text-ink-2">
-        飛樂在台灣有自己的工廠，洗地機、掃地機從製造、試機、交機教學到保固維修、零件耗材都在地處理，台北、台中、台南設有服務據點。買了其他品牌的進口機、找不到人修，也可以問我們。
-      </p>
-    </header>
+  <!-- 頁首：滿版維修照片，深色漸層上放白字 -->
+  <header class="relative isolate mt-4 overflow-hidden bg-night text-white">
+    <Image
+      src={orphanRepair}
+      alt=""
+      widths={[640, 960, 1280, 1920]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 size-full object-cover object-[70%_center]"
+    />
+    <div class="relative bg-[linear-gradient(90deg,rgb(26_36_32/0.96)_0%,rgb(26_36_32/0.88)_45%,rgb(26_36_32/0.35)_100%)]">
+      <div class="mx-auto max-w-site px-4 py-12 sm:px-8 lg:flex lg:min-h-[360px] lg:items-center lg:py-16">
+        <div class="max-w-2xl">
+          <h1 class="text-3xl font-bold tracking-tight sm:text-[2.75rem] sm:leading-tight">維修保養與售後服務</h1>
+          <p class="mt-4 leading-relaxed text-night-muted">
+            飛樂在台灣有自己的工廠，洗地機、掃地機從製造、試機、交機教學到保固維修、零件耗材都在地處理，台北、台中、台南設有服務據點。買了其他品牌的進口機、找不到人修，也可以問我們。
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
 
+  <div class="mx-auto max-w-site px-4 pt-8 sm:px-8">
     <!-- 服務總覽：點了跳到下方段落 -->
-    <ul class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {
         sections.map((s) => (
           <li>
@@ -102,7 +118,7 @@ const iconBox = 'flex size-11 shrink-0 items-center justify-center rounded-full 
     </ul>
 
     <div class="mt-14 grid max-w-[860px] gap-14">
-      <section aria-labelledby="demo" class="reveal">
+      <section aria-labelledby="demo">
         <h2 id="demo" class={h2}>免費到府試機</h2>
         <p class={p}>
           不確定哪一台適合？業務可以帶適合的機台到您的場地實際操作，確認清潔效果和操作方式後再決定，避免買到規格過高或不夠用的機型。現場試機特別適合確認這些事：
@@ -131,7 +147,7 @@ const iconBox = 'flex size-11 shrink-0 items-center justify-center rounded-full 
         <p class="mt-3 text-sm text-muted">預約時告訴我們場地類型、面積和想試的機型，業務會帶合適的機台過去。</p>
       </section>
 
-      <section aria-labelledby="warranty" class="reveal">
+      <section aria-labelledby="warranty">
         <h2 id="warranty" class={h2}>交機教學與保固</h2>
         <div class="mt-5 grid gap-4 sm:grid-cols-2">
           <div class="rounded-card bg-surface p-5 sm:p-6">
@@ -151,7 +167,7 @@ const iconBox = 'flex size-11 shrink-0 items-center justify-center rounded-full 
         </div>
       </section>
 
-      <section aria-labelledby="repair" class="reveal">
+      <section aria-labelledby="repair">
         <h2 id="repair" class={h2}>維修與服務據點</h2>
         <p class={p}>
           飛樂自 1993 年在台南設立南區售後服務站，2016 年成立台中分公司，現在北中南都有據點，由自己的技術團隊處理保養與維修。機器需要維修時，請就近聯絡：
@@ -172,7 +188,7 @@ const iconBox = 'flex size-11 shrink-0 items-center justify-center rounded-full 
         <p class={p}>報修時先準備機型、購買時間和故障狀況，能附上照片或影片，技術人員可以更快判斷問題。</p>
       </section>
 
-      <section aria-labelledby="parts" class="reveal">
+      <section aria-labelledby="parts">
         <h2 id="parts" class={h2}>零件與耗材</h2>
         <p class={p}>
           飛樂是台灣本地的製造廠，零件和耗材在地供應，不用擔心進口零件缺貨、一等好幾個月，也能降低長期的保養成本。機器的核心零件由飛樂自行開發製造，包括：
@@ -191,30 +207,30 @@ const iconBox = 'flex size-11 shrink-0 items-center justify-center rounded-full 
         </p>
       </section>
 
-      <section aria-labelledby="orphan" class="reveal">
-        <div class="relative overflow-hidden rounded-card bg-night text-white">
-          <Image
-            src={orphanRepair}
-            alt=""
-            widths={[640, 960, 1280]}
-            sizes="(min-width: 1024px) 860px, 92vw"
-            class="absolute inset-0 size-full object-cover opacity-30"
-          />
-          <div class="relative bg-gradient-to-r from-night via-night/85 to-night/40 p-6 sm:p-10">
-            <span class="flex size-11 items-center justify-center rounded-full bg-white/15">
+    </div>
+  </div>
+
+  <!-- 孤兒機檢修：深色滿版 -->
+  <section aria-labelledby="orphan" class="mt-16 bg-night text-white">
+    <div class="mx-auto grid max-w-site gap-10 px-4 py-14 sm:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16 lg:py-20">
+          <div>
+            <span class="flex size-11 items-center justify-center rounded-full bg-white/10 text-highlight">
               <Icon name="wrench" size={22} />
             </span>
             <h2 id="orphan" class="mt-4 scroll-mt-28 text-2xl font-bold sm:text-3xl">孤兒機檢修</h2>
-            <p class="mt-3 max-w-2xl leading-[1.9] text-night-muted">
+            <p class="mt-3 leading-[1.9] text-night-muted">
               「孤兒機」指的是買了進口的洗地機、掃地機，後來代理商停業或解散，失去售後保障的機器。常見的狀況是找不到人維修，零件耗材要等好幾個月，甚至缺貨。
             </p>
-            <p class="mt-3 max-w-2xl leading-[1.9] text-night-muted">
-              飛樂不限品牌協助檢修孤兒機。我們自己開發製造馬達、控制器、齒輪箱等核心零件，技術團隊熟悉掃地機、洗地機的機械原理，不只會換零件。能否修復要看機況與零件，詢問時請提供：
+            <p class="mt-3 leading-[1.9] text-night-muted">
+              飛樂不限品牌協助檢修孤兒機。我們自己開發製造馬達、控制器、齒輪箱等核心零件，技術團隊熟悉掃地機、洗地機的機械原理，不只會換零件。能否修復要看機況與零件。
             </p>
-            <ul class="mt-3 grid max-w-2xl gap-1.5 leading-[1.8] text-night-muted [&>li]:relative [&>li]:pl-5 [&>li]:before:absolute [&>li]:before:top-[0.8em] [&>li]:before:left-1 [&>li]:before:size-1.5 [&>li]:before:rounded-full [&>li]:before:bg-highlight">
-              <li>機器的品牌、型號（機身銘牌拍照最清楚）。</li>
-              <li>故障狀況，例如不會吸水、刷盤不轉、無法充電，附上照片或影片。</li>
-              <li>機器所在的縣市。</li>
+          </div>
+          <div class="lg:border-l lg:border-white/15 lg:pl-16">
+            <p class="font-bold">詢問時請提供：</p>
+            <ul class="mt-3 grid gap-3 leading-[1.8] text-night-muted">
+              <li class="flex gap-3 border-t border-white/15 pt-3"><span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-highlight text-xs font-bold text-night">✓</span>機器的品牌、型號（機身銘牌拍照最清楚）。</li>
+              <li class="flex gap-3 border-t border-white/15 pt-3"><span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-highlight text-xs font-bold text-night">✓</span>故障狀況，例如不會吸水、刷盤不轉、無法充電，附上照片或影片。</li>
+              <li class="flex gap-3 border-t border-white/15 pt-3"><span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-highlight text-xs font-bold text-night">✓</span>機器所在的縣市。</li>
             </ul>
             <div class="mt-6 flex flex-wrap gap-3">
               <a
@@ -232,12 +248,14 @@ const iconBox = 'flex size-11 shrink-0 items-center justify-center rounded-full 
                 <Icon name="phone" size={18} /> {site.phone.display}
               </a>
             </div>
-            <p class="mt-4 max-w-2xl text-sm leading-relaxed text-night-muted">修理不划算時，也可以評估以舊換新，舊機不限品牌都能折抵評估。</p>
+            <p class="mt-4 text-sm leading-relaxed text-night-muted">修理不划算時，也可以評估以舊換新，舊機不限品牌都能折抵評估。</p>
           </div>
-        </div>
-      </section>
+    </div>
+  </section>
 
-      <section aria-labelledby="rental" class="reveal">
+  <div class="mx-auto max-w-site px-4 pt-16 pb-20 sm:px-8">
+    <div class="grid max-w-[860px] gap-14">
+      <section aria-labelledby="rental">
         <h2 id="rental" class={h2}>租賃、以舊換新與大量採購</h2>
         <div class="mt-5 grid gap-4 sm:grid-cols-2">
           {
@@ -256,7 +274,7 @@ const iconBox = 'flex size-11 shrink-0 items-center justify-center rounded-full 
         </div>
       </section>
 
-      <section aria-labelledby="faq" class="reveal">
+      <section aria-labelledby="faq">
         <h2 id="faq" class={h2}>常見問題</h2>
         <div class="mt-5 divide-y divide-line rounded-card border border-line">
           {

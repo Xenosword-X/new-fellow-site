@@ -1,16 +1,25 @@
 ---
-// 頁尾前的深色滿版區塊：「不確定哪一台適合？」＋預約試機、LINE 諮詢。分類頁、產品頁共用。
+// 頁尾前的深色滿版區塊：「不確定哪一台適合？」＋預約試機、LINE 諮詢。分類頁、產品頁、關於飛樂共用。
 // 首頁的同一段併在「為什麼選飛樂」深色區塊裡，沒有用這個元件。
 import Icon from './Icon.astro';
 import { site, url } from '../config/site';
 import { pages } from '../data/pages';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = '不確定哪一台適合？',
+  text = '告訴我們場地與面積，業務到現場評估、示範，確認合適再決定。',
+} = Astro.props;
 ---
 
 <section class="bg-night text-white" aria-labelledby="cta-title">
   <div class="mx-auto flex max-w-site flex-col gap-6 px-4 py-14 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:py-16">
     <div>
-      <h2 id="cta-title" class="text-2xl font-bold sm:text-3xl">不確定哪一台適合？</h2>
-      <p class="mt-2 max-w-xl leading-relaxed text-night-muted">告訴我們場地與面積，業務到現場評估、示範，確認合適再決定。</p>
+      <h2 id="cta-title" class="text-2xl font-bold sm:text-3xl">{title}</h2>
+      <p class="mt-2 max-w-xl leading-relaxed text-night-muted">{text}</p>
     </div>
     <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
       <a
