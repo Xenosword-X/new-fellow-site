@@ -38,7 +38,7 @@ const outlineBtn =
 
 <BaseLayout
   title={`詢價車｜${site.name}`}
-  description="把想詢問的洗地機、掃地機加入詢價車，整理成一張詢價單，看著詢價單來電，業務依場地與數量報價。"
+  description="把想詢問的洗地機、掃地機加入詢價車，整理成一張詢價單，來電洽詢時一目了然，業務依場地與數量報價。"
   path={pages.quote}
   noindex
   breadcrumb={[{ name: '詢價車' }]}
@@ -109,7 +109,7 @@ const outlineBtn =
         </a>
 
         <p class="mt-6 rounded-field bg-surface px-5 py-4 text-sm text-ink-2">
-          詢價車不是訂單，不會付款，也不會把資料傳給任何人。按「產生詢價單」後，把機型與場地需求整理成一張詢價單，您可以看著它來電，業務會依場地與數量報價。
+          詢價車不是訂單，不會付款，也不會把資料傳給任何人。按「產生詢價單」後，把機型與場地需求整理成一張詢價單，來電時對照著說明就好，業務會依場地與數量報價。
         </p>
       </section>
 
@@ -203,7 +203,7 @@ const outlineBtn =
 
       <aside class="grid gap-4 lg:sticky lg:top-24" aria-labelledby="call-title" data-print-hide>
         <div class="rounded-card bg-brand-soft p-5 sm:p-7">
-          <h2 id="call-title" class="text-lg font-bold text-brand-dark">看著詢價單，打電話給業務</h2>
+          <h2 id="call-title" class="text-lg font-bold text-brand-dark">來電洽詢報價</h2>
           <a
             href={`tel:${site.phone.tel}`}
             class="mt-4 flex h-14 items-center justify-center gap-2 rounded-full bg-cta text-xl font-bold text-white transition hover:brightness-95"
@@ -211,9 +211,9 @@ const outlineBtn =
             <Icon name="phone" size={22} />
             <span class="font-num">{site.phone.display}</span>
           </a>
-          <p class="mt-2 hidden text-center text-[13px] text-ink-2 lg:block">用電腦瀏覽的話，用手機撥打這支號碼即可。</p>
+          <p class="mt-2 hidden text-center text-[13px] text-ink-2 lg:block">請用手機撥打</p>
 
-          <p class="mt-5 text-[13px] font-bold text-ink-2">或打給離您最近的據點</p>
+          <p class="mt-5 text-[13px] font-bold text-ink-2">各區服務據點</p>
           <ul class="mt-2 grid gap-1.5 text-sm">
             {
               site.offices.map((o) => (
