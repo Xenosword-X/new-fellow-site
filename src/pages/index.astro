@@ -39,6 +39,18 @@ const tabs = [
     .map((c) => ({ id: c.id, label: c.name, items: pick(byCategory(c.id)), more: c })),
 ];
 
+// 現場實拍：官網產品頁的實際作業照片（檔名開頭是產品代號），交錯排列讓機型分散
+const fieldFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/products/*-effect-*.webp', { eager: true });
+const fieldOrder = ['cb-21d-effect-01', 'db-33-effect-01', 'd-48b-effect-01', '36-b-effect-01', 'cb-21d-effect-02', 'db-33-effect-02', 'd-48b-effect-02', 'cb-21d-effect-03', 'db-33-effect-03', 'd-48b-effect-03'];
+const fieldPhotos = fieldOrder.map((name) => {
+  const file = Object.entries(fieldFiles).find(([path]) => path.endsWith(`/${name}.webp`));
+  if (!file) throw new Error(`找不到現場照片：${name}`);
+  const id = name.replace(/-effect-\d+$/, '');
+  const product = products.find((x) => x.data.id === id);
+  if (!product) throw new Error(`現場照片的產品代號不存在：${id}`);
+  return { src: file[1].default, id, name: product.data.name };
+});
+
 const stats = [
   { value: 40, suffix: '', unit: '年', label: '近 40 年穩定營運' },
   { value: 300, suffix: '+', unit: '', label: '知名企業使用' },
@@ -51,64 +63,47 @@ const description =
 ---
 
 <BaseLayout title="洗地機、掃地機｜飛樂科技 工商業清潔設備選購" description={description}>
-  <!-- 主視覺 -->
-  <section class="mx-auto max-w-site px-4 pt-5 sm:px-8 sm:pt-8">
-    <div
-      class="grid gap-6 rounded-panel bg-surface p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:p-12"
-    >
-      <div>
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-bold text-brand">
-          <Icon name="shield" size={15} /> 台灣製造・365 天機台保固
-        </span>
-        <h1 class="mt-5 text-[2.1rem] leading-[1.25] font-bold sm:text-5xl sm:leading-[1.2]">
-          找到適合您場地的<br />
-          <span class="bg-[linear-gradient(transparent_62%,var(--color-highlight)_62%)]">洗地機、掃地機</span>
-        </h1>
-        <p class="mt-4 max-w-xl text-[17px] leading-relaxed text-ink-2">
-          工廠、倉儲、停車場、賣場、醫院都適用。選好機型加入詢價車，業務協助報價與到府試機。
-        </p>
-      </div>
+  <!-- 主視覺：滿版大圖。開頁時地面先蒙一層灰，再像洗地機刷過一樣，從左到右洗出乾淨的地面（只播一次，CSS 動畫）。 -->
+  <section class="relative isolate overflow-hidden bg-surface" aria-labelledby="hero-title">
+    <div class="hero-stage relative aspect-[4/3] sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
+      <Image
+        src={hero}
+        alt="飛樂洗地機與掃地機停在倉儲廠房的乾淨地坪上"
+        widths={[640, 960, 1280, 1920]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="absolute inset-0 size-full object-cover object-[70%_center] lg:object-[62%_center]"
+      />
+      <div class="hero-dirt" aria-hidden="true"></div>
+      <div class="hero-wipe" aria-hidden="true"><span></span></div>
+    </div>
 
-      <div class="relative lg:col-start-2 lg:row-span-2 lg:row-start-1">
-        <Image
-          src={hero}
-          alt="飛樂洗地機與掃地機在倉儲廠房的乾淨地坪上"
-          widths={[640, 960, 1280, 1920]}
-          sizes="(min-width: 1280px) 560px, (min-width: 1024px) 45vw, 92vw"
-          loading="eager"
-          fetchpriority="high"
-          class="aspect-[4/3] w-full rounded-card object-cover lg:aspect-auto lg:h-full lg:min-h-[460px]"
-        />
-        <div
-          class="absolute top-4 left-4 flex items-center gap-3 rounded-field bg-white/95 px-4 py-3 shadow-float backdrop-blur sm:top-6 sm:left-6"
-        >
-          <span class="flex size-10 items-center justify-center rounded-full bg-brand-soft text-brand">
-            <Icon name="truck" size={20} />
-          </span>
-          <span class="text-sm leading-snug">
-            <b class="block">免費到府試機</b>
-            <span class="text-muted">確認合適再決定</span>
-          </span>
+    <div class="relative lg:bg-[linear-gradient(90deg,rgb(255_255_255/0.97)_0%,rgb(255_255_255/0.9)_36%,rgb(255_255_255/0)_60%)]">
+      <div class="mx-auto max-w-site px-4 pt-6 pb-10 sm:px-8 lg:flex lg:min-h-[640px] lg:items-center lg:py-20 xl:min-h-[700px]">
+        <div class="max-w-[600px]">
+          <p class="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-bold text-brand shadow-sm">
+            <Icon name="shield" size={15} /> 台灣製造・365 天機台保固
+          </p>
+          <h1 id="hero-title" class="mt-5 text-[2.25rem] leading-[1.2] font-bold tracking-tight sm:text-5xl lg:text-[3.6rem] lg:leading-[1.15]">
+            找到適合您場地的<br />洗地機、掃地機
+          </h1>
+          <p class="mt-4 max-w-lg text-[17px] leading-relaxed text-ink-2">
+            工廠、倉儲、停車場、賣場、醫院都適用。選好機型加入詢價車，業務協助報價與到府試機。
+          </p>
+          <div class="mt-7">
+            <QuickFinder />
+          </div>
         </div>
-        <div
-          class="absolute right-4 bottom-4 rounded-field bg-white/95 px-4 py-3 text-right shadow-float backdrop-blur sm:right-6 sm:bottom-6"
-        >
-          <b class="block font-num text-2xl leading-none font-extrabold text-brand">300+</b>
-          <span class="text-sm text-muted">知名企業使用</span>
-        </div>
-      </div>
-
-      <div class="lg:self-end">
-        <QuickFinder />
       </div>
     </div>
   </section>
 
   <FinderResult />
 
-  <div class="mx-auto grid max-w-site grid-cols-1 gap-20 px-4 pt-16 pb-20 sm:px-8 sm:pt-20">
+  <div class="mx-auto grid max-w-site grid-cols-1 gap-20 px-4 pt-16 pb-20 sm:px-8 sm:pt-20 lg:gap-24">
     <!-- 客戶 -->
-    <section class="reveal" aria-labelledby="clients-title">
+    <section aria-labelledby="clients-title">
       <div class="grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start">
         <div>
           <h2 id="clients-title" class="text-2xl font-bold sm:text-3xl">他們都在用飛樂</h2>
@@ -146,7 +141,7 @@ const description =
     </section>
 
     <!-- 產品分類 -->
-    <section class="reveal" aria-labelledby="cats-title">
+    <section aria-labelledby="cats-title">
       <h2 id="cats-title" class="text-2xl font-bold sm:text-3xl">產品分類</h2>
       <p class="mt-2 text-ink-2">從小坪數的自走式，到大型廠房的駕駛式</p>
       <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -185,7 +180,7 @@ const description =
     </section>
 
     <!-- 熱門機型 -->
-    <section class="reveal" aria-labelledby="popular-title">
+    <section aria-labelledby="popular-title">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <h2 id="popular-title" class="text-2xl font-bold sm:text-3xl">熱門機型</h2>
         <div
@@ -217,7 +212,7 @@ const description =
             <div class="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
               {t.items.map((p) => (
                 <div class="grid w-[76%] shrink-0 snap-start sm:w-auto">
-                  <ProductCard product={p} />
+                  <ProductCard product={p} floor />
                 </div>
               ))}
             </div>
@@ -234,23 +229,54 @@ const description =
       }
     </section>
 
-    <!-- 為什麼選飛樂 -->
-    <section class="reveal rounded-panel bg-surface p-6 sm:p-10 lg:p-12" aria-labelledby="why-title">
+  </div>
+
+  <!-- 現場實拍：滿版照片牆 -->
+  <section class="pb-20 lg:pb-24" aria-labelledby="field-title">
+    <div class="mx-auto max-w-site px-4 sm:px-8">
+      <h2 id="field-title" class="text-2xl font-bold sm:text-3xl">現場實拍</h2>
+      <p class="mt-2 text-ink-2">飛樂機台在工廠、廠房實際作業的照片，點照片看機型。</p>
+    </div>
+    <ul class="mt-6 flex snap-x snap-mandatory gap-1 overflow-x-auto [scrollbar-width:none] sm:grid sm:grid-cols-3 sm:overflow-visible lg:grid-cols-5 [&::-webkit-scrollbar]:hidden">
+      {
+        fieldPhotos.map((f, i) => (
+          <li class:list={['group relative w-[78%] shrink-0 snap-start overflow-hidden bg-surface-2 sm:w-auto', i === 9 && 'sm:hidden lg:block']}>
+            <a href={url(`product/${f.id}.html`)} class="block">
+              <Image
+                src={f.src}
+                alt={`${f.name} 現場作業`}
+                widths={[320, 500]}
+                sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 78vw"
+                class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+              />
+              <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/85 to-transparent px-4 pt-10 pb-3 text-sm font-bold text-white">
+                {f.name}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- 為什麼選飛樂＋預約試機：深色滿版 -->
+  <section class="bg-night text-white" aria-labelledby="why-title">
+    <div class="mx-auto max-w-site px-4 py-16 sm:px-8 lg:py-24">
       <h2 id="why-title" class="text-2xl font-bold sm:text-3xl">為什麼選飛樂？</h2>
-      <dl class="mt-8 grid grid-cols-3 gap-3 sm:gap-6">
+      <dl class="mt-8 grid grid-cols-3 divide-x divide-white/15 border-y border-white/15">
         {
           stats.map((s) => (
-            <div class="rounded-card bg-white px-2 py-5 text-center sm:px-6 sm:py-7">
+            <div class="px-2 py-6 text-center sm:px-6 sm:py-10">
               <dt class="sr-only">{s.label}</dt>
               <dd>
-                <span class="whitespace-nowrap text-brand">
-                  <span class="font-num text-[2rem] font-extrabold sm:text-6xl">
+                <span class="whitespace-nowrap">
+                  <span class="font-num text-[2.1rem] font-extrabold sm:text-7xl">
                     <span data-count={s.value}>{s.value}</span>
                     {s.suffix}
                   </span>
-                  {s.unit && <span class="ml-0.5 text-sm font-bold sm:text-xl">{s.unit}</span>}
+                  {s.unit && <span class="ml-0.5 text-sm font-bold text-highlight sm:text-2xl">{s.unit}</span>}
                 </span>
-                <span class="mt-1 block text-xs leading-snug text-ink-2 sm:text-base" aria-hidden="true">
+                <span class="mt-1 block text-xs leading-snug text-night-muted sm:mt-2 sm:text-base" aria-hidden="true">
                   {s.label}
                 </span>
               </dd>
@@ -259,8 +285,8 @@ const description =
         }
       </dl>
 
-      <div class="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-        <article class="relative overflow-hidden rounded-card bg-night text-white">
+      <div class="mt-10 grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+        <article class="relative overflow-hidden rounded-card bg-black/20">
           <Image
             src={orphanRepair}
             alt=""
@@ -273,7 +299,7 @@ const description =
               <Icon name="wrench" size={22} />
             </span>
             <h3 class="mt-4 text-xl font-bold sm:text-2xl">飛樂也協助檢修孤兒機</h3>
-            <p class="mt-2 max-w-md leading-relaxed text-[#c9d3ce]">
+            <p class="mt-2 max-w-md leading-relaxed text-night-muted">
               代理商停業、找不到人維修的它牌進口機，零件耗材等不到貨？飛樂也能協助檢修。
             </p>
             <a href={url(pages.orphan)} class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-white hover:underline">
@@ -282,51 +308,47 @@ const description =
           </div>
         </article>
         <div class="grid gap-5">
-          <article class="rounded-card bg-white p-6 sm:p-7">
-            <span class="flex size-11 items-center justify-center rounded-full bg-brand-soft text-brand">
+          <article class="rounded-card border border-white/12 bg-white/[0.04] p-6 sm:p-7">
+            <span class="flex size-11 items-center justify-center rounded-full bg-white/10 text-highlight">
               <Icon name="truck" size={22} />
             </span>
             <h3 class="mt-4 text-lg font-bold">免費到府試機</h3>
-            <p class="mt-1.5 leading-relaxed text-ink-2">在您的場地實際操作，確認合適再決定，並提供完整教育訓練。</p>
-            <a href={url(pages.demo)} class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand hover:underline">
-              預約試機 <Icon name="arrow-right" size={15} />
-            </a>
+            <p class="mt-1.5 leading-relaxed text-night-muted">在您的場地實際操作，確認合適再決定，並提供完整教育訓練。</p>
           </article>
-          <article class="rounded-card bg-white p-6 sm:p-7">
-            <span class="flex size-11 items-center justify-center rounded-full bg-brand-soft text-brand">
+          <article class="rounded-card border border-white/12 bg-white/[0.04] p-6 sm:p-7">
+            <span class="flex size-11 items-center justify-center rounded-full bg-white/10 text-highlight">
               <Icon name="shield" size={22} />
             </span>
             <h3 class="mt-4 text-lg font-bold">零件耗材在地供應</h3>
-            <p class="mt-1.5 leading-relaxed text-ink-2">零件耗材在地供應，不用擔心等不到料，保養成本也更低。</p>
+            <p class="mt-1.5 leading-relaxed text-night-muted">零件耗材在地供應，不用擔心等不到料，保養成本也更低。</p>
           </article>
         </div>
       </div>
-    </section>
 
-    <!-- CTA -->
-    <section class="reveal rounded-panel bg-night px-6 py-10 text-center text-white sm:px-12 sm:py-14" aria-labelledby="cta-title">
-      <h2 id="cta-title" class="text-2xl font-bold sm:text-3xl">不確定哪一台適合？</h2>
-      <p class="mx-auto mt-3 max-w-xl leading-relaxed text-[#c9d3ce]">
-        告訴我們場地與面積，業務到現場評估、示範，確認合適再決定。
-      </p>
-      <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-        <a
-          href={url(pages.demo)}
-          class="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-cta px-8 py-3.5 text-lg font-bold text-white transition hover:brightness-95"
-        >
-          預約到府試機
-        </a>
-        <a
-          href={site.lineUrl}
-          target="_blank"
-          rel="noopener"
-          class="inline-flex h-13 items-center justify-center gap-2 rounded-full border-[1.5px] border-white/40 px-8 py-3.5 text-lg font-bold text-white transition-colors hover:bg-white hover:text-night"
-        >
-          <Icon name="line" size={20} /> LINE 諮詢
-        </a>
+      <div class="mt-14 flex flex-col gap-6 border-t border-white/15 pt-10 lg:mt-16 lg:flex-row lg:items-center lg:justify-between lg:pt-12">
+        <div>
+          <h2 id="cta-title" class="text-2xl font-bold sm:text-3xl">不確定哪一台適合？</h2>
+          <p class="mt-2 max-w-xl leading-relaxed text-night-muted">告訴我們場地與面積，業務到現場評估、示範，確認合適再決定。</p>
+        </div>
+        <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
+          <a
+            href={url(pages.demo)}
+            class="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-cta px-8 py-3.5 text-lg font-bold text-white transition hover:brightness-95"
+          >
+            預約到府試機
+          </a>
+          <a
+            href={site.lineUrl}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex h-13 items-center justify-center gap-2 rounded-full border-[1.5px] border-white/40 px-8 py-3.5 text-lg font-bold text-white transition-colors hover:bg-white hover:text-night"
+          >
+            <Icon name="line" size={20} /> LINE 諮詢
+          </a>
+        </div>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <script>

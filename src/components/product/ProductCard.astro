@@ -14,8 +14,10 @@ interface Props {
   headingLevel?: 'h2' | 'h3';
   /** 手機寬度改成左圖右文的橫向卡片（分類頁用） */
   listOnMobile?: boolean;
+  /** 圖片下半部畫出地面和影子，機器看起來停在地上（首頁熱門機型用） */
+  floor?: boolean;
 }
-const { product, eager = false, headingLevel: Heading = 'h3', listOnMobile = false } = Astro.props;
+const { product, eager = false, headingLevel: Heading = 'h3', listOnMobile = false, floor = false } = Astro.props;
 const p = product.data;
 const href = url(`product/${p.id}.html`);
 // 機型才有「比較」；縮圖給底部比較列用
@@ -28,7 +30,14 @@ const compareThumb = isComparable(p.category) ? (await getImage({ src: p.image, 
     listOnMobile && 'max-sm:flex-row max-sm:rounded-[20px]',
   ]}
 >
-  <div class:list={['relative aspect-square bg-surface', listOnMobile && 'max-sm:w-[118px] max-sm:shrink-0 max-sm:self-stretch max-sm:aspect-auto']}>
+  <div
+    class:list={[
+      'relative aspect-square',
+      floor ? 'bg-[linear-gradient(180deg,#fff_0%,#fff_62%,var(--color-surface-2)_62%,var(--color-surface)_100%)]' : 'bg-surface',
+      listOnMobile && 'max-sm:w-[118px] max-sm:shrink-0 max-sm:self-stretch max-sm:aspect-auto',
+    ]}
+  >
+    {floor && <span class="absolute inset-x-[16%] bottom-[9%] h-[8%] rounded-[50%] bg-ink/25 blur-md" aria-hidden="true" />}
     <Image
       src={p.image}
       alt={p.name}
@@ -36,7 +45,7 @@ const compareThumb = isComparable(p.category) ? (await getImage({ src: p.image, 
       sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 90vw"
       loading={eager ? 'eager' : 'lazy'}
       class:list={[
-        'size-full object-contain p-6 mix-blend-multiply transition-transform duration-500 group-hover:scale-105',
+        'relative size-full object-contain p-6 mix-blend-multiply transition-transform duration-500 group-hover:scale-105',
         listOnMobile && 'max-sm:p-3',
       ]}
     />

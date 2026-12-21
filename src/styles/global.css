@@ -181,3 +181,73 @@ body[data-compare-open] #quote-toast { bottom: 168px; }
   body[data-compare-open] { padding-bottom: 112px; }
   body[data-compare-open] #quote-toast { bottom: auto; }
 }
+
+/*
+ * 首頁主視覺「洗出一條乾淨的路」：
+ * .hero-dirt 蓋在地面上（用 backdrop-filter 把底下的照片調暗、偏黃，再疊一層污漬雜訊），
+ * 開頁後從左到右被裁掉，露出原本乾淨的照片；.hero-wipe 是跟著邊緣移動的刷頭反光。
+ * 只播一次；設定「減少動態效果」的使用者直接看到乾淨的畫面。
+ */
+.hero-dirt {
+  position: absolute;
+  inset: 32% 0 0 0;
+  -webkit-backdrop-filter: sepia(0.55) saturate(0.7) brightness(0.8) contrast(0.92);
+  backdrop-filter: sepia(0.55) saturate(0.7) brightness(0.8) contrast(0.92);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='1' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .17 0 0 0 -9 4.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .022' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .29 0 0 0 0 .2 0 0 0 -2.4 1.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 240px 240px, 520px 320px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
+  clip-path: inset(0 0 0 100%);
+  pointer-events: none;
+}
+.hero-wipe {
+  position: absolute;
+  inset: 32% 0 0 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 22%);
+}
+.hero-wipe > span {
+  position: absolute;
+  inset: 0;
+  transform: translateX(100%);
+}
+/* 刷頭反光：邊緣一條亮線，後面帶一段水痕 */
+.hero-wipe > span::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -120px;
+  width: 124px;
+  background:
+    linear-gradient(90deg, transparent, rgb(255 255 255 / 0.32) 70%, rgb(255 255 255 / 0.85) 96%, rgb(255 255 255 / 0) 100%);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-dirt {
+    animation: hero-clean 2.1s cubic-bezier(0.5, 0, 0.25, 1) 0.5s both;
+  }
+  .hero-wipe > span {
+    animation: hero-wipe 2.1s cubic-bezier(0.5, 0, 0.25, 1) 0.5s both;
+  }
+  .hero-wipe > span::before {
+    animation: hero-sheen 2.1s linear 0.5s both;
+  }
+}
+@keyframes hero-clean {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 0 0 100%); }
+}
+@keyframes hero-wipe {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+@keyframes hero-sheen {
+  0% { opacity: 0; }
+  8%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
