@@ -1,8 +1,11 @@
 // 分類頁以外的固定頁面路徑，導覽列、頁尾、按鈕都從這裡取，改網址只要改一個地方。
 export const pages = {
   quote: 'quote.html',
-  /** 詢價車並自動勾選「我想預約到府試機」 */
-  demo: 'quote.html#demo',
+  /**
+   * 全站「預約到府試機」：連到服務頁的試機說明，再由那裡來電或 LINE 預約。
+   * （詢價車不寄信後，2026-12-21 從 quote.html#demo 改過來；詢價車的 #demo 自動勾選仍保留）
+   */
+  demo: 'service.html#demo',
   privacy: 'privacy.html',
   /** 機型比較（noindex，網址可帶 ?ids=db660,db860） */
   compare: 'compare.html',
