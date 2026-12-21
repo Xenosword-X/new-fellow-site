@@ -8,10 +8,16 @@ import Icon from '../../components/Icon.astro';
 import { categories, categoryPath, type Category } from '../../data/categories';
 import { categoryContent } from '../../data/category-content';
 import { buildFacets, buildSorts, efficiency, facetValues, widthMm } from '../../data/facets';
-import { articles, pages } from '../../data/pages';
+import { articles } from '../../data/pages';
 import BuyingNotes from '../../components/category/BuyingNotes.astro';
 import { productionUrl, site, url } from '../../config/site';
 import { isComparable, MAX_COMPARE } from '../../data/compare';
+import { Image } from 'astro:assets';
+import HelpCta from '../../components/HelpCta.astro';
+import catScrubbers from '../../assets/home/cat-scrubbers.jpg';
+import catSweepers from '../../assets/home/cat-sweepers.jpg';
+import catRobots from '../../assets/home/cat-robots.jpg';
+import catAccessories from '../../assets/home/cat-accessories.jpg';
 
 export function getStaticPaths() {
   return categories.map((c) => ({ params: { slug: c.slug }, props: { category: c } }));
@@ -19,6 +25,9 @@ export function getStaticPaths() {
 
 const { category } = Astro.props as { category: Category };
 const content = categoryContent[category.id];
+// 頁首滿版圖（和首頁「產品分類」用同一張）
+const bannerImages = { scrubbers: catScrubbers, sweepers: catSweepers, robots: catRobots, accessories: catAccessories };
+const banner = bannerImages[category.id];
 // 搜情報上對應的選購文章（有網址才顯示）
 const article = articles.find((a) => a.category === category.id && a.url);
 const products = (await getCollection('products', (p) => p.data.category === category.id)).sort(
@@ -61,14 +70,31 @@ const faqLd = {
   breadcrumb={[{ name: category.name }]}
   ogImage={`cat-${category.id}`}
 >
-  <div class="mx-auto max-w-site px-4 pt-6 pb-20 sm:px-8">
-    <header class="max-w-3xl">
-      <h1 class="text-3xl font-bold sm:text-4xl">{category.name}</h1>
-      <p class="mt-3 leading-relaxed text-ink-2">{content.intro}</p>
-      <a href="#how-to" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand hover:underline">
-        不知道怎麼挑？看{content.howTo.heading.replace(/？$/, '')} <Icon name="chevron-down" size={16} />
-      </a>
-    </header>
+  <!-- 頁首：滿版分類照片，桌機文字疊在左側白色漸層上，手機照片在上、文字在下 -->
+  <header class="relative isolate mt-4 overflow-hidden bg-surface">
+    <Image
+      src={banner}
+      alt=""
+      widths={[640, 960, 1280, 1920]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="h-36 w-full object-cover sm:h-48 lg:absolute lg:inset-0 lg:h-full lg:object-[center_60%]"
+    />
+    <div class="relative lg:bg-[linear-gradient(90deg,rgb(243_247_245/0.98)_0%,rgb(243_247_245/0.94)_42%,rgb(243_247_245/0)_72%)]">
+      <div class="mx-auto max-w-site px-4 py-7 sm:px-8 lg:flex lg:min-h-[320px] lg:items-center lg:py-14">
+        <div class="max-w-2xl">
+          <h1 class="text-3xl font-bold tracking-tight sm:text-[2.75rem] sm:leading-tight">{category.name}</h1>
+          <p class="mt-3 leading-relaxed text-ink-2">{content.intro}</p>
+          <a href="#how-to" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand hover:underline">
+            不知道怎麼挑？看{content.howTo.heading.replace(/？$/, '')} <Icon name="chevron-down" size={16} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="mx-auto max-w-site px-4 pt-2 pb-20 sm:px-8">
 
     <div class:list={['mt-8', facets.length > 0 && 'lg:grid lg:grid-cols-[240px_1fr] lg:items-start lg:gap-8']}>
       {
@@ -242,7 +268,7 @@ const faqLd = {
       </div>
     </div>
 
-    <section class="reveal mt-20 max-w-[860px]" aria-labelledby="how-to">
+    <section class="mt-20 max-w-[860px]" aria-labelledby="how-to">
       <h2 id="how-to" class="scroll-mt-24 text-2xl font-bold sm:text-3xl">{content.howTo.heading}</h2>
       <div class="prose-body mt-4">
         {content.howTo.paragraphs.map((t) => <p>{t}</p>)}
@@ -257,7 +283,7 @@ const faqLd = {
       </div>
     </section>
 
-    <section class="reveal mt-16 max-w-[860px]" aria-labelledby="faq">
+    <section class="mt-16 max-w-[860px]" aria-labelledby="faq">
       <h2 id="faq" class="text-2xl font-bold sm:text-3xl">常見問題</h2>
       <div class="mt-5 divide-y divide-line rounded-card border border-line">
         {
@@ -272,11 +298,10 @@ const faqLd = {
           ))
         }
       </div>
-      <p class="mt-4 text-sm text-muted">
-        想先看機器實際操作？<a href={url(pages.demo)} class="font-bold text-brand hover:underline">預約免費到府試機</a>
-      </p>
     </section>
   </div>
+
+  <HelpCta />
 
   <script type="application/ld+json" set:html={JSON.stringify(itemListLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />

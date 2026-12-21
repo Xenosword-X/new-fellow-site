@@ -23,7 +23,14 @@ const slides = [
   >
     {
       slides.map((s, i) => (
-        <figure class="aspect-square w-full shrink-0 snap-center bg-surface" data-slide={i}>
+        <figure
+          class:list={[
+            'relative aspect-square w-full shrink-0 snap-center',
+            s.cover ? 'bg-surface' : 'bg-[linear-gradient(180deg,#fff_0%,#fff_64%,var(--color-surface-2)_64%,var(--color-surface)_100%)]',
+          ]}
+          data-slide={i}
+        >
+          {!s.cover && <span class="absolute inset-x-[18%] bottom-[10%] h-[7%] rounded-[50%] bg-ink/25 blur-lg" aria-hidden="true" />}
           <Image
             src={s.src}
             alt={s.alt}
@@ -31,7 +38,7 @@ const slides = [
             sizes="(min-width: 1024px) 560px, 100vw"
             loading={i === 0 ? 'eager' : 'lazy'}
             fetchpriority={i === 0 ? 'high' : undefined}
-            class:list={['size-full', s.cover ? 'object-cover' : 'object-contain p-8 mix-blend-multiply sm:p-12']}
+            class:list={['relative size-full', s.cover ? 'object-cover' : 'object-contain p-8 mix-blend-multiply sm:p-12']}
           />
         </figure>
       ))

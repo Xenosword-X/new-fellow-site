@@ -14,10 +14,10 @@ interface Props {
   headingLevel?: 'h2' | 'h3';
   /** 手機寬度改成左圖右文的橫向卡片（分類頁用） */
   listOnMobile?: boolean;
-  /** 圖片下半部畫出地面和影子，機器看起來停在地上（首頁熱門機型用） */
+  /** 圖片下半部畫出地面和影子，機器看起來停在地上（預設開啟） */
   floor?: boolean;
 }
-const { product, eager = false, headingLevel: Heading = 'h3', listOnMobile = false, floor = false } = Astro.props;
+const { product, eager = false, headingLevel: Heading = 'h3', listOnMobile = false, floor = true } = Astro.props;
 const p = product.data;
 const href = url(`product/${p.id}.html`);
 // 機型才有「比較」；縮圖給底部比較列用
