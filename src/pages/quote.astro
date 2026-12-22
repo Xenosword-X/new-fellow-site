@@ -236,7 +236,7 @@ const outlineBtn =
             複製詢價單
           </button>
           <button type="button" class:list={[outlineBtn, 'border-brand text-brand hover:bg-brand hover:text-white']} data-print>
-            列印／存 PDF
+            列印詢價單
           </button>
         </div>
         <p class="hidden text-center text-[13px] text-brand-dark" role="status" data-copy-note></p>
@@ -301,7 +301,7 @@ const outlineBtn =
 </BaseLayout>
 
 <style is:global>
-  /* 列印、存 PDF：只留詢價單 */
+  /* 列印：只留詢價單 */
   @media print {
     body {
       padding: 0 !important;

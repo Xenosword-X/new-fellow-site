@@ -43,7 +43,7 @@ CSS、JS、字型放在 `dist/assets/`，檔名每次建置都會變，所以每
 
 ## 詢價車（不寄信）
 
-詢價車不寄信，也沒有後端。清單存在瀏覽器的 localStorage，最後一步「產生詢價單」只在畫面上整理出機型、數量與場地需求，讓客人看著詢價單來電；另外可以複製、用 LINE 傳送或列印（存成 PDF）。程式在 `src/pages/quote.astro` 和 `src/scripts/quote-sheet.ts`。
+詢價車不寄信，也沒有後端。清單存在瀏覽器的 localStorage，最後一步「產生詢價單」只在畫面上整理出機型、數量與場地需求，讓客人看著詢價單來電；另外可以複製、用 LINE 傳送或列印。程式在 `src/pages/quote.astro` 和 `src/scripts/quote-sheet.ts`。
 
 ## 注意
 
