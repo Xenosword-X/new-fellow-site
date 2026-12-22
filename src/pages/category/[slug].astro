@@ -13,6 +13,7 @@ import BuyingNotes from '../../components/category/BuyingNotes.astro';
 import { productionUrl, site, url } from '../../config/site';
 import { isComparable, MAX_COMPARE } from '../../data/compare';
 import { Image } from 'astro:assets';
+import ArticleCard from '../../components/ArticleCard.astro';
 import HelpCta from '../../components/HelpCta.astro';
 import catScrubbers from '../../assets/home/cat-scrubbers.jpg';
 import catSweepers from '../../assets/home/cat-sweepers.jpg';
@@ -28,8 +29,8 @@ const content = categoryContent[category.id];
 // 頁首滿版圖（和首頁「產品分類」用同一張）
 const bannerImages = { scrubbers: catScrubbers, sweepers: catSweepers, robots: catRobots, accessories: catAccessories };
 const banner = bannerImages[category.id];
-// 搜情報上對應的選購文章（有網址才顯示）
-const article = articles.find((a) => a.category === category.id && a.url);
+// 搜情報上對應的選購文章（清潔機器人、配件耗材沒有）
+const article = articles.find((a) => a.category === category.id);
 const products = (await getCollection('products', (p) => p.data.category === category.id)).sort(
   (a, b) => a.data.sort - b.data.sort,
 );
@@ -273,14 +274,14 @@ const faqLd = {
       <div class="prose-body mt-4">
         {content.howTo.paragraphs.map((t) => <p>{t}</p>)}
         <BuyingNotes category={category.id} />
-        {
-          article && (
-            <p>
-              延伸閱讀：<a href={article.url}>{article.label}</a>
-            </p>
-          )
-        }
       </div>
+      {
+        article && (
+          <div class="mt-8">
+            <ArticleCard article={article} />
+          </div>
+        )
+      }
     </section>
 
     <section class="mt-16 max-w-[860px]" aria-labelledby="faq">

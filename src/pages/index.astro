@@ -4,12 +4,13 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import ArticleCard from '../components/ArticleCard.astro';
 import ProductCard from '../components/product/ProductCard.astro';
 import QuickFinder from '../components/home/QuickFinder.astro';
 import FinderResult from '../components/home/FinderResult.astro';
 import { site, url } from '../config/site';
 import { categories, categoryPath, type CategoryId } from '../data/categories';
-import { pages } from '../data/pages';
+import { articles, pages } from '../data/pages';
 import hero from '../assets/home/hero.jpg';
 import catScrubbers from '../assets/home/cat-scrubbers.jpg';
 import catSweepers from '../assets/home/cat-sweepers.jpg';
@@ -256,6 +257,15 @@ const description =
           </li>
         ))
       }
+    </ul>
+  </section>
+
+  <!-- 選購文章：連到 1111 商搜網搜情報 -->
+  <section class="mx-auto max-w-site px-4 pb-20 sm:px-8 lg:pb-24" aria-labelledby="articles-title">
+    <h2 id="articles-title" class="text-2xl font-bold sm:text-3xl">選購文章</h2>
+    <p class="mt-2 text-ink-2">還在比較機型？先看懂種類、規格和價格怎麼算。</p>
+    <ul class="mt-6 grid gap-5 lg:grid-cols-2">
+      {articles.map((a) => <li><ArticleCard article={a} /></li>)}
     </ul>
   </section>
 

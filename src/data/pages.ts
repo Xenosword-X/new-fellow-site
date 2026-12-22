@@ -18,11 +18,31 @@ export const pages = {
 };
 
 /**
- * 商搜網「搜情報」上的選購文章。商搜網站本身不放選購文章（避免和搜情報互搶關鍵字），
- * 分類頁與頁尾改連到這裡。url 還沒有就留空，留空的不會顯示。
+ * 商搜網「搜情報」上的選購文章（2026-12-22 上線）。商搜網站本身不放選購文章，避免和搜情報互搶關鍵字，
+ * 分類頁、首頁與頁尾改連到這裡。文章改標題時，title 和 label 要一起更新。
  */
-export const articles: { category: 'scrubbers' | 'sweepers'; label: string; url: string }[] = [
-  { category: 'scrubbers', label: '洗地機怎麼挑？家用、商用洗地機一次看懂', url: '' },
-  { category: 'sweepers', label: '掃地機怎麼挑？掃地機器人與工業掃地機比較', url: '' },
+export interface Article {
+  category: 'scrubbers' | 'sweepers';
+  /** 卡片標題 */
+  title: string;
+  /** 頁尾用的短標題 */
+  label: string;
+  blurb: string;
+  url: string;
+}
+export const articles: Article[] = [
+  {
+    category: 'scrubbers',
+    title: '2027 洗地機推薦：家用、商用洗地機怎麼挑？',
+    label: '2027 洗地機推薦',
+    blurb: '家用和商用差在哪、規格怎麼看、影響價格的因素，以及地板材質和保養重點。',
+    url: 'https://trade.1111.com.tw/News?nid=4310&classify=1001',
+  },
+  {
+    category: 'sweepers',
+    title: '2027 掃地機推薦：掃地機器人、工業掃地機怎麼挑？',
+    label: '2027 掃地機推薦',
+    blurb: '掃地機器人和工業掃地機差在哪、清掃面積怎麼估算、電池式或汽油式怎麼選，以及保養重點。',
+    url: 'https://trade.1111.com.tw/News?nid=4311&classify=1001',
+  },
 ];
-export const publishedArticles = articles.filter((a) => a.url);
