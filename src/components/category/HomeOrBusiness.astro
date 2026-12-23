@@ -1,5 +1,5 @@
 ---
-// 「怎麼選」最前面的判斷：家用還是商用？只有洗地機、掃地機分類頁有。
+// 家用和商用的對照表，接在選機小幫手下面。只有洗地機、掃地機分類頁有。
 // 只比類型，不寫別家的品牌、型號和價格。家用數字取自搜情報兩篇 2027 文章的整理，商用數字取自 products.json。
 import { site } from '../../config/site';
 import type { Article } from '../../data/articles';
@@ -13,6 +13,7 @@ const { category, article } = Astro.props;
 
 const data = {
   scrubbers: {
+    heading: '家用和商用洗地機差在哪？',
     home: '家用洗地機',
     business: '商用、工業用洗地機',
     lead: '同樣叫洗地機，家用和商用是兩種機器。每天要清、面積大，或地面有油污的營業場所，適合商用機型；只清住家地板，選家用機就夠了。',
@@ -25,6 +26,7 @@ const data = {
     ],
   },
   sweepers: {
+    heading: '家用和商用掃地機差在哪？',
     home: '家用掃地機器人',
     business: '商用、工業用掃地機',
     lead: '在家電賣場，掃地機多半是指掃地機器人；工廠、倉庫用的掃地機，是推著走或坐著開的機台。先看場地和要掃的東西，就知道該選哪一種。',
@@ -39,7 +41,7 @@ const data = {
 }[category];
 ---
 
-<h3>先確認：家用還是商用？</h3>
+<h3>{data.heading}</h3>
 <p>{data.lead}</p>
 <div class="table-wrap table-fit">
   <table>
