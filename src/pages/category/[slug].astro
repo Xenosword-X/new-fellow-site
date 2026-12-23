@@ -13,6 +13,7 @@ import BuyingNotes from '../../components/category/BuyingNotes.astro';
 import { productionUrl, site, url } from '../../config/site';
 import { isComparable, MAX_COMPARE } from '../../data/compare';
 import { Image } from 'astro:assets';
+import HomeOrBusiness from '../../components/category/HomeOrBusiness.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import HelpCta from '../../components/HelpCta.astro';
 import catScrubbers from '../../assets/home/cat-scrubbers.jpg';
@@ -35,6 +36,8 @@ const products = (await getCollection('products', (p) => p.data.category === cat
   (a, b) => a.data.sort - b.data.sort,
 );
 const data = products.map((p) => p.data);
+// 有家用機種、容易搞混的分類：「怎麼選」先幫客人判斷家用還是商用
+const hasHomeType = category.id === 'scrubbers' || category.id === 'sweepers';
 // 4 款以下（清潔機器人）一眼看得完，不放篩選，只留排序
 const facets = data.length > 4 ? buildFacets(category.id, data) : [];
 const sorts = buildSorts(data);
@@ -87,9 +90,18 @@ const faqLd = {
         <div class="max-w-2xl">
           <h1 class="text-3xl font-bold tracking-tight sm:text-[2.75rem] sm:leading-tight">{category.name}</h1>
           <p class="mt-3 leading-relaxed text-ink-2">{content.intro}</p>
-          <a href="#how-to" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand hover:underline">
-            不知道怎麼挑？看{content.howTo.heading.replace(/？$/, '')} <Icon name="chevron-down" size={16} />
-          </a>
+          <div class="mt-3 flex flex-wrap gap-x-6 gap-y-1">
+            <a href="#how-to" class="inline-flex items-center gap-1 py-1 text-sm font-bold text-brand hover:underline">
+              不知道怎麼挑？看{content.howTo.heading.replace(/？$/, '')} <Icon name="chevron-down" size={16} />
+            </a>
+            {
+              hasHomeType && (
+                <a href="#home-or-business" class="inline-flex items-center gap-1 py-1 text-sm font-bold text-brand hover:underline">
+                  住家使用？先看家用和商用差在哪 <Icon name="chevron-down" size={16} />
+                </a>
+              )
+            }
+          </div>
         </div>
       </div>
     </div>
@@ -97,7 +109,7 @@ const faqLd = {
 
   <div class="mx-auto max-w-site px-4 pt-2 pb-20 sm:px-8">
 
-    <div class:list={['mt-8', facets.length > 0 && 'lg:grid lg:grid-cols-[240px_1fr] lg:items-start lg:gap-8']}>
+    <div id="models" class:list={['mt-8 scroll-mt-24', facets.length > 0 && 'lg:grid lg:grid-cols-[240px_1fr] lg:items-start lg:gap-8']}>
       {
         facets.length > 0 && (
           <div
@@ -272,6 +284,8 @@ const faqLd = {
     <section class="mt-20 max-w-[860px]" aria-labelledby="how-to">
       <h2 id="how-to" class="scroll-mt-24 text-2xl font-bold sm:text-3xl">{content.howTo.heading}</h2>
       <div class="prose-body mt-4">
+        {(category.id === 'scrubbers' || category.id === 'sweepers') && <HomeOrBusiness category={category.id} article={article} />}
+        {content.howTo.subheading && <h3>{content.howTo.subheading}</h3>}
         {content.howTo.paragraphs.map((t) => <p>{t}</p>)}
         <BuyingNotes category={category.id} />
       </div>

@@ -137,6 +137,8 @@
     font-size: 14px;
     line-height: 1.65;
   }
+  /* 欄位少的表格：手機不用左右滑 */
+  .prose-body .table-fit table { min-width: 0; }
   .prose-body th {
     background: var(--color-surface);
     color: var(--color-ink);

@@ -1,0 +1,68 @@
+---
+// 「怎麼選」最前面的判斷：家用還是商用？只有洗地機、掃地機分類頁有。
+// 只比類型，不寫別家的品牌、型號和價格。家用數字取自搜情報兩篇 2027 文章的整理，商用數字取自 products.json。
+import { site } from '../../config/site';
+import type { Article } from '../../data/articles';
+
+interface Props {
+  category: 'scrubbers' | 'sweepers';
+  /** 對應的搜情報文章：家用的人導到那裡 */
+  article?: Article;
+}
+const { category, article } = Astro.props;
+
+const data = {
+  scrubbers: {
+    home: '家用洗地機',
+    business: '商用、工業用洗地機',
+    lead: '同樣叫洗地機，家用和商用是兩種機器。每天要清、面積大，或地面有油污的營業場所，適合商用機型；只清住家地板，選家用機就夠了。',
+    rows: [
+      ['適合場地', '住家、小坪數', '店面、辦公室、工廠、倉儲、停車場'],
+      ['操作方式', '單手推的無線直立式', '推著走、坐著開，或自動清潔的機器人'],
+      ['清水箱', '約 1 公升以內', '46～152 公升'],
+      ['充飽可用', '約 30～65 分鐘', '3～6 小時'],
+      ['挑選重點', '重量、吸力、滾筒自清潔', '清洗寬度、每小時清洗面積、水箱容量'],
+    ],
+  },
+  sweepers: {
+    home: '家用掃地機器人',
+    business: '商用、工業用掃地機',
+    lead: '在家電賣場，掃地機多半是指掃地機器人；工廠、倉庫用的掃地機，是推著走或坐著開的機台。先看場地和要掃的東西，就知道該選哪一種。',
+    rows: [
+      ['適合場地', '住家', '工廠、倉儲、停車場、戶外空地'],
+      ['掃什麼', '灰塵、毛髮', '灰塵、砂石、碎屑'],
+      ['操作方式', '自動導航、自動回充', '人推著走，或坐著駕駛'],
+      ['集塵', '機身內的小集塵盒', '40～155 公升垃圾箱'],
+      ['挑選重點', '吸力、避障、自動集塵', '清掃寬度、每小時清掃面積、電池或汽油'],
+    ],
+  },
+}[category];
+---
+
+<h3 id="home-or-business" class="scroll-mt-28">先確認：家用還是商用？</h3>
+<p>{data.lead}</p>
+<div class="table-wrap table-fit">
+  <table>
+    <thead>
+      <tr><th><span class="sr-only">比較項目</span></th><th>{data.home}</th><th>{data.business}</th></tr>
+    </thead>
+    <tbody>
+      {
+        data.rows.map(([label, home, business]) => (
+          <tr>
+            <th scope="row">{label}</th>
+            <td>{home}</td>
+            <td>{business}</td>
+          </tr>
+        ))
+      }
+      <tr>
+        <th scope="row">下一步</th>
+        <td>{article ? <a href={article.url}>看 {article.label}</a> : '選購家用機型'}</td>
+        <td>
+          <a href="#models">看飛樂機型</a>，或來電 <a href={`tel:${site.phone.tel}`} class="whitespace-nowrap">{site.phone.display}</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
