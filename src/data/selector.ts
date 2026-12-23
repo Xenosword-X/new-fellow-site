@@ -180,6 +180,14 @@ export const homeNeeds: Record<HomeKind, HomeNeed[]> = {
 
 /** 不管選了什麼都要看的條件 */
 export const homeBase: Record<HomeKind, Omit<HomeNeed, 'id' | 'label'>[]> = {
-  washer: [{ tip: '自清潔後能熱風烘乾', detail: '滾刷濕著收起來容易發臭，熱風烘乾比較不會有異味。' }],
-  robot: [{ tip: '基站功能看預算', detail: '有自動集塵，倒垃圾的間隔可以拉長；有自動洗拖布和烘乾，就不用自己洗。' }],
+  washer: [
+    { tip: '自清潔後能熱風烘乾', detail: '滾刷濕著收起來容易發臭，熱風烘乾比較不會有異味。' },
+    { tip: '先確認地板能不能用', detail: '實木或縫隙大的地板怕水，買之前先看廠商說明。' },
+    { tip: '耗材和維修好不好找', detail: '滾刷、濾網要定期更換，先查價格和保固。' },
+  ],
+  robot: [
+    { tip: '基站功能看預算', detail: '有自動集塵，倒垃圾的間隔可以拉長；有自動洗拖布和烘乾，就不用自己洗。' },
+    { tip: '先量門檻高度', detail: '門檻超過機器能跨越的高度就過不去，買之前先對照規格。' },
+    { tip: '耗材和維修好不好找', detail: '邊刷、濾網、集塵袋要定期更換，先查價格和保固。' },
+  ],
 };
