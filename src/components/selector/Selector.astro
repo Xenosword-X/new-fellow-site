@@ -1,9 +1,11 @@
 ---
 // 選機小幫手：一次問一題，答完在 SelectorResult 列出機型（商用）或挑選條件（住家）。
+// 吉祥物會超出卡片上緣（手機 36px、平板以上 48px），放的時候 class 要留 mt-10 sm:mt-14。
 // 問題與規則在 src/data/selector.ts。同一頁只能放一個，並且要搭配一個 <SelectorResult />。
 import { getCollection } from 'astro:content';
-import { getImage } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import Icon from '../Icon.astro';
+import mascot from '../../assets/mascot/helper.png';
 import { site, url } from '../../config/site';
 import { typeLabel } from '../../data/categories';
 import { guideArticles } from '../../data/articles';
@@ -12,8 +14,10 @@ import { selectorIcon } from '../../data/selector-icons';
 
 interface Props {
   class?: string;
+  /** 放在首屏時設 true，吉祥物不要延後載入 */
+  eager?: boolean;
 }
-const { class: className = '' } = Astro.props;
+const { class: className = '', eager = false } = Astro.props;
 
 const ids = new Set(Object.values(machines).flatMap((byOp) => Object.values(byOp).flatMap((byArea) => Object.values(byArea).flat())));
 const products = await getCollection('products', (p) => ids.has(p.data.id));
@@ -44,11 +48,17 @@ const iconCls = 'flex size-8 shrink-0 items-center justify-center text-brand gro
 const photoCls = 'flex h-10 w-11 shrink-0 items-center justify-center rounded-[8px] bg-white sm:h-16 sm:w-20';
 ---
 
-<div id="selector" class:list={['flex scroll-mt-28 flex-col rounded-card border border-line bg-white p-5 shadow-soft sm:p-6', className]} role="group" aria-labelledby="selector-title">
-  <div class="flex items-center justify-between gap-3">
-    <p id="selector-title" class="flex items-center gap-2 text-sm font-bold text-brand">
-      <Icon name="search" size={18} /> 選機小幫手
-    </p>
+<div id="selector" class:list={['relative flex scroll-mt-40 flex-col rounded-card border border-line bg-white p-5 shadow-soft sm:p-6', className]} role="group" aria-labelledby="selector-title">
+  <Image
+    src={mascot}
+    alt=""
+    width={254}
+    loading={eager ? 'eager' : 'lazy'}
+    class="selector-mascot pointer-events-none absolute -top-9 right-3 h-[84px] w-auto sm:-top-12 sm:right-5 sm:h-[120px]"
+    data-mascot
+  />
+  <div class="flex items-center gap-3">
+    <p id="selector-title" class="text-sm font-bold text-brand">選機小幫手</p>
     <p class="text-[13px] text-muted" data-progress>第 1 題</p>
   </div>
   <p class="mt-3 text-xl leading-snug font-bold outline-none" tabindex="-1" data-question>要清潔哪裡？</p>
@@ -167,7 +177,7 @@ const photoCls = 'flex h-10 w-11 shrink-0 items-center justify-center rounded-[8
     const all = steps();
     const s = all[step];
     // 第一題還不知道總題數（住家和商用不同），只寫第 1 題
-    $('[data-progress]').textContent = step === 0 ? '第 1 題' : `第 ${step + 1} 題，共 ${all.length} 題`;
+    $('[data-progress]').textContent = step === 0 ? '第 1 題' : `${step + 1} / ${all.length} 題`;
     $('[data-question]').textContent = s.question;
     const hint = $('[data-hint]');
     hint.textContent = s.hint ?? '';
@@ -194,6 +204,11 @@ const photoCls = 'flex h-10 w-11 shrink-0 items-center justify-center rounded-[8
     $('[data-nav]').hidden = step === 0;
     $('[data-done]').hidden = !s.multi;
     $('[data-question]').focus({ preventScroll: true });
+    // 換題時吉祥物跳一下
+    const mascot = $('[data-mascot]');
+    mascot.classList.remove('is-hopping');
+    void mascot.offsetWidth;
+    mascot.classList.add('is-hopping');
   }
 
   $('[data-options]').addEventListener('click', (e) => {

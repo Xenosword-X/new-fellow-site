@@ -271,3 +271,12 @@ body[data-compare-open] #quote-toast { bottom: 168px; }
   8%, 88% { opacity: 1; }
   100% { opacity: 0; }
 }
+
+/* 選機小幫手的吉祥物：換題時跳一下 */
+@keyframes mascot-hop {
+  0%, 100% { transform: none; }
+  40% { transform: translateY(-8px) rotate(-3deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .selector-mascot.is-hopping { animation: mascot-hop 0.4s ease-out; }
+}
