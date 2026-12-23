@@ -1,8 +1,10 @@
 ---
 // 家用和商用的對照表，接在選機小幫手下面。只有洗地機、掃地機分類頁有。
+// 下面接家用挑選重點（和選機小幫手的住家結果同一份資料）與小店面、民宿這類場地的判斷。
 // 只比類型，不寫別家的品牌、型號和價格。家用數字取自搜情報兩篇 2027 文章的整理，商用數字取自 products.json。
-import { site } from '../../config/site';
+import { site, url } from '../../config/site';
 import type { Article } from '../../data/articles';
+import { homeBase, homeNeeds } from '../../data/selector';
 
 interface Props {
   category: 'scrubbers' | 'sweepers';
@@ -10,6 +12,8 @@ interface Props {
   article?: Article;
 }
 const { category, article } = Astro.props;
+const homeKind = category === 'scrubbers' ? 'washer' : 'robot';
+const p = (id: string) => url(`product/${id}.html`);
 
 const data = {
   scrubbers: {
@@ -24,6 +28,11 @@ const data = {
       ['充飽可用', '約 30～65 分鐘', '3～6 小時'],
       ['挑選重點', '重量、吸力、滾筒自清潔', '清洗寬度、每小時清洗面積、水箱容量'],
     ],
+    small: {
+      heading: '小店面、工作室、民宿、診所，選家用還是商用？',
+      home: ['不用每天洗，一次充電就洗得完', '以灰塵、腳印為主，沒有油污', '空間小、家具多，機器要常搬動'],
+      business: ['每天都要洗', '洗到一半就要加水、換水或充電', '地面有油污，或人來人往容易髒'],
+    },
   },
   sweepers: {
     heading: '家用和商用掃地機差在哪？',
@@ -37,6 +46,11 @@ const data = {
       ['集塵', '機身內的小集塵盒', '40～155 公升垃圾箱'],
       ['挑選重點', '吸力、避障、自動集塵', '清掃寬度、每小時清掃面積、電池或汽油'],
     ],
+    small: {
+      heading: '小店面、工作室、民宿、診所，選家用還是商用？',
+      home: ['只掃室內，地面平整', '以灰塵、毛髮為主', '一次充電就掃得完'],
+      business: ['門口、騎樓、停車位有砂石或落葉', '每天都要掃，而且面積大', '集塵盒很快就滿，一直要倒'],
+    },
   },
 }[category];
 ---
@@ -68,3 +82,36 @@ const data = {
     </tbody>
   </table>
 </div>
+
+<details class="notes-more">
+  <summary><h3>{data.home}挑選重點</h3></summary>
+  <ul>
+    {homeNeeds[homeKind].map((n) => <li><strong>{n.label}</strong>：{n.tip}。{n.detail}</li>)}
+    {homeBase[homeKind].map((n) => <li><strong>{n.tip}</strong>：{n.detail}</li>)}
+  </ul>
+  {article && <p>規格怎麼看、價格帶怎麼抓，可以看 <a href={article.url}>{article.label}</a>。</p>}
+</details>
+
+<h3>{data.small.heading}</h3>
+<p>這類場地介於兩者之間，看使用頻率和髒污就能判斷。</p>
+<div class="grid gap-4 sm:grid-cols-2">
+  <div class="rounded-field bg-surface p-5">
+    <p class="font-bold text-ink">家用機可以應付</p>
+    <ul class="mt-2">{data.small.home.map((t) => <li>{t}</li>)}</ul>
+  </div>
+  <div class="rounded-field bg-brand-soft p-5">
+    <p class="font-bold text-brand-dark">建議看商用機</p>
+    <ul class="mt-2">{data.small.business.map((t) => <li>{t}</li>)}</ul>
+  </div>
+</div>
+{
+  category === 'scrubbers' ? (
+    <p>
+      商用機可以先看自走式的<a href={p('cb-21')}>CB-21</a>，機身寬 59 公分，走道窄也好推；想自動清潔，看小型機器人<a href={p('mix1')}>MIX1</a>，洗地時約 55 dB。
+    </p>
+  ) : (
+    <p>
+      商用機可以先看電池式的<a href={p('26-b')}>26-B</a>，機身寬 58 公分，沒有廢氣，室內走道也能用；想自動清潔，看小型機器人<a href={p('mix1')}>MIX1</a>，掃地、吸塵、洗地都能做。
+    </p>
+  )
+}

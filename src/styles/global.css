@@ -150,6 +150,12 @@
     font-weight: 700;
     cursor: pointer;
   }
+  .prose-body .notes-more > summary h3 {
+    display: inline;
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+  }
   .prose-body .notes-more[open] { padding-bottom: 1.5rem; }
   .prose-body .notes-more > * + * { margin-top: 1rem; }
   .prose-body .notes-more > * + h3 { margin-top: 2rem; }
