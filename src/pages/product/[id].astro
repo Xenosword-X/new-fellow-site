@@ -10,6 +10,7 @@ import QtyStepper from '../../components/product/QtyStepper.astro';
 import YouTubeLite from '../../components/product/YouTubeLite.astro';
 import HelpCta from '../../components/HelpCta.astro';
 import { isPreview, productionUrl, site, url } from '../../config/site';
+import { videoLd, videos } from '../../data/videos';
 import { categoryById, categoryPath } from '../../data/categories';
 import { pages } from '../../data/pages';
 import { isComparable } from '../../data/compare';
@@ -85,6 +86,7 @@ const productLd = {
   ogImage={p.id}
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(productLd)} />
+  {p.youtube && <script type="application/ld+json" slot="head" set:html={JSON.stringify(videoLd(p.youtube))} />}
 
   <!-- 外層不限寬度：頁內導覽才能一路黏在上方，深色區塊也能滿版；各區塊自己置中 -->
   <div>
@@ -365,7 +367,7 @@ const productLd = {
           <section id="media">
             <h2 class="text-2xl font-bold">{p.youtube ? '影片與型錄' : '型錄下載'}</h2>
             <div class="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-              {p.youtube && <YouTubeLite id={p.youtube} title={`${p.name} 操作影片`} />}
+              {p.youtube && <YouTubeLite id={p.youtube} title={videos[p.youtube].title} />}
               {p.catalogPdf && (
                 <a
                   href={p.catalogPdf}
