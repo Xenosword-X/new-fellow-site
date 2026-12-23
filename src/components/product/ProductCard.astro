@@ -3,7 +3,7 @@
 import { Image, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Icon from '../Icon.astro';
-import { url } from '../../config/site';
+import { site, url } from '../../config/site';
 import { isComparable } from '../../data/compare';
 
 interface Props {
@@ -103,11 +103,19 @@ const compareThumb = isComparable(p.category) ? (await getImage({ src: p.image, 
         </dl>
       )
     }
-    <div class:list={['mt-auto flex items-center justify-between gap-3 pt-5', listOnMobile && 'max-sm:pt-3']}>
-      <span class="text-sm font-bold text-ink-2">來電詢價</span>
+    <div class:list={['mt-auto flex flex-wrap items-center gap-2 pt-5', listOnMobile && 'max-sm:pt-3']}>
+      {/* 撥號按鈕只給手機、平板；桌機的號碼固定在 header，所以卡片不放 */}
+      <a
+        href={`tel:${site.phone.tel}`}
+        class="relative z-10 inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-cta px-2.5 text-sm font-bold whitespace-nowrap text-cta active:bg-hot-bg lg:hidden"
+        aria-label={`來電詢價 ${p.name}`}
+      >
+        <Icon name="phone" size={16} />
+        <span>來電<span class:list={[listOnMobile && 'max-sm:hidden']}>詢價</span></span>
+      </a>
       <button
         type="button"
-        class="relative z-10 inline-flex h-10 items-center gap-1.5 rounded-full bg-brand px-4 text-sm font-bold text-white transition-colors hover:bg-brand-dark data-[added]:bg-brand-dark"
+        class="relative z-10 inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-brand px-3 text-sm font-bold whitespace-nowrap text-white transition-colors hover:bg-brand-dark data-[added]:bg-brand-dark"
         data-add-quote={p.id}
         data-name={p.name}
       >

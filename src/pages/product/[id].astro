@@ -138,7 +138,18 @@ const productLd = {
         <div class="mt-6 rounded-card border border-line p-5">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <span class="text-sm text-muted">價格</span>
-            <span class="text-xl font-bold">來電詢價</span>
+            {
+              isMachine ? (
+                <a href={`tel:${site.phone.tel}`} class="inline-flex items-center gap-2 text-xl font-bold text-cta hover:underline">
+                  <Icon name="phone" size={20} />
+                  <span>
+                    來電 <span class="font-num">{site.phone.display}</span>
+                  </span>
+                </a>
+              ) : (
+                <span class="text-xl font-bold">來電詢價</span>
+              )
+            }
           </div>
           <p class="mt-1 text-[13px] text-muted">報價依機型配備、數量與場地需求而定，加入詢價車可一次詢問多項。</p>
 
