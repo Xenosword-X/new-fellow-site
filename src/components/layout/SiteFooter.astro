@@ -3,7 +3,8 @@ import logo from '../../assets/brand/logo.svg';
 import Icon from '../Icon.astro';
 import { site, siteYear, url } from '../../config/site';
 import { categories, categoryPath } from '../../data/categories';
-import { articles, pages } from '../../data/pages';
+import { guideArticles } from '../../data/articles';
+import { pages } from '../../data/pages';
 
 const year = siteYear;
 ---
@@ -56,8 +57,9 @@ const year = siteYear;
         <li><a href={url(pages.service)} class="hover:text-brand">維修與服務</a></li>
         <li><a href={url(pages.orphan)} class="hover:text-brand">孤兒機檢修</a></li>
         <li><a href={url(pages.about)} class="hover:text-brand">關於飛樂</a></li>
+        <li><a href={url(pages.news)} class="hover:text-brand">最新情報</a></li>
         {
-          articles.map((a) => (
+          guideArticles.map((a) => (
             <li>
               <a href={a.url} class="hover:text-brand">
                 {a.label}

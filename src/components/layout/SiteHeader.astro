@@ -167,6 +167,19 @@ const isCurrent = (path: string) => current === path;
           <Icon name="chevron-right" size={18} class="shrink-0 text-muted" />
         </a>
       </li>
+      <li>
+        <a
+          href={url(pages.news)}
+          aria-current={isCurrent(pages.news) ? 'page' : undefined}
+          class="flex items-center justify-between rounded-field px-3 py-3 hover:bg-surface aria-[current=page]:bg-brand-soft aria-[current=page]:text-brand-dark"
+        >
+          <span>
+            <span class="block font-bold">最新情報</span>
+            <span class="block text-[13px] leading-snug text-muted">洗地機、掃地機的選購與保養文章</span>
+          </span>
+          <Icon name="chevron-right" size={18} class="shrink-0 text-muted" />
+        </a>
+      </li>
     </ul>
     <div class="mt-6 grid gap-2 border-t border-line pt-6">
       <a

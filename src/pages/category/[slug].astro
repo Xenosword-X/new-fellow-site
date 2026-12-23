@@ -8,7 +8,7 @@ import Icon from '../../components/Icon.astro';
 import { categories, categoryPath, type Category } from '../../data/categories';
 import { categoryContent } from '../../data/category-content';
 import { buildFacets, buildSorts, efficiency, facetValues, widthMm } from '../../data/facets';
-import { articles } from '../../data/pages';
+import { guideArticles } from '../../data/articles';
 import BuyingNotes from '../../components/category/BuyingNotes.astro';
 import { productionUrl, site, url } from '../../config/site';
 import { isComparable, MAX_COMPARE } from '../../data/compare';
@@ -30,7 +30,7 @@ const content = categoryContent[category.id];
 const bannerImages = { scrubbers: catScrubbers, sweepers: catSweepers, robots: catRobots, accessories: catAccessories };
 const banner = bannerImages[category.id];
 // 搜情報上對應的選購文章（清潔機器人、配件耗材沒有）
-const article = articles.find((a) => a.category === category.id);
+const article = guideArticles.find((a) => a.topic === category.id);
 const products = (await getCollection('products', (p) => p.data.category === category.id)).sort(
   (a, b) => a.data.sort - b.data.sort,
 );

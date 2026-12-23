@@ -41,6 +41,10 @@ CSS、JS、字型放在 `dist/assets/`，檔名每次建置都會變，所以每
 
 第一次使用前要在 GitHub 設定一次：`new-fellow-site` → Settings → Pages → Build and deployment → Source 選 **GitHub Actions**。設定後到 Actions 分頁，把失敗的「Deploy preview」重新執行（Re-run all jobs）。
 
+## 新增最新情報文章
+
+在 `src/data/articles.ts` 的 `list` 加一筆（主題、日期、標題、摘要、網址），「最新情報」頁會依日期自動排序。照片 `image` 不填就用該主題的預設照片。只有主推文章才填 `label`：會同時出現在首頁、頁尾和對應的分類頁，每個主題留一篇。
+
 ## 詢價車（不寄信）
 
 詢價車不寄信，也沒有後端。清單存在瀏覽器的 localStorage，最後一步「產生詢價單」只在畫面上整理出機型、數量與場地需求，讓客人看著詢價單來電；另外可以複製、用 LINE 傳送或列印。程式在 `src/pages/quote.astro` 和 `src/scripts/quote-sheet.ts`。
