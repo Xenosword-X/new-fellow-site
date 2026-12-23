@@ -13,6 +13,8 @@ import BuyingNotes from '../../components/category/BuyingNotes.astro';
 import { productionUrl, site, url } from '../../config/site';
 import { isComparable, MAX_COMPARE } from '../../data/compare';
 import { Image } from 'astro:assets';
+import Selector from '../../components/selector/Selector.astro';
+import SelectorResult from '../../components/selector/SelectorResult.astro';
 import HomeOrBusiness from '../../components/category/HomeOrBusiness.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import HelpCta from '../../components/HelpCta.astro';
@@ -36,6 +38,8 @@ const products = (await getCollection('products', (p) => p.data.category === cat
   (a, b) => a.data.sort - b.data.sort,
 );
 const data = products.map((p) => p.data);
+// 選機小幫手只放在洗地機、掃地機
+const hasSelector = category.id === 'scrubbers' || category.id === 'sweepers';
 // 4 款以下（清潔機器人）一眼看得完，不放篩選，只留排序
 const facets = data.length > 4 ? buildFacets(category.id, data) : [];
 const sorts = buildSorts(data);
@@ -89,7 +93,7 @@ const faqLd = {
           <h1 class="text-3xl font-bold tracking-tight sm:text-[2.75rem] sm:leading-tight">{category.name}</h1>
           <p class="mt-3 leading-relaxed text-ink-2">{content.intro}</p>
           <a href="#how-to" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand hover:underline">
-            不知道怎麼挑？看{content.howTo.heading.replace(/？$/, '')} <Icon name="chevron-down" size={16} />
+            {hasSelector ? '不知道怎麼挑？用選機小幫手' : `不知道怎麼挑？看${content.howTo.heading.replace(/？$/, '')}`} <Icon name="chevron-down" size={16} />
           </a>
         </div>
       </div>
@@ -270,9 +274,18 @@ const faqLd = {
       </div>
     </div>
 
-    <section class="mt-20 max-w-[860px]" aria-labelledby="how-to">
+    <section class="mt-20" aria-labelledby="how-to">
       <h2 id="how-to" class="scroll-mt-24 text-2xl font-bold sm:text-3xl">{content.howTo.heading}</h2>
-      <div class="prose-body mt-4">
+      {
+        hasSelector && (
+          <>
+            <p class="mt-3 leading-relaxed text-ink-2">回答幾個問題，就知道該先看哪幾台。</p>
+            <Selector class="mt-5 max-w-[860px]" />
+            <SelectorResult class="mt-5" />
+          </>
+        )
+      }
+      <div class:list={['prose-body max-w-[860px]', hasSelector ? 'mt-10' : 'mt-4']}>
         {(category.id === 'scrubbers' || category.id === 'sweepers') && <HomeOrBusiness category={category.id} article={article} />}
         {content.howTo.subheading && <h3>{content.howTo.subheading}</h3>}
         {content.howTo.paragraphs.map((t) => <p>{t}</p>)}
@@ -280,7 +293,7 @@ const faqLd = {
       </div>
       {
         article && (
-          <div class="mt-8">
+          <div class="mt-8 max-w-[860px]">
             <ArticleCard article={article} />
           </div>
         )

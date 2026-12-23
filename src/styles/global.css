@@ -137,6 +137,24 @@
     font-size: 14px;
     line-height: 1.65;
   }
+  /* 收合的詳細比較表 */
+  .prose-body .notes-more {
+    margin-top: 2rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    padding: 0 1.25rem;
+  }
+  .prose-body .notes-more > summary {
+    padding: 1rem 0;
+    color: var(--color-brand);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .prose-body .notes-more[open] { padding-bottom: 1.5rem; }
+  .prose-body .notes-more > * + * { margin-top: 1rem; }
+  .prose-body .notes-more > * + h3 { margin-top: 2rem; }
+  .prose-body .notes-more > summary + h3 { margin-top: 0.5rem; }
+  .prose-body .notes-more > h3 + * { margin-top: 0.75rem; }
   /* 欄位少的表格：手機不用左右滑 */
   .prose-body .table-fit table { min-width: 0; }
   .prose-body th {

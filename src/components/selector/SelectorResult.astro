@@ -1,0 +1,42 @@
+---
+// 選機小幫手的結果區，內容由 Selector.astro 的程式填入。
+import Icon from '../Icon.astro';
+import { site, url } from '../../config/site';
+import { pages } from '../../data/pages';
+
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<section id="selector-result" class:list={['scroll-mt-24 outline-none', className]} aria-labelledby="selector-result-title" tabindex="-1" hidden>
+  <div class="rounded-panel border border-line bg-white p-5 sm:p-8">
+    <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
+      <p id="selector-result-title" class="text-xl leading-snug font-bold sm:text-2xl" data-title></p>
+      <button type="button" class="inline-flex h-9 items-center text-sm font-bold text-brand hover:underline" data-restart>重新選</button>
+    </div>
+    <p class="mt-1.5 leading-relaxed text-ink-2" data-note></p>
+
+    <div data-machines>
+      <ul class="mt-5 grid gap-4 md:data-[count='2']:grid-cols-2 md:data-[count='3']:grid-cols-3" data-list></ul>
+      <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a href={`tel:${site.phone.tel}`} class="inline-flex h-12 items-center gap-2 rounded-full bg-cta px-6 font-bold text-white max-sm:w-full max-sm:justify-center">
+          <Icon name="phone" size={18} /> 來電詢價 <span class="font-num">{site.phone.display}</span>
+        </a>
+        <a href="#" class="text-sm font-bold text-brand hover:underline" data-compare>比較這幾台的規格</a>
+        <a href={url(pages.demo)} class="text-sm font-bold text-brand hover:underline">免費到府試機</a>
+      </div>
+      <p class="mt-4 text-[13px] leading-relaxed text-muted">
+        依清潔效率與機型類型建議先看這幾台。實際適用機型會依地坪材質、通道寬度與髒污狀況而定，業務可到現場評估。
+      </p>
+    </div>
+
+    <div data-home hidden>
+      <ul class="mt-5 grid gap-3 md:grid-cols-2" data-tips></ul>
+      <a href="#" class="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-brand px-6 font-bold text-white hover:bg-brand-dark max-sm:w-full max-sm:justify-center" data-article>
+        <Icon name="book" size={18} /> <span data-article-title></span>
+      </a>
+    </div>
+  </div>
+</section>

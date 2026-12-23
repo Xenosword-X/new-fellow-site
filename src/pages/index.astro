@@ -6,8 +6,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import ProductCard from '../components/product/ProductCard.astro';
-import QuickFinder from '../components/home/QuickFinder.astro';
-import FinderResult from '../components/home/FinderResult.astro';
+import Selector from '../components/selector/Selector.astro';
+import SelectorResult from '../components/selector/SelectorResult.astro';
 import { site, url } from '../config/site';
 import { categories, categoryPath, type CategoryId } from '../data/categories';
 import { guideArticles } from '../data/articles';
@@ -94,14 +94,14 @@ const description =
             工廠、倉儲、停車場、賣場、醫院都適用。選好機型加入詢價車，業務協助報價與到府試機。
           </p>
           <div class="mt-7">
-            <QuickFinder />
+            <Selector />
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <FinderResult />
+  <SelectorResult class="mx-auto mt-6 max-w-site px-4 sm:px-8" />
 
   <div class="mx-auto grid max-w-site grid-cols-1 gap-20 px-4 pt-16 pb-20 sm:px-8 sm:pt-20 lg:gap-24">
     <!-- 客戶 -->

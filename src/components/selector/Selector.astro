@@ -1,0 +1,301 @@
+---
+// 選機小幫手：一次問一題，答完在 SelectorResult 列出機型（商用）或挑選條件（住家）。
+// 問題與規則在 src/data/selector.ts。同一頁只能放一個，並且要搭配一個 <SelectorResult />。
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { site, url } from '../../config/site';
+import { typeLabel } from '../../data/categories';
+import { guideArticles } from '../../data/articles';
+import { homeKinds, machines, places, reasons } from '../../data/selector';
+import { selectorIcon } from '../../data/selector-icons';
+
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+
+const ids = new Set(Object.values(machines).flatMap((byOp) => Object.values(byOp).flatMap((byArea) => Object.values(byArea).flat())));
+const products = await getCollection('products', (p) => ids.has(p.data.id));
+const catalog: Record<string, { name: string; url: string; img: string; type: string; category: string; specs: string[]; why: string }> = {};
+for (const { data } of products) {
+  const thumb = await getImage({ src: data.image, width: 320, format: 'webp' });
+  catalog[data.id] = {
+    name: data.name,
+    url: url(`product/${data.id}.html`),
+    img: thumb.src,
+    type: typeLabel(data.category, data.type),
+    category: data.category,
+    specs: data.keySpecs.slice(0, 2).map((s) => `${s.label} ${s.value}`),
+    why: reasons[data.id],
+  };
+}
+for (const id of ids) if (!catalog[id]?.why) throw new Error(`selector.ts 的產品代號不存在，或沒有寫推薦理由：${id}`);
+const articles = Object.fromEntries(
+  homeKinds.map((k) => {
+    const a = guideArticles.find((x) => x.topic === k.topic);
+    return [k.id, a ? { title: a.label, url: a.url } : null];
+  }),
+);
+// 手機：圖示在左、文字在右；平板以上：圖示在上的方塊
+const optionCls =
+  'group flex min-h-14 w-full items-center gap-2.5 rounded-field border-[1.5px] border-field bg-white px-3 py-2 text-left text-[15px] leading-snug font-bold text-ink transition-colors hover:border-brand not-aria-pressed:hover:bg-brand-soft max-sm:last:odd:col-span-2 sm:min-h-[104px] sm:flex-col sm:justify-center sm:gap-2 sm:px-2 sm:text-center aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white';
+const iconCls = 'flex size-8 shrink-0 items-center justify-center text-brand group-aria-pressed:text-white sm:size-9';
+const photoCls = 'flex h-10 w-11 shrink-0 items-center justify-center rounded-[8px] bg-white sm:h-16 sm:w-20';
+---
+
+<div id="selector" class:list={['flex scroll-mt-28 flex-col rounded-card border border-line bg-white p-5 shadow-soft sm:p-6', className]} role="group" aria-labelledby="selector-title">
+  <div class="flex items-center justify-between gap-3">
+    <p id="selector-title" class="flex items-center gap-2 text-sm font-bold text-brand">
+      <Icon name="search" size={18} /> 選機小幫手
+    </p>
+    <p class="text-[13px] text-muted" data-progress>第 1 題</p>
+  </div>
+  <p class="mt-3 text-xl leading-snug font-bold outline-none" tabindex="-1" data-question>要清潔哪裡？</p>
+  <p class="mt-1 text-sm text-muted" data-hint hidden></p>
+  <div
+    class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:data-[count='2']:grid-cols-2 sm:data-[count='4']:grid-cols-4 sm:data-[count='5']:grid-cols-6 sm:data-[count='7']:grid-cols-4 sm:data-[count='5']:[&>*]:col-span-2 sm:data-[count='5']:[&>:nth-child(n+4)]:col-span-3 sm:data-[count='7']:[&>:last-child]:col-span-2"
+    data-options
+    data-count={places.length}
+  >
+    {
+      places.map((p) => (
+        <button type="button" class={optionCls} data-value={p.id}>
+          <span class={iconCls} set:html={selectorIcon(p.id)} />
+          <span>{p.label}</span>
+        </button>
+      ))
+    }
+  </div>
+  <div class="mt-auto flex items-center justify-between gap-3 pt-4" data-nav hidden>
+    <button type="button" class="-ml-2 inline-flex h-11 items-center px-2 text-sm font-bold text-brand hover:underline" data-back>上一題</button>
+    <button type="button" class="inline-flex h-11 items-center rounded-full bg-brand px-6 text-sm font-bold text-white hover:bg-brand-dark" data-done hidden>看挑選條件</button>
+  </div>
+  <noscript>
+    <p class="mt-4 text-sm text-ink-2">選機小幫手需要開啟 JavaScript。也可以直接來電 <a href={`tel:${site.phone.tel}`} class="font-bold text-cta">{site.phone.display}</a>。</p>
+  </noscript>
+</div>
+
+<script type="application/json" id="selector-data" set:html={JSON.stringify({ catalog, articles, compareUrl: url('compare.html') })} />
+
+<template id="selector-option"><button type="button" class={optionCls}><span class={iconCls} data-icon></span><span data-text></span></button></template>
+<template id="selector-photo"><span class={photoCls}><img alt="" width="80" height="64" class="size-full object-contain" /></span></template>
+<template id="selector-card">
+  <li class="flex gap-4 rounded-card border border-line bg-white p-4 md:flex-col">
+    <div class="size-24 shrink-0 overflow-hidden rounded-field bg-surface md:h-40 md:w-full">
+      <img data-img alt="" width="160" height="160" class="size-full object-contain p-2 mix-blend-multiply" />
+    </div>
+    <div class="flex min-w-0 flex-1 flex-col">
+      <p data-type class="text-xs font-bold text-brand"></p>
+      <a data-link class="mt-0.5 text-[17px] leading-snug font-bold hover:text-brand"></a>
+      <p data-why class="mt-1.5 text-[15px] leading-relaxed text-ink-2"></p>
+      <ul data-specs class="mt-1.5 mb-3 text-[13px] leading-relaxed text-muted"></ul>
+      <button
+        type="button"
+        class="mt-auto inline-flex h-10 w-fit items-center self-start rounded-full border-[1.5px] border-brand px-4 text-sm font-bold text-brand transition-colors hover:bg-brand hover:text-white"
+        data-add><span data-label>加入詢價</span></button>
+    </div>
+  </li>
+</template>
+<template id="selector-tip">
+  <li class="flex gap-3 rounded-field bg-surface p-4">
+    <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-white"><Icon name="check" size={14} /></span>
+    <div>
+      <p data-tip class="font-bold"></p>
+      <p data-detail class="mt-0.5 text-[15px] leading-relaxed text-ink-2"></p>
+    </div>
+  </li>
+</template>
+
+<script>
+  import {
+    areas, availableOps, dirts, homeBase, homeKinds, homeNeeds, places, recommend, resultNote,
+    type Answers, type HomeKind,
+  } from '../../data/selector';
+
+  import { selectorIcon } from '../../data/selector-icons';
+
+  // 「想怎麼操作」用實際機台照片，看圖就懂差別
+  const opPhotos: Record<string, string> = { walk: 'cb-21d', ride: 'db660', auto: 'sc50' };
+
+  type Item = { name: string; url: string; img: string; type: string; category: string; specs: string[]; why: string };
+  const data = JSON.parse(document.getElementById('selector-data')!.textContent!) as {
+    catalog: Record<string, Item>;
+    articles: Record<string, { title: string; url: string } | null>;
+    compareUrl: string;
+  };
+  const root = document.getElementById('selector')!;
+  const result = document.getElementById('selector-result')!;
+  const $ = <T extends HTMLElement>(sel: string, from: ParentNode = root) => from.querySelector<T>(sel)!;
+  const clone = (id: string) =>
+    (document.getElementById(id) as HTMLTemplateElement).content.firstElementChild!.cloneNode(true) as HTMLElement;
+
+  type Option = { id: string; label: string };
+  type Step = { key: string; question: string; hint?: string; options: Option[]; multi?: boolean };
+
+  let answers: Record<string, string> = {};
+  let needs: string[] = [];
+  let step = 0;
+
+  /** 依目前的回答排出題目；住家和戶外的題目比較少 */
+  function steps(): Step[] {
+    const list: Step[] = [{ key: 'place', question: '要清潔哪裡？', options: [...places] }];
+    if (answers.place === 'home') {
+      list.push({ key: 'homeKind', question: '想怎麼清？', options: homeKinds });
+      const kind = answers.homeKind as HomeKind | undefined;
+      list.push({ key: 'needs', question: '家裡有哪些狀況？', hint: '可以複選，都沒有就直接看結果', options: kind ? homeNeeds[kind] : [], multi: true });
+      return list;
+    }
+    if (answers.place !== 'outdoor') list.push({ key: 'dirt', question: '地上主要是什麼？', options: [...dirts] });
+    list.push({ key: 'area', question: '每次要清多大？', hint: '1 坪約 3.3 平方公尺，抓大概就好', options: [...areas] });
+    list.push({
+      key: 'op',
+      question: '想怎麼操作？',
+      options: answers.area ? [...availableOps(commercial()), { id: 'any', label: '不確定，都看看' }] : [],
+    });
+    return list;
+  }
+  /** 乾掃的場地放掃地機照片，其他放洗地機 */
+  const sweepPhotos: Record<string, string> = { walk: '36-b', ride: 'd-36b', auto: 'sc50' };
+  const photoFor = (op: string) =>
+    answers.place === 'outdoor' && op === 'auto' ? 's100-n' : answers.place === 'outdoor' || answers.dirt === 'dry' ? sweepPhotos[op] : opPhotos[op];
+  const commercial = () => ({ dirt: 'dry', ...answers }) as unknown as Answers;
+
+  function render() {
+    // 換題時卡片不要忽高忽低
+    root.style.minHeight = `${root.offsetHeight}px`;
+    const all = steps();
+    const s = all[step];
+    // 第一題還不知道總題數（住家和商用不同），只寫第 1 題
+    $('[data-progress]').textContent = step === 0 ? '第 1 題' : `第 ${step + 1} 題，共 ${all.length} 題`;
+    $('[data-question]').textContent = s.question;
+    const hint = $('[data-hint]');
+    hint.textContent = s.hint ?? '';
+    hint.hidden = !s.hint;
+    const box = $('[data-options]');
+    box.dataset.count = String(s.options.length);
+    box.replaceChildren(
+      ...s.options.map((o) => {
+        const b = clone('selector-option') as HTMLButtonElement;
+        $('[data-text]', b).textContent = o.label;
+        const icon = $('[data-icon]', b);
+        const photo = s.key === 'op' && data.catalog[photoFor(o.id)];
+        if (photo) {
+          const pic = clone('selector-photo');
+          pic.querySelector('img')!.src = photo.img;
+          icon.replaceWith(pic);
+        } else icon.innerHTML = selectorIcon(o.id);
+        b.dataset.value = o.id;
+        const chosen = s.multi ? needs.includes(o.id) : answers[s.key] === o.id;
+        if (s.multi || chosen) b.setAttribute('aria-pressed', String(chosen));
+        return b;
+      }),
+    );
+    $('[data-nav]').hidden = step === 0;
+    $('[data-done]').hidden = !s.multi;
+    $('[data-question]').focus({ preventScroll: true });
+  }
+
+  $('[data-options]').addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('button[data-value]');
+    if (!b) return;
+    const s = steps()[step];
+    const value = b.dataset.value!;
+    if (s.multi) {
+      needs = needs.includes(value) ? needs.filter((n) => n !== value) : [...needs, value];
+      b.setAttribute('aria-pressed', String(needs.includes(value)));
+      return;
+    }
+    // 改了前面的答案，後面的題目可能不同，要重答
+    if (answers[s.key] !== value) {
+      const keep = steps().slice(0, step).map((x) => x.key);
+      answers = Object.fromEntries(Object.entries(answers).filter(([k]) => keep.includes(k)));
+      answers[s.key] = value;
+      needs = [];
+    }
+    result.hidden = true;
+    if (step === steps().length - 1) return showMachines();
+    step++;
+    render();
+  });
+  $('[data-back]').addEventListener('click', () => {
+    step--;
+    result.hidden = true;
+    render();
+  });
+  $('[data-done]').addEventListener('click', showHome);
+  $('[data-restart]', result).addEventListener('click', () => {
+    answers = {};
+    needs = [];
+    step = 0;
+    result.hidden = true;
+    render();
+    root.scrollIntoView({ block: 'center' });
+  });
+
+  function open(title: string, note: string, home: boolean) {
+    $('[data-title]', result).textContent = title;
+    $('[data-note]', result).textContent = note;
+    $('[data-machines]', result).hidden = home;
+    $('[data-home]', result).hidden = !home;
+    result.hidden = false;
+    result.scrollIntoView({ block: 'start' });
+    result.focus({ preventScroll: true });
+  }
+
+  function showMachines() {
+    const a = commercial();
+    const ids = recommend(a);
+    const list = $('[data-list]', result);
+    list.dataset.count = String(ids.length);
+    list.replaceChildren(
+      ...ids.map((id) => {
+        const p = data.catalog[id];
+        const li = clone('selector-card');
+        $<HTMLImageElement>('[data-img]', li).src = p.img;
+        $('[data-type]', li).textContent = p.type;
+        const link = $<HTMLAnchorElement>('[data-link]', li);
+        link.href = p.url;
+        link.textContent = p.name;
+        $('[data-why]', li).textContent = p.why;
+        $('[data-specs]', li).replaceChildren(
+          ...p.specs.map((x) => Object.assign(document.createElement('li'), { textContent: x })),
+        );
+        const add = $('[data-add]', li);
+        add.dataset.addQuote = id;
+        add.dataset.name = p.name;
+        add.setAttribute('aria-label', `把 ${p.name} 加入詢價車`);
+        return li;
+      }),
+    );
+    // 比較頁只能比同一類的機型
+    const compare = $<HTMLAnchorElement>('[data-compare]', result);
+    compare.hidden = ids.length < 2 || new Set(ids.map((id) => data.catalog[id].category)).size > 1;
+    compare.href = `${data.compareUrl}?ids=${ids.join(',')}`;
+    const place = places.find((x) => x.id === a.place)!.label;
+    const area = areas.find((x) => x.id === a.area)!.label;
+    open(`${place}，${area}：先看這 ${ids.length} 台`, resultNote(a), false);
+  }
+
+  function showHome() {
+    const kind = answers.homeKind as HomeKind;
+    const picked = homeNeeds[kind].filter((n) => needs.includes(n.id));
+    $('[data-tips]', result).replaceChildren(
+      ...[...picked, ...homeBase[kind]].map((n) => {
+        const li = clone('selector-tip');
+        $('[data-tip]', li).textContent = n.tip;
+        $('[data-detail]', li).textContent = n.detail;
+        return li;
+      }),
+    );
+    const link = $<HTMLAnchorElement>('[data-article]', result);
+    const article = data.articles[kind];
+    link.hidden = !article;
+    if (article) {
+      link.href = article.url;
+      $('[data-article-title]', link).textContent = `看 ${article.title}`;
+    }
+    const name = homeKinds.find((k) => k.id === kind)!.name;
+    open(`挑${name}，先看這 ${picked.length + homeBase[kind].length} 點`, '飛樂做的是商用機，沒有賣家用機型。這裡整理挑選條件，讓您到其他通路選購時參考。', true);
+  }
+</script>
