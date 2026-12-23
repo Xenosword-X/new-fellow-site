@@ -21,7 +21,7 @@ const isCurrent = (path: string) => current === path;
 </a>
 
 <header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
-  <div class="mx-auto flex h-16 max-w-site items-center gap-2 px-2 sm:px-8 lg:h-[76px] lg:gap-4 xl:gap-8">
+  <div class="mx-auto flex h-16 max-w-site items-center gap-2 px-2 sm:px-8 lg:h-[76px] lg:gap-4 xl:gap-6">
     <button
       type="button"
       class="flex size-11 items-center justify-center rounded-full hover:bg-surface lg:hidden"
@@ -68,6 +68,16 @@ const isCurrent = (path: string) => current === path;
             class="rounded-full px-2.5 py-2 transition-colors xl:px-3.5 hover:bg-surface hover:text-brand aria-[current=page]:text-brand"
           >
             關於飛樂
+          </a>
+        </li>
+        {/* 1024–1279px 放不下，只在 xl 以上顯示；其他寬度從首頁、頁尾、手機選單進入 */}
+        <li class="hidden xl:block">
+          <a
+            href={url(pages.news)}
+            aria-current={isCurrent(pages.news) ? 'page' : undefined}
+            class="rounded-full px-2.5 py-2 transition-colors xl:px-3.5 hover:bg-surface hover:text-brand aria-[current=page]:text-brand"
+          >
+            最新情報
           </a>
         </li>
       </ul>
