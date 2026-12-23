@@ -13,13 +13,6 @@ const { current = '' } = Astro.props;
 const isCurrent = (path: string) => current === path;
 ---
 
-<a
-  href={url(pages.demo)}
-  class="block bg-brand-soft px-4 py-2 text-center text-sm font-bold text-brand-dark transition-colors hover:bg-highlight"
->
-  免費到府試機，在您的場地實際操作再決定 <span aria-hidden="true">→</span>
-</a>
-
 <header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
   <div class="mx-auto flex h-16 max-w-site items-center gap-2 px-2 sm:px-8 lg:h-[76px] lg:gap-4 xl:gap-6">
     <button
