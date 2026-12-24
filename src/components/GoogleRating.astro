@@ -22,7 +22,7 @@ const star = 'M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 
   <div class="flex items-center gap-5 sm:gap-6">
     <p class="font-num text-6xl leading-none font-extrabold sm:text-7xl" aria-hidden="true">{rating.toFixed(1)}</p>
     <div>
-      <h3 class="text-lg font-bold sm:text-xl">Google 評論</h3>
+      <h3 class="text-lg font-bold sm:text-xl">來自客戶的好評</h3>
       <div class="relative mt-1.5 w-fit" role="img" aria-label={`${rating} 顆星，滿分 5 顆星`}>
         <div class="flex text-field">
           {[1, 2, 3, 4, 5].map(() => <svg viewBox="0 0 24 24" class="size-6 shrink-0 fill-current" aria-hidden="true"><path d={star} /></svg>)}
@@ -31,7 +31,7 @@ const star = 'M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 
           {[1, 2, 3, 4, 5].map(() => <svg viewBox="0 0 24 24" class="size-6 shrink-0 fill-current" aria-hidden="true"><path d={star} /></svg>)}
         </div>
       </div>
-      <p class="mt-1.5 text-sm text-muted">{count} 則評論，{year} 年 {month} 月</p>
+      <p class="mt-1.5 text-sm text-muted">{count} 則 Google 評論，<span class="inline-block">{year} 年 {month} 月</span></p>
     </div>
   </div>
   <a
