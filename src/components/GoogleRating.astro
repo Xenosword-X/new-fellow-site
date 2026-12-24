@@ -1,0 +1,45 @@
+---
+// Google 評論的星數與評論數。數字在 src/data/google-reviews.ts。
+import Icon from './Icon.astro';
+import { googleReviews } from '../data/google-reviews';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const { rating, count, checked, url } = googleReviews;
+const [year, month] = checked.split('-').map(Number);
+const star = 'M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z';
+---
+
+<div
+  class:list={[
+    'flex flex-col gap-5 rounded-card bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:px-8',
+    className,
+  ]}
+>
+  <div class="flex items-center gap-5 sm:gap-6">
+    <p class="font-num text-6xl leading-none font-extrabold sm:text-7xl" aria-hidden="true">{rating.toFixed(1)}</p>
+    <div>
+      <h3 class="text-lg font-bold sm:text-xl">Google 評論</h3>
+      <div class="relative mt-1.5 w-fit" role="img" aria-label={`${rating} 顆星，滿分 5 顆星`}>
+        <div class="flex text-field">
+          {[1, 2, 3, 4, 5].map(() => <svg viewBox="0 0 24 24" class="size-6 shrink-0 fill-current" aria-hidden="true"><path d={star} /></svg>)}
+        </div>
+        <div class="absolute inset-y-0 left-0 flex overflow-hidden text-[#f5a800]" style={`width:${(rating / 5) * 100}%`}>
+          {[1, 2, 3, 4, 5].map(() => <svg viewBox="0 0 24 24" class="size-6 shrink-0 fill-current" aria-hidden="true"><path d={star} /></svg>)}
+        </div>
+      </div>
+      <p class="mt-1.5 text-sm text-muted">{count} 則評論，{year} 年 {month} 月</p>
+    </div>
+  </div>
+  <a
+    href={url}
+    target="_blank"
+    rel="noopener"
+    class="inline-flex h-12 shrink-0 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-brand bg-white px-6 font-bold text-brand transition-colors hover:bg-brand hover:text-white"
+  >
+    看全部評論 <Icon name="arrow-right" size={16} />
+  </a>
+</div>
