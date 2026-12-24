@@ -15,6 +15,8 @@ export const pages = {
   news: 'news.html',
   /** 關於飛樂頁的服務據點段落 */
   locations: 'about.html#locations',
+  /** 服務頁的維修與服務據點段落 */
+  repair: 'service.html#repair',
   /** 服務頁的孤兒機檢修段落 */
   orphan: 'service.html#orphan',
 };

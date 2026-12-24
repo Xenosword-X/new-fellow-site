@@ -85,6 +85,7 @@ const compareThumb = isComparable(p.category) ? (await getImage({ src: p.image, 
     <Heading class="text-lg leading-snug font-bold">
       <a href={href} class="after:absolute after:inset-0 hover:text-brand">{p.name}</a>
     </Heading>
+    {p.tagline && <p class:list={['mt-1.5 text-sm leading-relaxed text-ink-2', listOnMobile && 'max-sm:mt-1 max-sm:text-[13px] max-sm:leading-snug']}>{p.tagline}</p>}
     {
       p.keySpecs.length > 0 && (
         <dl

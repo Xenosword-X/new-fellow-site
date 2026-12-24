@@ -1,0 +1,81 @@
+---
+// 分類頁最後的「買了之後」：這類機器用的耗材、維修據點、孤兒機檢修。洗地機、掃地機共用。
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Icon from '../Icon.astro';
+import { url } from '../../config/site';
+import { pages } from '../../data/pages';
+import { categoryById, categoryPath } from '../../data/categories';
+
+interface Props {
+  category: 'scrubbers' | 'sweepers';
+}
+const { category } = Astro.props;
+const name = categoryById(category).name;
+const parts = (await getCollection('products', (p) => p.data.type === `${name}耗材`)).sort(
+  (a, b) => a.data.sort - b.data.sort,
+);
+const services = [
+  {
+    icon: 'wrench' as const,
+    title: '保固與維修',
+    text: '機台保固 365 天，台北、台中、台南都有據點，由飛樂的技術人員檢修。',
+    link: '看維修據點',
+    href: url(pages.repair),
+  },
+  {
+    icon: 'shield' as const,
+    title: '別家買的，也能問',
+    text: `代理商停業、找不到人修的${name}，飛樂不限品牌協助檢修。能否修復要看機況與零件。`,
+    link: '看孤兒機檢修',
+    href: url(pages.orphan),
+  },
+];
+---
+
+<section class="mt-16" aria-labelledby="after">
+  <h2 id="after" class="text-2xl font-bold sm:text-3xl">買了之後：耗材與維修</h2>
+  <div class="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-8">
+    <div class="rounded-card bg-surface p-5 sm:p-6">
+      <h3 class="text-lg font-bold">{name}常用耗材</h3>
+      <p class="mt-1 text-sm text-ink-2">台灣供應，詢價時告訴我們機型就能確認尺寸。</p>
+      <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {
+          parts.map((c) => (
+            <li>
+              <a
+                href={url(`product/${c.data.id}.html`)}
+                class="flex h-full flex-col items-center rounded-field bg-white p-3 text-center text-sm leading-snug font-bold hover:text-brand"
+              >
+                <Image src={c.data.image} alt="" width={200} class="mb-2 size-24 object-contain" />
+                {c.data.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href={url(categoryPath(categoryById('accessories')))}
+        class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand hover:underline"
+      >
+        看全部配件耗材 <Icon name="chevron-right" size={16} />
+      </a>
+    </div>
+    <ul class="divide-y divide-line border-y border-line lg:self-center">
+      {
+        services.map((s) => (
+          <li class="flex gap-4 py-6">
+            <Icon name={s.icon} size={24} class="mt-0.5 shrink-0 text-brand" />
+            <div>
+              <h3 class="text-lg font-bold">{s.title}</h3>
+              <p class="mt-1 leading-relaxed text-ink-2">{s.text}</p>
+              <a href={s.href} class="mt-2 inline-flex items-center gap-1 text-sm font-bold text-brand hover:underline">
+                {s.link} <Icon name="chevron-right" size={16} />
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -1,7 +1,8 @@
 // 分類頁的篩選與排序。篩選條件全部從產品規格算出來，不另外人工標記：
-// 類型、動力、寬度級距。某個條件在分類裡只有一種值（例如洗地機全部是電池式）就不顯示。
+// 場地面積、類型、動力、寬度級距。面積沿用選機小幫手的規則（selector.ts），兩邊建議才會一致。某個條件在分類裡只有一種值（例如洗地機全部是電池式）就不顯示。
 import type { CollectionEntry } from 'astro:content';
 import type { CategoryId } from './categories';
+import { areas, machines, type Area } from './selector';
 
 type Product = CollectionEntry<'products'>['data'];
 
@@ -12,8 +13,10 @@ export interface FacetOption {
 }
 export interface Facet {
   /** 網址參數與 data 屬性的名稱 */
-  key: 'type' | 'power' | 'width';
+  key: 'area' | 'type' | 'power' | 'width';
   label: string;
+  /** 標題下方的小字說明 */
+  hint?: string;
   options: FacetOption[];
 }
 export interface SortOption {
@@ -69,9 +72,21 @@ export function widthBucket(category: CategoryId, p: Product): string | null {
   return buckets.find((b) => w < b.max)!.id;
 }
 
-/** 卡片上的篩選屬性 */
+/** 小幫手每種面積只列前幾台，篩選要列出所有適合的：DB-33 每小時約 1,450 坪，500～2,000 坪也用得上 */
+const extraAreas: Record<string, Area[]> = { 'db-33': ['m'] };
+
+/** 適合的場地面積，一台可以有好幾級：小幫手在這個面積會推薦的機型就算適合 */
+export function areasFor(id: string): Area[] {
+  const tables = Object.values(machines).flatMap((ops) => Object.values(ops));
+  return areas
+    .map((a) => a.id)
+    .filter((a) => extraAreas[id]?.includes(a) || tables.some((t) => t[a].includes(id)));
+}
+
+/** 卡片上的篩選屬性。面積可能有多個值，用空格隔開 */
 export function facetValues(category: CategoryId, p: Product) {
   return {
+    area: areasFor(p.id).join(' '),
     type: p.type,
     power: p.power ?? '',
     width: widthBucket(category, p) ?? '',
@@ -91,6 +106,13 @@ export function buildFacets(category: CategoryId, products: Product[]): Facet[] 
   };
 
   const facets: Facet[] = [];
+
+  const areaOptions = areas
+    .map((a) => ({ value: a.id, label: a.label, count: products.filter((p) => areasFor(p.id).includes(a.id)).length }))
+    .filter((o) => o.count > 0);
+  if (areaOptions.length > 1) {
+    facets.push({ key: 'area', label: '場地面積', hint: '粗估參考，實際依現場評估', options: areaOptions });
+  }
 
   const types = count((p) => p.type);
   if (types.size > 1) {

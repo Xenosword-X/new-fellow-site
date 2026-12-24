@@ -17,6 +17,7 @@ import Selector from '../../components/selector/Selector.astro';
 import SelectorResult from '../../components/selector/SelectorResult.astro';
 import HomeOrBusiness from '../../components/category/HomeOrBusiness.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
+import AfterPurchase from '../../components/category/AfterPurchase.astro';
 import HelpCta from '../../components/HelpCta.astro';
 import catScrubbers from '../../assets/home/cat-scrubbers.jpg';
 import catSweepers from '../../assets/home/cat-sweepers.jpg';
@@ -137,7 +138,10 @@ const faqLd = {
               <div class="min-h-0 overflow-y-auto px-5 py-2">
                 {facets.map((f) => (
                   <fieldset class="border-b border-line py-4 last:border-b-0">
-                    <legend class="float-left mb-2 w-full text-sm font-bold text-ink">{f.label}</legend>
+                    <legend class="float-left mb-2 w-full text-sm font-bold text-ink">
+                      {f.label}
+                      {f.hint && <span class="mt-0.5 block text-xs font-normal text-muted">{f.hint}</span>}
+                    </legend>
                     <div class="clear-both grid gap-1">
                       {f.options.map((o) => (
                         <label class="flex cursor-pointer items-center gap-3 rounded-field px-2 py-2 hover:bg-surface has-[:disabled]:cursor-default has-[:disabled]:opacity-45">
@@ -245,6 +249,7 @@ const faqLd = {
               return (
                 <div
                   data-product
+                  data-area={f.area}
                   data-type={f.type}
                   data-power={f.power}
                   data-width={f.width}
@@ -316,6 +321,8 @@ const faqLd = {
         }
       </div>
     </section>
+
+    {(category.id === 'scrubbers' || category.id === 'sweepers') && <AfterPurchase category={category.id} />}
   </div>
 
   <HelpCta />
@@ -346,9 +353,11 @@ const faqLd = {
       for (const k of keys) map.set(k, new Set(boxes.filter((b) => b.name === k && b.checked).map((b) => b.value)));
       return map;
     };
+    // 一台機器同一個條件可能有好幾個值（場地面積），用空格隔開
+    const valuesOf = (el: HTMLElement, k: string) => (el.dataset[k] ?? '').split(' ');
     // 商品是否符合所有條件；skip 指定的條件不檢查（算各選項的剩餘件數用）
     const matches = (el: HTMLElement, sel: Map<string, Set<string>>, skip?: string) =>
-      [...sel].every(([k, vals]) => k === skip || vals.size === 0 || vals.has(el.dataset[k] ?? ''));
+      [...sel].every(([k, vals]) => k === skip || vals.size === 0 || valuesOf(el, k).some((v) => vals.has(v)));
 
     const syncUrl = (sel: Map<string, Set<string>>) => {
       const params = new URLSearchParams();
@@ -382,7 +391,7 @@ const faqLd = {
 
       // 每個選項旁的件數：套用其他條件後，勾這個選項會有幾款
       for (const b of boxes) {
-        const n = items.filter((el) => matches(el, sel, b.name) && el.dataset[b.name] === b.value).length;
+        const n = items.filter((el) => matches(el, sel, b.name) && valuesOf(el, b.name).includes(b.value)).length;
         const count = b.closest('label')?.querySelector('[data-facet-count]');
         if (count) count.textContent = String(n);
         b.disabled = n === 0 && !b.checked;

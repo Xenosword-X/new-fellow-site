@@ -28,6 +28,8 @@ const products = defineCollection({
       keySpecs: z.array(spec).max(4),
       /** 完整規格表；title 為 null 的是主規格，其他是附屬設備（例如充電站） */
       specs: z.array(z.object({ title: z.string().nullable(), items: z.array(spec) })),
+      /** 卡片上的一句定位（18 字左右），只寫規格查得到的事實；配件耗材留空 */
+      tagline: z.string().default(''),
       /** 一句話介紹。商搜站自己的文字，不可照抄官網；空字串代表還沒寫 */
       summary: z.string(),
       /** 產品特色。商搜站自己的文字；「重點：說明」格式時，冒號前的重點會加粗 */
