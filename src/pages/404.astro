@@ -1,0 +1,82 @@
+---
+// 找不到頁面時顯示。GitHub Pages 會自動使用；正式站要請 1111 設定 /web/fellow/ 的 404 顯示這一頁，並維持 404 狀態碼。
+// 不自動跳轉首頁（Google 會當成假 404），也不列進 sitemap。
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site, url } from '../config/site';
+import { categories, categoryPath } from '../data/categories';
+import { pages } from '../data/pages';
+import mascot from '../assets/mascot/helper.png';
+import catScrubbers from '../assets/home/cat-scrubbers.jpg';
+import catSweepers from '../assets/home/cat-sweepers.jpg';
+import catRobots from '../assets/home/cat-robots.jpg';
+import catAccessories from '../assets/home/cat-accessories.jpg';
+
+const images = { scrubbers: catScrubbers, sweepers: catSweepers, robots: catRobots, accessories: catAccessories };
+const links = [
+  { label: '回首頁', href: url('') },
+  { label: '維修與服務', href: url(pages.service) },
+  { label: '最新情報', href: url(pages.news) },
+];
+---
+
+<BaseLayout
+  title={`找不到這個頁面｜${site.name}`}
+  description="這個網址已經失效。您可以從產品分類重新找，或直接來電詢問。"
+  path="404.html"
+  noindex
+>
+  <section class="bg-surface">
+    <div class="mx-auto flex max-w-site flex-col-reverse items-start gap-4 px-4 py-10 sm:px-8 md:flex-row md:items-center md:justify-between md:gap-10 lg:py-16">
+      <div class="max-w-xl">
+        <h1 class="text-3xl font-bold tracking-tight sm:text-[2.75rem] sm:leading-tight">找不到這個頁面</h1>
+        <p class="mt-3 leading-relaxed text-ink-2">
+          網站改版後，有些舊網址已經不能用了。您可以從下面的分類重新找，或直接來電，告訴我們您要找什麼。
+        </p>
+        <a
+          href={`tel:${site.phone.tel}`}
+          class="mt-6 inline-flex h-14 items-center gap-2.5 rounded-full bg-cta px-7 text-lg font-bold whitespace-nowrap text-white transition hover:brightness-95"
+        >
+          <Icon name="phone" size={22} /> 來電詢問 <span class="font-num">{site.phone.display}</span>
+        </a>
+        <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+          {
+            links.map((l) => (
+              <li>
+                <a href={l.href} class="inline-flex items-center gap-1 py-1 font-bold text-brand hover:underline">
+                  {l.label} <Icon name="chevron-right" size={16} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <Image src={mascot} alt="" width={320} loading="eager" class="w-32 shrink-0 md:w-64 lg:mr-16 lg:w-72" />
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-site px-4 pt-12 pb-20 sm:px-8" aria-labelledby="cats">
+    <h2 id="cats" class="text-2xl font-bold sm:text-3xl">從分類找產品</h2>
+    <ul class="mt-6 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+      {
+        categories.map((c) => (
+          <li class="group relative overflow-hidden rounded-card border border-line">
+            <Image
+              src={images[c.id]}
+              alt=""
+              widths={[240, 400, 640]}
+              sizes="(min-width: 1024px) 290px, 46vw"
+              class="aspect-[16/10] w-full object-cover"
+            />
+            <h3 class="p-4 text-lg font-bold">
+              <a href={url(categoryPath(c))} class="after:absolute after:inset-0 group-hover:text-brand">
+                {c.name}
+              </a>
+            </h3>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
