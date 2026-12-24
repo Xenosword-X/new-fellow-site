@@ -26,21 +26,30 @@ const { title, description, path = '', noindex = false, breadcrumb, ogImage = 'd
 const ogImageUrl = new URL(url(`og/${ogImage}.jpg`), Astro.site).href;
 const hasMobileBar = Astro.slots.has('mobile-bar');
 
-// 全站共用的公司資料
+// 全站共用的公司資料。地址拆成縣市、行政區、街道；電話改成含國碼的格式
+const postalAddress = (address: string) => {
+  const [, region, locality, street] = address.match(/^(.+?[市縣])(.+?[區鄉鎮市])(.+)$/) ?? [];
+  if (!street) throw new Error(`地址無法拆成縣市、行政區、街道：${address}`);
+  return {
+    '@type': 'PostalAddress',
+    addressCountry: 'TW',
+    addressRegion: region,
+    addressLocality: locality,
+    streetAddress: street,
+  };
+};
 const orgLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: site.legalName,
   alternateName: site.name,
+  description: `${site.name}自 ${site.foundingYear} 年起在台灣研發製造工業用、商用洗地機與掃地機，台北、台中、台南設有服務據點。`,
   url: site.officialUrl,
+  logo: new URL(url('logo.png'), Astro.site).href,
   foundingDate: String(site.foundingYear),
   email: site.email,
-  telephone: site.phone.display,
-  address: site.offices.map((o) => ({
-    '@type': 'PostalAddress',
-    addressCountry: 'TW',
-    streetAddress: o.address,
-  })),
+  telephone: site.phone.display.replace(/^0/, '+886-'),
+  address: site.offices.map((o) => postalAddress(o.address)),
 };
 const canonical = productionUrl(path);
 const robots = isPreview || noindex ? 'noindex, nofollow' : 'index, follow';
