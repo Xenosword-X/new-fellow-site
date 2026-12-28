@@ -1,0 +1,23 @@
+---
+// category/ 沒有自己的內容，一打開就跳到全部商品（product/）。
+// 1111 不做主機端轉址，所以用 meta refresh 0 秒跳轉，Google 會當成永久轉址。不列入 sitemap。
+import { isPreview, productionUrl, site, url } from '../../config/site';
+import { pages } from '../../data/pages';
+
+const target = url(pages.products);
+---
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`全部商品｜${site.name}`}</title>
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href={productionUrl(pages.products)} />
+    {isPreview && <meta name="robots" content="noindex, nofollow" />}
+  </head>
+  <body>
+    <p><a href={target}>前往全部商品</a></p>
+  </body>
+</html>
