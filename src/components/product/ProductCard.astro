@@ -4,6 +4,7 @@ import { Image, getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Icon from '../Icon.astro';
 import { site, url } from '../../config/site';
+import { productHeading } from '../../data/categories';
 import { isComparable } from '../../data/compare';
 
 interface Props {
@@ -83,7 +84,7 @@ const compareThumb = isComparable(p.category) ? (await getImage({ src: p.image, 
   </div>
   <div class:list={['flex flex-1 flex-col p-5', listOnMobile && 'max-sm:min-w-0 max-sm:p-4']}>
     <Heading class="text-lg leading-snug font-bold">
-      <a href={href} class="after:absolute after:inset-0 hover:text-brand">{p.name}</a>
+      <a href={href} class="after:absolute after:inset-0 hover:text-brand">{productHeading(p.name)}</a>
     </Heading>
     {p.tagline && <p class:list={['mt-1.5 text-sm leading-relaxed text-ink-2', listOnMobile && 'max-sm:mt-1 max-sm:text-[13px] max-sm:leading-snug']}>{p.tagline}</p>}
     {

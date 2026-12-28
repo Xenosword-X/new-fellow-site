@@ -27,3 +27,9 @@ export const typeLabel = (id: CategoryId, type: string) => {
   const name = categoryById(id).name;
   return type === name ? name : `${name}・${type}`;
 };
+
+/**
+ * 標題用的產品名稱，把主要關鍵字放最前面：「自動洗地機 CB-21」→「洗地機(自動)-CB-21」。
+ * 產品頁 H1 和商品卡片標題用；清潔機器人與配件維持原名，詢價單、比較表也用原名。
+ */
+export const productHeading = (name: string) => name.replace(/^(自動|駕駛式)(洗地機|掃地機) (.+)$/, '$2($1)-$3');

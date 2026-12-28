@@ -11,7 +11,7 @@ import YouTubeLite from '../../components/product/YouTubeLite.astro';
 import HelpCta from '../../components/HelpCta.astro';
 import { isPreview, productionUrl, site, url } from '../../config/site';
 import { videoLd, videos } from '../../data/videos';
-import { categoryById, categoryPath } from '../../data/categories';
+import { categoryById, categoryPath, productHeading } from '../../data/categories';
 import { pages } from '../../data/pages';
 import { isComparable } from '../../data/compare';
 import { consumablesFor, similarTo } from '../../data/related';
@@ -76,8 +76,6 @@ const productLd = {
   brand: { '@type': 'Brand', name: 'FELLOW 飛樂' },
   manufacturer: { '@type': 'Organization', name: site.legalName, url: site.officialUrl },
 };
-// H1 把主要關鍵字放最前面：「自動洗地機 CB-21」→「洗地機(自動)-CB-21」；清潔機器人與配件維持原名
-const heading = p.name.replace(/^(自動|駕駛式)(洗地機|掃地機) (.+)$/, '$2($1)-$3');
 ---
 
 <BaseLayout
@@ -102,7 +100,7 @@ const heading = p.name.replace(/^(自動|駕駛式)(洗地機|掃地機) (.+)$/,
             p.power && `・${p.power}`
           }
         </p>
-        <h1 class="mt-2 text-3xl leading-tight font-bold sm:text-4xl">{heading}</h1>
+        <h1 class="mt-2 text-3xl leading-tight font-bold sm:text-4xl">{productHeading(p.name)}</h1>
         {
           p.summary ? (
             <p class="mt-4 text-lg leading-relaxed text-ink-2">{p.summary}</p>
