@@ -82,7 +82,7 @@ const productLd = {
   title={`${p.name}｜${category.name}｜${site.name}`}
   description={description}
   path={path}
-  breadcrumb={[{ name: category.name, path: categoryPath(category) }, { name: p.model ?? p.name }]}
+  breadcrumb={[{ name: '全部商品', path: pages.products }, { name: category.name, path: categoryPath(category) }, { name: p.model ?? p.name }]}
   ogImage={p.id}
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(productLd)} />

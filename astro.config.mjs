@@ -20,7 +20,8 @@ export default defineConfig({
   base: isPreview ? process.env.PREVIEW_BASE : PROD_BASE,
   // 沿用舊站的 .html 網址，例如 /product/db660.html
   build: {
-    format: 'file',
+    // 'preserve'：product/index.astro 產生 product/index.html（全部商品），其他頁面和 'file' 一樣是 .html
+    format: 'preserve',
     // 預設的 _astro 資料夾改名，避免主機忽略底線開頭的資料夾
     assets: 'assets',
   },

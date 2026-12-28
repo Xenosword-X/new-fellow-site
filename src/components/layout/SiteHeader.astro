@@ -124,6 +124,19 @@ const isCurrent = (path: string) => current === path;
   <nav aria-label="手機選單" class="px-4 py-5">
     <p class="px-3 text-xs font-bold tracking-wider text-muted">產品型錄</p>
     <ul class="mt-2">
+      <li>
+        <a
+          href={url(pages.products)}
+          aria-current={isCurrent(pages.products) ? 'page' : undefined}
+          class="flex items-center justify-between rounded-field px-3 py-3 hover:bg-surface aria-[current=page]:bg-brand-soft aria-[current=page]:text-brand-dark"
+        >
+          <span>
+            <span class="block font-bold">全部商品</span>
+            <span class="block text-[13px] leading-snug text-muted">用型號、場地或耗材名稱搜尋</span>
+          </span>
+          <Icon name="chevron-right" size={18} class="shrink-0 text-muted" />
+        </a>
+      </li>
       {
         categories.map((c) => (
           <li>

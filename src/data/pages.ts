@@ -1,5 +1,7 @@
 // 分類頁以外的固定頁面路徑，導覽列、頁尾、按鈕都從這裡取，改網址只要改一個地方。
 export const pages = {
+  /** 全部商品（product/index.html），頁內可搜尋 */
+  products: 'product/',
   quote: 'quote.html',
   /**
    * 全站「預約到府試機」：連到服務頁的試機說明，再由那裡來電或 LINE 預約。

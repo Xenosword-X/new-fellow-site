@@ -1,0 +1,159 @@
+---
+// 全部商品：product/ 資料夾的首頁。25 項商品依分類列出，上方可用型號、品名、場地搜尋。
+// 標題刻意不主打「洗地機」「掃地機」，避免和分類頁搶同一個關鍵字。
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HelpCta from '../../components/HelpCta.astro';
+import Icon from '../../components/Icon.astro';
+import ProductCard from '../../components/product/ProductCard.astro';
+import { productionUrl, site, url } from '../../config/site';
+import { categories, categoryPath, productHeading } from '../../data/categories';
+import { pages } from '../../data/pages';
+import { searchText } from '../../scripts/product-search';
+
+const all = await getCollection('products');
+const groups = categories.map((category) => ({
+  category,
+  products: all.filter((p) => p.data.category === category.id).sort((a, b) => a.data.sort - b.data.sort),
+}));
+const ordered = groups.flatMap((g) => g.products);
+
+const listLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '全部商品',
+  url: productionUrl(pages.products),
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: ordered.length,
+    itemListElement: ordered.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: productionUrl(`product/${p.id}.html`),
+      name: p.data.name,
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title={`全部商品｜${site.name}`}
+  description={`${site.name}全部 ${ordered.length} 項商品：洗地機、掃地機、清潔機器人，以及刷盤、膠條、清潔劑等配件耗材。可用型號、品名或場地搜尋，來電詢價。`}
+  path={pages.products}
+  breadcrumb={[{ name: '全部商品' }]}
+>
+  <div class="mx-auto max-w-site px-4 pt-10 pb-20 sm:px-8 lg:pt-14 lg:pb-24">
+    <header class="max-w-3xl">
+      <h1 class="text-3xl font-bold tracking-tight sm:text-[2.75rem] sm:leading-tight">全部商品</h1>
+      <p class="mt-4 leading-relaxed text-ink-2">知道型號就直接搜尋，也可以輸入場地或耗材名稱。</p>
+
+      <form role="search" class="relative mt-6 max-w-xl" data-search-form>
+        <label for="product-search" class="sr-only">搜尋商品</label>
+        <Icon name="search" size={20} class="pointer-events-none absolute top-1/2 left-5 -translate-y-1/2 text-muted" />
+        <input
+          id="product-search"
+          type="search"
+          name="q"
+          autocomplete="off"
+          enterkeyhint="search"
+          placeholder="例如：CB-21、停車場、膠條"
+          class="h-14 w-full rounded-full border-[1.5px] border-field bg-white pr-14 pl-13 text-base text-ink placeholder:text-muted focus:border-brand focus:outline-2 focus:outline-offset-2 focus:outline-brand [&::-webkit-search-cancel-button]:hidden"
+        />
+        <button
+          type="button"
+          class="absolute top-1/2 right-2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full text-muted hover:bg-surface hover:text-ink"
+          aria-label="清除搜尋"
+          data-search-clear
+          hidden
+        >
+          <Icon name="close" size={18} />
+        </button>
+      </form>
+    </header>
+
+    <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+      <p class="text-sm text-muted" aria-live="polite" data-search-status>共 {ordered.length} 項商品</p>
+      <nav aria-label="商品分類" data-search-jump>
+        <ul class="flex flex-wrap gap-2">
+          {
+            groups.map(({ category, products }) => (
+              <li>
+                <a
+                  href={`#${category.id}`}
+                  class="inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-bold text-ink-2 transition-colors hover:border-brand hover:text-brand"
+                >
+                  {category.name}
+                  <span class="font-num text-muted">{products.length}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <div class="mt-10 grid gap-16">
+      {
+        groups.map(({ category, products }, g) => (
+          <section aria-labelledby={category.id} data-search-section>
+            <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+              <h2 id={category.id} class="scroll-mt-28 text-2xl font-bold sm:text-3xl">{category.name}</h2>
+              <a href={url(categoryPath(category))} class="inline-flex items-center gap-1 font-bold text-brand hover:underline">
+                前往{category.name}頁 <Icon name="arrow-right" size={16} />
+              </a>
+            </div>
+            <div class="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+              {products.map((p, i) => (
+                <div
+                  class="flex [&[hidden]]:hidden [&>article]:w-full"
+                  data-search={searchText([
+                    p.data.name,
+                    productHeading(p.data.name),
+                    p.data.model,
+                    category.name,
+                    p.data.type,
+                    p.data.power,
+                    ...p.data.scenes,
+                    p.data.tagline,
+                    // 配件沒有場地和一句定位，改用介紹文字，才找得到「口香糖」「20 吋」
+                    category.id === 'accessories' ? p.data.summary : null,
+                  ])}
+                >
+                  <ProductCard product={p} eager={g === 0 && i < 4} listOnMobile />
+                </div>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+
+    <div class="rounded-card bg-surface px-6 py-12 text-center" data-search-empty hidden>
+      <p class="text-lg font-bold break-words">找不到「<span data-search-query></span>」</p>
+      <p class="mt-2 text-ink-2">舊機型或網站上沒列出的耗材，直接來電詢問最快。</p>
+      <div class="mt-5 flex flex-wrap justify-center gap-3">
+        <a
+          href={`tel:${site.phone.tel}`}
+          class="inline-flex h-12 items-center gap-2 rounded-full bg-cta px-6 font-bold text-white transition hover:brightness-95"
+        >
+          <Icon name="phone" size={18} /> 來電 <span class="font-num">{site.phone.display}</span>
+        </a>
+        <button
+          type="button"
+          class="h-12 rounded-full border-[1.5px] border-brand bg-white px-6 font-bold text-brand transition-colors hover:bg-brand hover:text-white"
+          data-search-reset
+        >
+          看全部商品
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <HelpCta />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(listLd)} />
+</BaseLayout>
+
+<script>
+  import { initProductSearch } from '../../scripts/product-search';
+  initProductSearch();
+</script>

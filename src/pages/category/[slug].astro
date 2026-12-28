@@ -7,6 +7,7 @@ import ProductCard from '../../components/product/ProductCard.astro';
 import Icon from '../../components/Icon.astro';
 import { categories, categoryPath, type Category } from '../../data/categories';
 import { categoryContent } from '../../data/category-content';
+import { pages } from '../../data/pages';
 import { buildFacets, buildSorts, efficiency, facetValues, widthMm } from '../../data/facets';
 import { guideArticles } from '../../data/articles';
 import BuyingNotes from '../../components/category/BuyingNotes.astro';
@@ -74,7 +75,7 @@ const faqLd = {
   title={content.title}
   description={content.description}
   {path}
-  breadcrumb={[{ name: category.name }]}
+  breadcrumb={[{ name: '全部商品', path: pages.products }, { name: category.name }]}
   ogImage={`cat-${category.id}`}
 >
   <!-- 頁首：滿版分類照片，桌機文字疊在左側白色漸層上，手機照片在上、文字在下 -->

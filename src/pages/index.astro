@@ -144,8 +144,15 @@ const description =
 
     <!-- 產品分類 -->
     <section aria-labelledby="cats-title">
-      <h2 id="cats-title" class="text-2xl font-bold sm:text-3xl">產品分類</h2>
-      <p class="mt-2 text-ink-2">從小坪數的自走式，到大型廠房的駕駛式</p>
+      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <div>
+          <h2 id="cats-title" class="text-2xl font-bold sm:text-3xl">產品分類</h2>
+          <p class="mt-2 text-ink-2">從小坪數的自走式，到大型廠房的駕駛式</p>
+        </div>
+        <a href={url(pages.products)} class="inline-flex items-center gap-1 font-bold text-brand hover:underline">
+          看全部商品 <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
       <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {
           categories.map((c) => {
