@@ -38,7 +38,7 @@ export function selectorText(rows: [string, string][], names: string[]): string 
   return [
     '【飛樂科技 選機詢價】',
     ...rows.map(([k, v]) => `${k}：${v}`),
-    '小幫手建議：',
+    '洽詢機型：',
     ...names.map((n) => `・${n}`),
     '（來自 1111 商搜網）',
   ].join('\n');
