@@ -119,11 +119,13 @@ const photoCls = 'flex h-10 w-11 shrink-0 items-center justify-center rounded-[8
 
 <script>
   import {
-    areas, availableOps, dirts, homeBase, homeKinds, homeNeeds, places, recommend, resultNote,
+    areas, availableOps, dirts, homeBase, homeKinds, homeNeeds, ops, places, recommend, resultNote,
     type Answers, type HomeKind,
   } from '../../data/selector';
 
   import { selectorIcon } from '../../data/selector-icons';
+  import { copyText } from '../../scripts/clipboard';
+  import { selectorText } from '../../scripts/quote-sheet';
 
   // 「想怎麼操作」用實際機台照片，看圖就懂差別
   const opPhotos: Record<string, string> = { walk: 'cb-21d', ride: 'db660', auto: 'sc50' };
@@ -146,6 +148,8 @@ const photoCls = 'flex h-10 w-11 shrink-0 items-center justify-center rounded-[8
   let answers: Record<string, string> = {};
   let needs: string[] = [];
   let step = 0;
+  /** 按「用 LINE 詢價」時複製的文字 */
+  let lineText = '';
 
   /** 依目前的回答排出題目；住家和戶外的題目比較少 */
   function steps(): Step[] {
@@ -248,6 +252,16 @@ const photoCls = 'flex h-10 w-11 shrink-0 items-center justify-center rounded-[8
     root.scrollIntoView({ block: 'center' });
   });
 
+  // LINE 個人帳號的連結不能預先帶入訊息，所以先複製，連結照常打開 LINE，由客人貼上
+  $('[data-line]', result).addEventListener('click', async () => {
+    const ok = await copyText(lineText);
+    $('[data-line-text]', result).textContent = lineText;
+    $('[data-line-note]', result).hidden = false;
+    $('[data-line-status]', result).textContent = ok
+      ? '已複製選機結果，請在 LINE 對話中貼上送出。'
+      : '無法自動複製，請在 LINE 告訴我們下面的內容。';
+  });
+
   function open(title: string, note: string, home: boolean) {
     $('[data-title]', result).textContent = title;
     $('[data-note]', result).textContent = note;
@@ -289,6 +303,12 @@ const photoCls = 'flex h-10 w-11 shrink-0 items-center justify-center rounded-[8
     compare.href = `${data.compareUrl}?ids=${ids.join(',')}`;
     const place = places.find((x) => x.id === a.place)!.label;
     const area = areas.find((x) => x.id === a.area)!.label;
+    const rows: [string, string][] = [['場地', place]];
+    // 戶外沒有問地面狀況
+    if (answers.dirt) rows.push(['地面狀況', dirts.find((x) => x.id === a.dirt)!.label]);
+    rows.push(['面積', area], ['操作方式', ops.find((x) => x.id === a.op)?.label ?? '不確定']);
+    lineText = selectorText(rows, ids.map((id) => data.catalog[id].name));
+    $('[data-line-note]', result).hidden = true;
     open(`${place}，${area}：先看這 ${ids.length} 台`, resultNote(a), false);
   }
 

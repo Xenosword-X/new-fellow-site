@@ -29,8 +29,21 @@ const { class: className = '' } = Astro.props;
         <a href={`tel:${site.phone.tel}`} class="inline-flex h-12 items-center gap-2 rounded-full bg-cta px-6 font-bold text-white max-sm:w-full max-sm:justify-center">
           <Icon name="phone" size={18} /> 來電詢價 <span class="font-num">{site.phone.display}</span>
         </a>
+        <a
+          href={site.lineUrl}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex h-12 items-center gap-2 rounded-full border-[1.5px] border-linebrand-dark px-6 font-bold text-linebrand-dark transition-colors hover:bg-linebrand-dark hover:text-white max-sm:w-full max-sm:justify-center"
+          data-line
+        >
+          <Icon name="line" size={18} /> 用 LINE 詢價
+        </a>
         <a href="#" class="text-sm font-bold text-brand hover:underline" data-compare>比較這幾台的規格</a>
         <a href={url(pages.demo)} class="text-sm font-bold text-brand hover:underline">免費到府試機</a>
+      </div>
+      <div class="mt-4 rounded-field bg-surface p-4" data-line-note hidden>
+        <p class="font-bold" role="status" data-line-status></p>
+        <p class="mt-2 text-[15px] leading-relaxed whitespace-pre-line text-ink-2 select-all" data-line-text></p>
       </div>
       <p class="mt-4 text-[13px] leading-relaxed text-muted">
         依清潔效率與機型類型建議先看這幾台。實際適用機型會依地坪材質、通道寬度與髒污狀況而定，業務可到現場評估。

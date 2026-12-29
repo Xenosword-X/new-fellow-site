@@ -1,4 +1,5 @@
 // 詢價單：只在使用者的畫面上整理出來，不寄出。給畫面上的詢價單、「複製」和「用 LINE 傳」共用。
+// 選機小幫手的「用 LINE 詢價」也在這裡整理文字。
 import type { QuoteItem } from './quote-store';
 
 export interface QuoteForm {
@@ -30,4 +31,15 @@ export function quoteText(items: QuoteItem[], f: QuoteForm, date: string): strin
   for (const [k, v] of needsRows(f)) lines.push(`${k}：${v}`);
   lines.push('（來自 1111 商搜網）');
   return lines.join('\n');
+}
+
+/** 選機小幫手的結果，給「用 LINE 詢價」。rows 是客人的回答，names 是建議先看的機型 */
+export function selectorText(rows: [string, string][], names: string[]): string {
+  return [
+    '【飛樂科技 選機詢價】',
+    ...rows.map(([k, v]) => `${k}：${v}`),
+    '小幫手建議：',
+    ...names.map((n) => `・${n}`),
+    '（來自 1111 商搜網）',
+  ].join('\n');
 }

@@ -324,6 +324,7 @@ const outlineBtn =
 <script>
   import { getItems, setQty, removeItem } from '../scripts/quote-store';
   import { hasNeeds, needsRows, quoteText, type QuoteForm } from '../scripts/quote-sheet';
+  import { copyText } from '../scripts/clipboard';
 
   type Catalog = Record<string, { name: string; url: string; img: string; type: string }>;
   const catalog: Catalog = JSON.parse(document.getElementById('quote-catalog')!.textContent || '{}');
@@ -491,24 +492,6 @@ const outlineBtn =
   // 重新整理時填的需求不會保留，直接回到編輯畫面
   if (location.hash === '#sheet') history.replaceState(null, '', location.pathname + location.search);
 
-  async function copyText(text: string): Promise<boolean> {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      // 舊瀏覽器或非 https：退回傳統做法
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.append(ta);
-      ta.select();
-      const ok = document.execCommand('copy');
-      ta.remove();
-      return ok;
-    }
-  }
-
   function note(msg: string) {
     const el = $('[data-copy-note]');
     el.textContent = msg;
@@ -520,10 +503,11 @@ const outlineBtn =
     note(ok ? '已複製詢價單，可以貼到 LINE 或 Email 傳給我們。' : '無法自動複製，請直接來電告訴我們。');
   });
 
-  // 用 LINE 傳送：先開 LINE（要在點擊當下開，才不會被擋），再把詢價單複製到剪貼簿
+  // 用 LINE 傳送：先複製詢價單，再開 LINE。中間不能 await，要在點擊當下開才不會被擋
   $('[data-line-copy]').addEventListener('click', async () => {
+    const copied = copyText(quoteText(getItems(), readForm(), today));
     window.open(config.lineUrl, '_blank', 'noopener');
-    const ok = await copyText(quoteText(getItems(), readForm(), today));
+    const ok = await copied;
     note(ok ? '已複製詢價單，請在 LINE 對話中貼上送出。' : '無法自動複製，請在 LINE 直接告訴我們想詢問的機型。');
   });
 
