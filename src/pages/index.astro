@@ -296,7 +296,7 @@ const description =
               <dd>
                 <span class="whitespace-nowrap">
                   <span class="font-num text-[2.1rem] font-extrabold sm:text-7xl">
-                    <span data-count={s.value}>{s.value}</span>
+                    <span data-countup={s.value}>{s.value}</span>
                     {s.suffix}
                   </span>
                   {s.unit && <span class="ml-0.5 text-sm font-bold text-highlight sm:text-2xl">{s.unit}</span>}
@@ -415,10 +415,11 @@ const description =
 
   // 數字跳動：HTML 裡是最終數字，捲進畫面的那一刻才從 0 跳到目標數字，
   // 所以沒有 JavaScript、動畫影格被暫停或 Google 渲染時，看到的都是正確數字。
-  const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+  // 名稱不要用 data-count：選機小幫手的選項區也有這個屬性，會被當成數字蓋掉。
+  const counters = document.querySelectorAll<HTMLElement>('[data-countup]');
   if (counters.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     const run = (el: HTMLElement) => {
-      const target = Number(el.dataset.count);
+      const target = Number(el.dataset.countup);
       const start = performance.now();
       const tick = (now: number) => {
         const t = Math.min(1, (now - start) / 1200);
