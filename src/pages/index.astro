@@ -19,7 +19,14 @@ import catSweepers from '../assets/home/cat-sweepers.jpg';
 import catRobots from '../assets/home/cat-robots.jpg';
 import catAccessories from '../assets/home/cat-accessories.jpg';
 import orphanRepair from '../assets/home/orphan-repair.jpg';
-import clientLogos from '../assets/brand/client-logos.jpg';
+import thsr from '../assets/clients/thsr.png';
+import csc from '../assets/clients/csc.png';
+import formosaPlastics from '../assets/clients/formosa-plastics.png';
+import uniPresident from '../assets/clients/uni-president.png';
+import hiwin from '../assets/clients/hiwin.png';
+import chimei from '../assets/clients/chimei.png';
+import panasonic from '../assets/clients/panasonic.png';
+import farEastern from '../assets/clients/far-eastern.png';
 
 const products = (await getCollection('products')).sort((a, b) => a.data.sort - b.data.sort);
 const byCategory = (id: CategoryId) => products.filter((p) => p.data.category === id);
@@ -63,6 +70,18 @@ const stats = [
 
 const description =
   '飛樂科技提供工廠、倉儲、停車場、賣場適用的洗地機、掃地機與清潔機器人，台灣製造、365 天機台保固、免費到府試機。選好機型加入詢價車，業務協助報價。';
+
+// 首頁只列知名大廠，LOGO 取自飛樂官網「關於我們」；完整客戶在 about.html#clients
+const clients = [
+  { name: '台灣高鐵', logo: thsr },
+  { name: '中鋼', logo: csc },
+  { name: '台塑企業', logo: formosaPlastics },
+  { name: '統一企業', logo: uniPresident },
+  { name: '上銀科技', logo: hiwin },
+  { name: '奇美實業', logo: chimei },
+  { name: 'Panasonic 松下電器', logo: panasonic },
+  { name: '遠東集團', logo: farEastern },
+];
 ---
 
 <BaseLayout title="洗地機、掃地機｜飛樂科技 工商業清潔設備選購" description={description}>
@@ -109,35 +128,21 @@ const description =
         <div>
           <h2 id="clients-title" class="text-2xl font-bold sm:text-3xl">他們都在用飛樂</h2>
           <p class="mt-3 leading-relaxed text-ink-2">
-            上銀科技、統一企業、中鋼集團、台灣高鐵、中華航空、奇美醫院等 300 多家企業與單位，都使用飛樂的清潔設備。
+            從台灣高鐵、中鋼、台塑、統一企業，到中華航空、奇美醫院、成大醫院，300 多家企業與單位都使用飛樂的清潔設備。
           </p>
+          <a href={`${url(pages.about)}#clients`} class="mt-3 inline-flex min-h-11 items-center gap-1 font-bold text-brand hover:underline">
+            看更多客戶 <Icon name="arrow-right" size={16} />
+          </a>
         </div>
-        <div>
-          <div
-            class="relative max-h-[230px] overflow-hidden rounded-card border border-line bg-white p-4 transition-[max-height] duration-500 data-[open]:max-h-[900px] sm:max-h-[260px]"
-            id="client-logos"
-            data-logos
-          >
-            <Image
-              src={clientLogos}
-              alt="飛樂客戶：三星科技、上銀科技、成大醫院、統一企業、味全食品、三福化工、台玻集團、中鋼集團、益全機械、味丹、中華航空、台灣高鐵、唐榮鐵工廠、臺灣菸酒、台塑關係企業、世暘工廠產業、台中精機、花蓮縣環境保護局、可成科技、榮盈工業、西螺鎮農會、茂迪、燦坤、名牌食品、大山電線電纜、三陽工業、奇美醫院、長春人造樹脂廠、高群裝卸、三洋電機、東陽事業集團、榮剛材料、皇冠特殊印刷廠、HONDA 汽車、巨大機械、旭硝子顯示玻璃、千里眼精密部件、SUZUKI 汽車、太平洋電線電纜"
-              widths={[480, 640, 800, 970]}
-              sizes="(min-width: 1024px) 860px, 92vw"
-              class="w-full"
-            />
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent" data-logos-fade></div>
-          </div>
-          <button
-            type="button"
-            class="mx-auto mt-3 flex h-10 items-center gap-1 rounded-full border border-line bg-white px-5 text-sm font-bold hover:border-brand hover:text-brand"
-            aria-expanded="false"
-            aria-controls="client-logos"
-            data-logos-toggle
-          >
-            <span data-label>看全部客戶</span>
-            <Icon name="chevron-down" size={16} class="transition-transform [[aria-expanded=true]>&]:rotate-180" />
-          </button>
-        </div>
+        <ul class="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-4">
+          {
+            clients.map((c) => (
+              <li class="flex items-center justify-center bg-white px-2 py-4 sm:py-7">
+                <Image src={c.logo} alt={c.name} width={440} class="h-auto w-full max-w-[220px]" />
+              </li>
+            ))
+          }
+        </ul>
       </div>
       <GoogleRating class="mt-8" />
     </section>
@@ -401,17 +406,6 @@ const description =
       });
     });
   }
-
-  // 客戶 LOGO 牆展開
-  const logos = document.querySelector<HTMLElement>('[data-logos]');
-  const toggle = document.querySelector<HTMLButtonElement>('[data-logos-toggle]');
-  toggle?.addEventListener('click', () => {
-    const open = !logos!.hasAttribute('data-open');
-    logos!.toggleAttribute('data-open', open);
-    logos!.querySelector<HTMLElement>('[data-logos-fade]')!.hidden = open;
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.querySelector('[data-label]')!.textContent = open ? '收合' : '看全部客戶';
-  });
 
   // 數字跳動：HTML 裡是最終數字，捲進畫面的那一刻才從 0 跳到目標數字，
   // 所以沒有 JavaScript、動畫影格被暫停或 Google 渲染時，看到的都是正確數字。
