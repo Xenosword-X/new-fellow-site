@@ -1,0 +1,81 @@
+---
+// 常見問題：全站問答的總入口，內容在 src/data/faqs.ts。
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HelpCta from '../components/HelpCta.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../config/site';
+import { faqGroups } from '../data/faqs';
+import { pages } from '../data/pages';
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqGroups.flatMap((g) =>
+    g.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  ),
+};
+// '#selector' 這種只有錨點的路徑是首頁的段落
+const href = (path: string) => (path.startsWith('#') ? `${url('')}${path}` : url(path));
+---
+
+<BaseLayout
+  title="常見問題｜洗地機、掃地機選購、價格、保固與維修｜飛樂科技"
+  description="洗地機和掃地機差在哪、一台多少錢、能不能先試機、保固多久、其他品牌能不能修、耗材去哪買，常見問題一次整理。"
+  path={pages.faq}
+  breadcrumb={[{ name: '常見問題' }]}
+>
+  <div class="mx-auto max-w-site px-4 pt-10 pb-20 sm:px-8 lg:pt-14 lg:pb-24">
+    <header class="max-w-3xl">
+      <h1 class="text-3xl font-bold tracking-tight sm:text-[2.75rem] sm:leading-tight">常見問題</h1>
+      <p class="mt-4 leading-relaxed text-ink-2">選購、價格、試機、保固和耗材，客人最常問的都在這裡。點問題就能看答案。</p>
+    </header>
+
+    <div class="mt-8 lg:mt-12 lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-14">
+      <nav aria-label="問題分類" class="lg:sticky lg:top-28 lg:self-start">
+        <ul class="flex flex-wrap gap-2 lg:flex-col lg:gap-1">
+          {
+            faqGroups.map((g) => (
+              <li>
+                <a
+                  href={`#${g.id}`}
+                  class="inline-flex h-11 items-center rounded-full border border-line px-4 font-bold text-ink-2 transition-colors hover:border-brand hover:text-brand lg:w-full lg:rounded-field lg:border-transparent lg:hover:border-transparent lg:hover:bg-surface"
+                >
+                  {g.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="mt-10 grid gap-12 lg:mt-0">
+        {
+          faqGroups.map((g) => (
+            <section aria-labelledby={g.id}>
+              <h2 id={g.id} class="scroll-mt-28 text-2xl font-bold">{g.name}</h2>
+              <div class="mt-4 divide-y divide-line rounded-card border border-line">
+                {g.items.map((f) => (
+                  <details class="group px-5 py-4 sm:px-6">
+                    <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-bold text-ink [&::-webkit-details-marker]:hidden">
+                      <h3 class="text-base leading-relaxed sm:text-[17px]">{f.q}</h3>
+                      <Icon name="chevron-down" size={20} class="mt-1 shrink-0 text-muted transition-transform group-open:rotate-180" />
+                    </summary>
+                    <p class="mt-3 leading-relaxed text-ink-2">{f.a}</p>
+                    {f.link && (
+                      <a href={href(f.link.path)} class="mt-1 inline-flex min-h-11 items-center gap-1 font-bold text-brand hover:underline">
+                        {f.link.label} <Icon name="arrow-right" size={16} />
+                      </a>
+                    )}
+                  </details>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <HelpCta title="沒找到您的問題？" text="直接來電最快。告訴我們場地或機型，由業務為您說明。" call />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</BaseLayout>

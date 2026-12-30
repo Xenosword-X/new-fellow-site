@@ -185,6 +185,19 @@ const isCurrent = (path: string) => current === path;
       </li>
       <li>
         <a
+          href={url(pages.faq)}
+          aria-current={isCurrent(pages.faq) ? 'page' : undefined}
+          class="flex items-center justify-between rounded-field px-3 py-3 hover:bg-surface aria-[current=page]:bg-brand-soft aria-[current=page]:text-brand-dark"
+        >
+          <span>
+            <span class="block font-bold">常見問題</span>
+            <span class="block text-[13px] leading-snug text-muted">選購、價格、保固和耗材</span>
+          </span>
+          <Icon name="chevron-right" size={18} class="shrink-0 text-muted" />
+        </a>
+      </li>
+      <li>
+        <a
           href={url(pages.news)}
           aria-current={isCurrent(pages.news) ? 'page' : undefined}
           class="flex items-center justify-between rounded-field px-3 py-3 hover:bg-surface aria-[current=page]:bg-brand-soft aria-[current=page]:text-brand-dark"

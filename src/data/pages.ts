@@ -15,6 +15,8 @@ export const pages = {
   about: 'about.html',
   /** 最新情報：搜情報文章清單，文章資料在 src/data/articles.ts */
   news: 'news.html',
+  /** 常見問題：內容在 src/data/faqs.ts */
+  faq: 'faq.html',
   /** 關於飛樂頁的服務據點段落 */
   locations: 'about.html#locations',
   /** 服務頁的維修與服務據點段落 */

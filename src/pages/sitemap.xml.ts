@@ -19,6 +19,7 @@ export const GET: APIRoute = async () => {
     pages.service,
     pages.about,
     pages.news,
+    pages.faq,
     pages.privacy,
   ];
 

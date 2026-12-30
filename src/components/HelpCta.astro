@@ -8,10 +8,13 @@ import { pages } from '../data/pages';
 interface Props {
   title?: string;
   text?: string;
+  /** 主要按鈕改成來電（預設是預約到府試機） */
+  call?: boolean;
 }
 const {
   title = '不確定哪一台適合？',
   text = '告訴我們場地與面積，業務到現場評估、示範，確認合適再決定。',
+  call = false,
 } = Astro.props;
 ---
 
@@ -23,10 +26,18 @@ const {
     </div>
     <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
       <a
-        href={url(pages.demo)}
+        href={call ? `tel:${site.phone.tel}` : url(pages.demo)}
         class="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-cta px-8 py-3.5 text-lg font-bold text-white transition hover:brightness-95"
       >
-        預約到府試機
+        {
+          call ? (
+            <>
+              <Icon name="phone" size={20} /> 來電詢問 <span class="font-num">{site.phone.display}</span>
+            </>
+          ) : (
+            '預約到府試機'
+          )
+        }
       </a>
       <a
         href={site.lineUrl}
